@@ -1,0 +1,2 @@
+{# Needs: v (url), vTitle. The still sits behind the player until the player loads. #}
+<div class="video__frame" style="background-image:url(https://i.ytimg.com/vi/{{ v.url | ytid }}/hqdefault.jpg)"><iframe src="https://www.youtube-nocookie.com/embed/{{ v.url | ytid }}?rel=0" title="{{ vTitle }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>

@@ -1,0 +1,118 @@
+---
+layout: base.njk
+title: Help and Healing
+description: "Get the information you need, 24 hours every day."
+permalink: /help/
+bodyClass: helppage
+---
+{% set hp = help %}
+{% set phone %}{% include "phone.njk" %}{% endset %}
+{% macro dir(items, phone) %}
+<ul class="dir">
+  {% for r in items %}
+  <li class="dir__row">
+    <div class="dir__who">
+      <b>{{ r.name }}</b>
+      {% if r.url %}<a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.url | host }} <span class="ext" aria-hidden="true">↗</span></a>{% endif %}
+      {% if r.moreUrl %}<a href="{{ r.moreUrl }}" target="_blank" rel="noopener">{{ r.moreLabel }} <span class="ext" aria-hidden="true">↗</span></a>{% endif %}
+    </div>
+    {% if r.tel %}<a class="dir__call" href="tel:{{ r.tel }}" aria-label="Call {{ r.name }}, {{ r.phone }}">{{ phone | safe }}{{ r.phone }}</a>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+<header class="helphero">
+  <div class="wrap helphero__in">
+    <div>
+      <h1>{{ hp.title }}</h1>
+      <p class="helphero__lede">{{ hp.lede | lastClause | safe }}</p>
+    </div>
+    <ul class="calls" id="calls" aria-label="Call now">
+      {% for h in hp.hotlines %}
+      <li><a class="call" href="tel:{{ h.tel }}">{{ phone | safe }}<span class="call__label">{{ h.label }}</span><b class="call__num">{{ h.number }}</b>{% if h.digits %}<span class="call__digits">{{ h.digits }}</span>{% endif %}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</header>
+
+<nav class="needs" aria-label="On this page">
+  <div class="wrap">
+    <p class="eyebrow">On this page</p>
+    <ol class="needs__list">
+      <li><a href="#pregnancy"><b>Pregnancy resources</b><span>{{ hp.pregnancy.items[0].name }}, {{ hp.pregnancy.items[1].name }}, and more</span></a></li>
+      <li><a href="#reversal"><b>{{ hp.reversal.title }}</b><span>{{ hp.reversal.phone }}</span></a></li>
+      <li><a href="#healing"><b>Healing after abortion</b><span>{{ hp.healing.items[0].name }}, {{ hp.healing.items[1].name }}, and more</span></a></li>
+      <li><a href="#adoption"><b>{{ hp.adoption.title }}</b><span>{{ hp.adoption.url | host }}</span></a></li>
+      <li><a href="#workers"><b>{{ hp.workers.title }}</b><span>{{ hp.workers.url | host }}</span></a></li>
+      <li><a href="#outreach"><b>{{ hp.outreach.title }}</b><span>For teammates</span></a></li>
+    </ol>
+  </div>
+</nav>
+
+<section id="pregnancy" class="helpsec">
+  <div class="wrap helpsec__in">
+    <header class="helpsec__head"><span class="helpsec__n">1</span><h2>{{ hp.pregnancy.title }}</h2></header>
+    {{ dir(hp.pregnancy.items, phone) }}
+  </div>
+</section>
+
+<section id="reversal" class="helpsec helpsec--blue">
+  <div class="wrap helpsec__in">
+    <header class="helpsec__head"><span class="helpsec__n">2</span><h2>{{ hp.reversal.title }}</h2></header>
+    <div class="reversal">
+      <a class="call call--white" href="tel:{{ hp.reversal.tel }}">{{ phone | safe }}<span class="call__label">Call</span><b class="call__num">{{ hp.reversal.phone }}</b></a>
+      <a class="btn btn--line" href="{{ hp.reversal.url }}" target="_blank" rel="noopener">{{ hp.reversal.url | host }} <span class="ext" aria-hidden="true">&nbsp;↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="healing" class="helpsec">
+  <div class="wrap helpsec__in">
+    <header class="helpsec__head"><span class="helpsec__n">3</span><h2>{{ hp.healing.title }}</h2></header>
+    <div>
+      <ul class="heard">
+        {% for t in hp.healing.testimonies %}<li><blockquote><p>“{{ t }}”</p></blockquote></li>{% endfor %}
+      </ul>
+      {{ dir(hp.healing.items, phone) }}
+    </div>
+  </div>
+</section>
+
+<section class="helpsec helpsec--paper">
+  <div class="wrap twoup">
+    <a id="adoption" class="biglink" href="{{ hp.adoption.url }}" target="_blank" rel="noopener"><span class="helpsec__n">4</span><b>{{ hp.adoption.title }}</b><span>{{ hp.adoption.url | host }} <span class="ext" aria-hidden="true">↗</span></span></a>
+    <a id="workers" class="biglink" href="{{ hp.workers.url }}" target="_blank" rel="noopener"><span class="helpsec__n">5</span><b>{{ hp.workers.title }}</b><span>{{ hp.workers.url | host }} <span class="ext" aria-hidden="true">↗</span></span></a>
+  </div>
+</section>
+
+<section id="outreach" class="helpsec">
+  <div class="wrap helpsec__in">
+    <header class="helpsec__head"><span class="helpsec__n">6</span><h2>{{ hp.outreach.title }}</h2><p class="muted">For teammates.</p></header>
+    <div>
+      <div class="outreach">
+        <div>
+          <h3>Audiences <small>({{ hp.outreach.audiences | length }})</small></h3>
+          <ul class="plainlist">{% for a in hp.outreach.audiences %}<li>{{ a }}</li>{% endfor %}</ul>
+        </div>
+        <div>
+          <h3>Roles <small>({{ hp.outreach.roles | length }})</small></h3>
+          <ol class="numbered">{% for r in hp.outreach.roles %}<li>{{ r }}</li>{% endfor %}</ol>
+        </div>
+        <div>
+          <h3>Outreach steps <small>({{ hp.outreach.steps | length }})</small></h3>
+          <ol class="numbered">{% for s in hp.outreach.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+        </div>
+      </div>
+      <p class="outreach__more"><a class="arrow" href="/chapters/#represent">Represent: tips and code</a><a class="arrow" href="/training/">Training</a><a class="arrow" href="/facts/">Facts of Life</a></p>
+    </div>
+  </div>
+</section>
+
+<div class="callbar" id="callbar" role="group" aria-label="Call now">
+  {% for h in hp.hotlines | head(2) %}<a href="tel:{{ h.tel }}">{{ phone | safe }}{{ h.number }}</a>{% endfor %}
+</div>
+<script>
+(function(){var bar=document.getElementById('callbar'),calls=document.getElementById('calls');if(!bar||!calls||!('IntersectionObserver' in window))return;
+new IntersectionObserver(function(es){var e=es[0];bar.classList.toggle('is-on',!e.isIntersecting&&e.boundingClientRect.top<0)}).observe(calls)})();
+</script>

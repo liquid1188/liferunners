@@ -57,6 +57,7 @@ collections:
           - { name: heroLine2, label: "Jersey line 2" }
           - { name: heroVerse, label: "Verse" }
           - { name: heroText, label: "Hero sentence", widget: text }
+          - { name: heroRule, label: "Bold line under the hero sentence" }
           - { name: heroImage, label: "Hero photo", widget: image, hint: "A wide photo, at least 2000 pixels across." }
           - { name: heroImageAlt, label: "What the hero photo shows" }
           - { name: statNumber, label: "Big number" }
@@ -178,6 +179,68 @@ collections:
           - { name: facebook, label: Facebook link }
           - { name: topics, label: Talk topics, widget: list }
           - { name: quote, label: Host quote, widget: text }
+      - name: help
+        label: "Help and Healing"
+        file: src/_data/help.json
+        fields:
+          - { name: title, label: Title }
+          - { name: lede, label: "Line under the title", widget: text }
+          - { name: hotlines, label: "Call now numbers", hint: "These show at the top of the Help page, in the bar at the top of every page, and in the footer. The first two also show on the homepage.", widget: list, summary: "{{fields.label}} · {{fields.number}}", fields: [{ name: label, label: Label }, { name: number, label: "Number as shown" }, { name: digits, label: "Digits only, shown small under a number with letters", required: false }, { name: tel, label: "Number to dial (e.g. +18442894673)" }] }
+          - name: pregnancy
+            label: "1. National Pregnancy Resources"
+            widget: object
+            fields:
+              - { name: title, label: Heading }
+              - { name: items, label: Resources, widget: list, summary: "{{fields.name}} · {{fields.phone}}", fields: [{ name: name, label: Name }, { name: url, label: Website, required: false }, { name: phone, label: "Phone as shown", required: false }, { name: tel, label: "Number to dial (e.g. +18005504900)", required: false }] }
+          - name: reversal
+            label: "2. Abortion Pill Reversal"
+            widget: object
+            fields:
+              - { name: title, label: Heading }
+              - { name: url, label: Website }
+              - { name: phone, label: "Phone as shown" }
+              - { name: tel, label: "Number to dial" }
+          - name: healing
+            label: "3. Healing After Abortion"
+            widget: object
+            fields:
+              - { name: title, label: Heading }
+              - { name: testimonies, label: Testimonies, widget: list, field: { name: quote, label: Quote, widget: text } }
+              - { name: items, label: Resources, widget: list, summary: "{{fields.name}} · {{fields.phone}}", fields: [{ name: name, label: Name }, { name: url, label: Website, required: false }, { name: phone, label: "Phone as shown", required: false }, { name: tel, label: "Number to dial", required: false }, { name: moreLabel, label: "Second link, words", required: false }, { name: moreUrl, label: "Second link, address", required: false }] }
+          - name: adoption
+            label: "4. Adoption help"
+            widget: object
+            fields:
+              - { name: title, label: Heading }
+              - { name: url, label: Website }
+          - name: workers
+            label: "5. Abortion workers help"
+            widget: object
+            fields:
+              - { name: title, label: Heading }
+              - { name: url, label: Website }
+          - name: outreach
+            label: "6. Sidewalk Outreach"
+            widget: object
+            fields:
+              - { name: title, label: Heading }
+              - { name: audiences, label: Audiences, widget: list, field: { name: item, label: Audience } }
+              - { name: roles, label: Roles, widget: list, field: { name: item, label: Role } }
+              - { name: steps, label: "Outreach steps", widget: list, field: { name: item, label: Step } }
+      - name: featured
+        label: "Featured videos and stories"
+        file: src/_data/featured.json
+        fields:
+          - { name: speaking, label: "Dr. Pat page videos", hint: "The first one shows large. Paste any YouTube link.", widget: list, summary: "{{fields.title}} · {{fields.date}}", fields: [{ name: url, label: "YouTube link" }, { name: title, label: Title }, { name: where, label: Where }, { name: date, label: Date }] }
+          - name: mediaVideo
+            label: "Media page featured video"
+            widget: object
+            fields:
+              - { name: url, label: "YouTube link" }
+              - { name: outlet, label: Outlet }
+              - { name: title, label: Title }
+              - { name: date, label: Date }
+          - { name: media, label: "Media page featured stories", widget: list, summary: "{{fields.outlet}} · {{fields.title}}", fields: [{ name: outlet, label: Outlet }, { name: title, label: Title }, { name: date, label: Date }, { name: url, label: Link }] }
 
   - name: lists
     label: Media and talks lists
@@ -203,7 +266,7 @@ collections:
 
   - name: pages
     label: Text pages
-    description: "Facts of Life, Lives Saved, Help and Healing, Training."
+    description: "Facts of Life, Lives Saved, Training. Help and Healing has its own entry under Site settings and pages."
     folder: src/pages
     create: true
     slug: "{{slug}}"

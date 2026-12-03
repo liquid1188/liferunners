@@ -1,0 +1,55 @@
+{
+  "title": "Help and Healing",
+  "lede": "Get the information you need, 24 hours every day.",
+  "hotlines": [
+    { "label": "24 hours every day", "number": "844-289-HOPE", "digits": "844-289-4673", "tel": "+18442894673" },
+    { "label": "24 hours every day", "number": "800-848-LOVE", "digits": "800-848-5683", "tel": "+18008485683" },
+    { "label": "Abortion Pill Reversal", "number": "877-558-0333", "digits": "", "tel": "+18775580333" }
+  ],
+  "pregnancy": {
+    "title": "National Pregnancy Resources",
+    "items": [
+      { "name": "Birthright", "url": "https://birthright.org", "phone": "1-800-550-4900", "tel": "+18005504900" },
+      { "name": "Option Line", "url": "http://www.optionline.org/", "phone": "1-800-712-4357", "tel": "+18007124357" },
+      { "name": "Abortion Pill Reversal", "url": "https://abortionpillreversal.com/", "phone": "1-877-558-0333", "tel": "+18775580333" },
+      { "name": "Catholic Charities Crisis Pregnancy", "url": "", "phone": "1-800-227-3002", "tel": "+18002273002" },
+      { "name": "National Life Center", "url": "http://www.nationallifecenter.com/", "phone": "1-800-848-5683", "tel": "+18008485683" },
+      { "name": "American Pregnancy Association", "url": "http://americanpregnancy.org/", "phone": "", "tel": "" },
+      { "name": "Testimonies from women", "url": "http://www.standupgirl.com", "phone": "", "tel": "" }
+    ]
+  },
+  "reversal": {
+    "title": "Abortion Pill Reversal",
+    "url": "https://abortionpillreversal.com/",
+    "phone": "877-558-0333",
+    "tel": "+18775580333"
+  },
+  "healing": {
+    "title": "Healing After Abortion",
+    "testimonies": [
+      "I had an abortion 52 years ago. Your “REMEMBER The Unborn” jersey was a sign from God. I’m now free.",
+      "I helped someone get an abortion 40 years ago, today I received His mercy and am really healed.",
+      "I was asking God how I could make it up to Him by witnessing for life and then I saw your shirt. That was the answer to my prayer."
+    ],
+    "items": [
+      { "name": "Support After Abortion", "url": "http://www.supportafterabortion.com", "phone": "", "tel": "" },
+      { "name": "Elliot Institute", "url": "http://www.afterabortion.org/", "phone": "", "tel": "" },
+      { "name": "Project Rachel National", "url": "http://www.noparh.org/", "phone": "1-800-593-2273", "tel": "+18005932273" },
+      { "name": "Hope After Abortion", "url": "http://hopeafterabortion.com/", "phone": "1-888-456-4673", "tel": "+18884564673", "moreLabel": "Find Help", "moreUrl": "http://hopeafterabortion.com/?page_id=88" },
+      { "name": "Rachel’s Vineyard", "url": "http://www.rachelsvineyard.org/", "phone": "1-877-467-3463", "tel": "+18774673463" }
+    ]
+  },
+  "adoption": { "title": "Free Adoption Help", "url": "http://www.freeadoptionhelp.com" },
+  "workers": { "title": "Abortion workers help", "url": "https://abortionworker.com/" },
+  "outreach": {
+    "title": "Sidewalk Outreach",
+    "audiences": ["Mothers", "Influencers", "Workers", "Public"],
+    "roles": [
+      "Prayer",
+      "Advocate: to reach mothers, influencers, workers.",
+      "Teammate: for videotaping and witness.",
+      "Public witness: with mother focused signs."
+    ],
+    "steps": ["Pray", "Greet", "Listen", "Comfort", "Safe environment", "Resources and follow up"]
+  }
+}

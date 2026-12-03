@@ -18,7 +18,14 @@
 </head>
 <body class="{{ bodyClass }}">
 <a class="skip" href="#main">Skip to content</a>
+{% macro link(i, href) %}<a href="{{ href }}"{% if not i.url %} target="_blank" rel="noopener"{% endif %}>{{ i.label }}{% if not i.url %} <span class="ext" aria-hidden="true">↗</span>{% endif %}</a>{% endmacro %}
 {% if site.proposal %}<div class="proposal" role="note">{{ site.proposalText }}</div>{% endif %}
+<aside class="helpbar" aria-label="24 hour help">
+  <div class="helpbar__in">
+    <p><a class="helpbar__label" href="/help/">24 hour Help</a>{% for h in help.hotlines | head(2) %}<a class="helpbar__num" href="tel:{{ h.tel }}">{{ h.number }}</a>{% endfor %}</p>
+    <a class="helpbar__more" href="/help/">{{ help.title }}</a>
+  </div>
+</aside>
 <header class="masthead">
   <div class="masthead__in">
     <a class="brand" href="/" aria-label="LIFE Runners home"><img src="/images/logo-navy.png" alt="LIFE Runners" width="650" height="381"></a>
@@ -26,10 +33,14 @@
     <nav id="nav" class="nav" aria-label="Main">
       <ul>
         {% for item in nav.main %}
-        <li class="{% if item.children %}has-sub{% endif %}{% if page.url == item.url %} is-here{% endif %}">
-          <a href="{{ item.url }}"{% if item.external %} target="_blank" rel="noopener"{% endif %}>{{ item.label }}{% if item.external %} <span aria-hidden="true">↗</span>{% endif %}</a>
+        <li class="{% if item.children %}has-sub{% endif %}{% if item.url == "/help/" %} nav__help{% endif %}{% if item | here(page.url) %} is-here{% endif %}">
+          {{ link(item, item.url or site[item.site]) }}
           {% if item.children %}
-          <ul class="sub">{% for c in item.children %}<li><a href="{{ c.url }}">{{ c.label }}</a></li>{% endfor %}</ul>
+          <ul class="sub">
+            {% for c in item.children %}{% if not (c.url == "/banquet/" and not banquet.show) %}
+            <li><a href="{{ c.url or site[c.site] }}"{% if not c.url %} target="_blank" rel="noopener"{% endif %}>{{ c.label }}{% if not c.url %} <span class="ext" aria-hidden="true">↗</span>{% endif %}{% if c.note == "relay" %}<small>{{ relay.dates }}</small>{% elif c.note == "banquet" %}<small>{{ banquet.date }}</small>{% endif %}</a></li>
+            {% endif %}{% endfor %}
+          </ul>
           {% endif %}
         </li>
         {% endfor %}
@@ -46,6 +57,20 @@
 {{ content | safe }}
 </main>
 
+{% set on = onward[page.url] %}
+{% if on %}
+<nav class="onward" aria-label="Keep going">
+  <div class="wrap">
+    <p class="eyebrow">Keep going</p>
+    <ul>
+      {% for o in on %}{% if not (o.url == "/banquet/" and not banquet.show) %}
+      <li><a href="{{ o.url or site[o.site] }}"{% if not o.url %} target="_blank" rel="noopener"{% endif %}><small>{{ o.group }}</small><b>{{ o.label }}</b></a></li>
+      {% endif %}{% endfor %}
+    </ul>
+  </div>
+</nav>
+{% endif %}
+
 <footer class="foot">
   <div class="foot__band">
     <div class="wrap foot__band-in">
@@ -53,28 +78,34 @@
       <div class="foot__band-cta"><a class="btn btn--white" href="/join/">Join the Team</a><a class="btn btn--line" href="/give/">Give</a></div>
     </div>
   </div>
-  <div class="wrap foot__grid">
-    <div class="foot__brand">
-      <img src="/images/logo-white.png" alt="LIFE Runners" width="650" height="383">
-      <p>{{ site.slogan }}</p>
-      <p class="foot__addr">LIFE Runners<br>{{ site.mailing }}<br><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+  <div class="wrap foot__help">
+    <div>
+      <h2><a href="/help/">{{ help.title }}</a></h2>
+      <p>{{ help.lede }}</p>
     </div>
+    <ul>
+      {% for h in help.hotlines %}<li><a href="tel:{{ h.tel }}"><span>{{ h.label }}</span><b>{{ h.number }}</b></a></li>{% endfor %}
+    </ul>
+  </div>
+  <div class="wrap foot__grid">
     <div>
       <h2>Team</h2>
-      <ul><li><a href="/join/">Join the Team</a></li><li><a href="/chapters/">Chapters</a></li><li><a href="/relay/">A-Cross America Relay</a></li><li><a href="/banquet/">Banquet</a></li><li><a href="/training/">Training</a></li></ul>
+      <ul>{% for t in nav.team %}<li>{{ link(t, t.url or site[t.site]) }}</li>{% endfor %}</ul>
     </div>
+    {% for item in nav.main %}{% if item.children %}
     <div>
-      <h2>Faith</h2>
-      <ul><li><a href="/creed/">LIFE Runners Creed</a></li><li><a href="/creed/#patron">Patron St. Padre Pio</a></li><li><a href="{{ site.devotionsUrl }}">Devotions</a></li><li><a href="{{ site.prayerWallUrl }}">Prayer Wall</a></li></ul>
+      <h2>{{ item.label }}</h2>
+      <ul>{% for c in item.children %}{% if not (c.url == "/banquet/" and not banquet.show) %}<li>{{ link(c, c.url or site[c.site]) }}</li>{% endif %}{% endfor %}</ul>
     </div>
+    {% endif %}{% endfor %}
+  </div>
+  <div class="wrap foot__brand">
+    <img src="/images/logo-white.png" alt="LIFE Runners" width="650" height="383">
     <div>
-      <h2>Learn</h2>
-      <ul><li><a href="/about/">About</a></li><li><a href="/leaders/">Leaders</a></li><li><a href="/facts/">Facts of Life</a></li><li><a href="/lives-saved/">Lives Saved</a></li><li><a href="/media/">Media</a></li><li><a href="/help/">Help and Healing</a></li></ul>
+      <p class="foot__slogan">{{ site.slogan }}</p>
+      <p class="foot__addr">LIFE Runners, {{ site.mailing }} · <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
     </div>
-    <div>
-      <h2>Connect</h2>
-      <ul>{% for s in site.social %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.label }}</a></li>{% endfor %}<li><a href="{{ site.storeUrl }}" target="_blank" rel="noopener">Gear store</a></li><li><a href="/contact/">Contact</a></li></ul>
-    </div>
+    <ul class="foot__social">{% for s in site.social %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.label }}</a></li>{% endfor %}</ul>
   </div>
   <div class="wrap foot__base">
     <p>© {{ "now" | year }} LIFE Runners. Gifts are tax-deductible. {% for t in site.trust %}<a href="{{ t.url }}" target="_blank" rel="noopener">{{ t.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
@@ -82,8 +113,13 @@
   </div>
 </footer>
 <script>
-(function(){var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';n.style.setProperty('--top',document.querySelector('.masthead').getBoundingClientRect().bottom+'px');b.setAttribute('aria-expanded',String(!o));document.body.classList.toggle('nav-open',!o)});
-if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});document.querySelectorAll('[data-reveal]').forEach(function(el){el.classList.add('pre');io.observe(el)})}})();
+(function(){var d=document,b=d.querySelector('.menu-btn'),n=d.getElementById('nav'),m=d.querySelector('.masthead');
+function mast(){d.documentElement.style.setProperty('--mast',m.offsetHeight+'px')}mast();addEventListener('resize',mast);
+function menu(o){n.style.setProperty('--top',m.getBoundingClientRect().bottom+'px');b.setAttribute('aria-expanded',String(o));d.body.classList.toggle('nav-open',o)}
+b.addEventListener('click',function(){menu(b.getAttribute('aria-expanded')!=='true')});
+n.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.body.classList.contains('nav-open')){menu(false);b.focus()}});
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});d.querySelectorAll('[data-reveal]').forEach(function(el){el.classList.add('pre');io.observe(el)})}})();
 </script>
 <!-- View desktop version toggle (Lickity Split) -->
 <script>(function(){var K='lsw-desktop',m=document.querySelector('meta[name="viewport"]');if(!m)return;var orig=m.getAttribute('content')||'width=device-width, initial-scale=1',on=sessionStorage.getItem(K)==='1',mobile=window.matchMedia('(max-width: 900px)').matches;if(!mobile&&!on)return;function apply(){m.setAttribute('content',on?'width=1200':orig)}apply();var a=document.createElement('a');a.href='#';a.className='view-desktop';a.textContent=on?'View mobile version':'View desktop version';a.addEventListener('click',function(e){e.preventDefault();on=!on;sessionStorage.setItem(K,on?'1':'0');apply();a.textContent=on?'View mobile version':'View desktop version';window.scrollTo(0,0)});var f=document.querySelector('.foot__base');(f||document.body).appendChild(a)})();</script>

@@ -1,0 +1,16 @@
+{
+  "speaking": [
+    { "url": "https://youtu.be/Y1Zdhvy7jB0", "title": "Chicago March for Life", "where": "Chicago, IL", "date": "11 Jan 2020" },
+    { "url": "https://youtu.be/mDkn6lmaJQg", "title": "Stand your ground, All In Christ for Pro-Life!", "where": "Rome Life Forum, Italy", "date": "4 Dec 2025" },
+    { "url": "https://youtu.be/AiTYKANCjCU", "title": "Remember The Alamo", "where": "Archbishop’s Prayer Breakfast, San Antonio TX", "date": "30 May 2023" },
+    { "url": "https://youtu.be/898kFbWmvmk", "title": "Living Pro-Life with heroic virtue", "where": "Notre Dame High School, Cape Girardeau MO", "date": "25 Oct 2023" }
+  ],
+  "mediaVideo": { "url": "https://www.youtube.com/watch?v=Mca81xizbtY", "outlet": "EWTN Pro-Life Weekly", "title": "Thousands take part in Pro-Life Relay", "date": "11 Nov 2026" },
+  "media": [
+    { "outlet": "Vatican Media, St. Peter’s Square Jumbotron", "title": "LIFE Runners met with Pope Leo", "date": "6 Dec 2025", "url": "https://youtu.be/ha4uVFnNwTg?feature=shared" },
+    { "outlet": "EWTN News", "title": "LIFE Runners complete global relay", "date": "2 Nov 2026", "url": "https://www.ewtnnews.com/world/us/plru-bishops-celebrate-prcs" },
+    { "outlet": "National Catholic Register", "title": "10,000 pro-lifers join LIFE Runners relay across the U.S", "date": "1 Nov 2025", "url": "https://www.ncregister.com/cna/10-000-pro-lifers-join-life-runners-annual-relay-across-the-u-s" },
+    { "outlet": "Good Morning America and ABC News", "title": "Mom sets likely world record pushing baby stroller", "date": "2 Dec 2019", "url": "https://abcnews.go.com/GMA/Wellness/mom-sets-world-record-half-marathon-pushing-stroller/story?id=67437565" },
+    { "outlet": "Fox News", "title": "Guinness Book of World Records half marathon time bested by mom", "date": "27 Nov 2019", "url": "https://www.foxnews.com/sports/stroller-mom-running-record-guinness-book" }
+  ]
+}

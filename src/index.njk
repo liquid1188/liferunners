@@ -12,9 +12,20 @@ bodyClass: home
     <p class="eyebrow eyebrow--light">{{ h.heroEyebrow }}</p>
     <h1 class="jersey"><span class="jersey__big">{{ h.heroLine1 }}</span><span class="jersey__mid">{{ h.heroLine2 }}</span><span class="jersey__verse">{{ h.heroVerse }}</span></h1>
     <p class="hero__text">{{ h.heroText }}</p>
-    <div class="hero__cta"><a class="btn btn--white" href="/join/">Join the Team</a><a class="btn btn--line" href="/relay/">Relay with Us</a></div>
+    <p class="hero__rule">{{ h.heroRule }}</p>
+    <div class="hero__cta"><a class="btn btn--white" href="/join/">Join the Team</a></div>
   </div>
 </section>
+
+<nav class="start" aria-label="Start here">
+  <ol class="start__list">
+    <li><a href="/join/"><b>Join the Team</b><span>Wear your witness!</span></a></li>
+    <li><a href="{{ site.storeUrl }}" target="_blank" rel="noopener"><b>Get the jersey</b><span>Shirts, jackets, signs, and gear.</span></a></li>
+    <li><a href="/chapters/"><b>Start a chapter</b><span>Huddle with teammates.</span></a></li>
+    <li><a href="/relay/"><b>Relay with us</b><span>{{ relay.dates }}</span></a></li>
+    <li><a href="/give/"><b>Give</b><span>Support our life-saving team.</span></a></li>
+  </ol>
+</nav>
 
 <section class="one">
   <div class="wrap one__in" data-reveal>
@@ -23,6 +34,10 @@ bodyClass: home
       <p class="one__text">{{ h.statText }}</p>
       {% if h.statSource %}<p class="one__source">Source: <a href="{{ h.statSourceUrl }}" target="_blank" rel="noopener">{{ h.statSource }}</a></p>{% endif %}
       <p class="one__note">{{ h.statNote }}</p>
+    </div>
+    <div class="one__help">
+      <p><a href="/help/">{{ help.title }}</a><span>{{ help.lede | lastClause | safe }}</span></p>
+      <div class="one__tels">{% for t in help.hotlines | head(2) %}<a class="tel" href="tel:{{ t.tel }}">{% include "phone.njk" %}{{ t.number }}</a>{% endfor %}</div>
     </div>
   </div>
 </section>
@@ -44,8 +59,10 @@ bodyClass: home
   </div>
 </section>
 
-<section class="bibs" aria-label="Team roster">
+<section class="bibs" aria-label="Mission and team roster">
   <div class="wrap">
+    <p class="eyebrow">Mission</p>
+    <h2 class="h2 bibs__mission">{{ site.mission }}</h2>
     <ul class="bibs__row">
       {% for s in site.stats %}
       <li class="bib" data-reveal><span class="bib__label">{{ s.label }}</span><span class="bib__num">{{ s.number }}</span><span class="bib__foot">LIFE Runners</span></li>

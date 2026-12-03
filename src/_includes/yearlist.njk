@@ -1,0 +1,36 @@
+{# One list, newest first, grouped by year. Needs: list, listId, one, many #}
+{% set groups = list | byYear %}
+<div class="ylist" data-ylist="{{ listId }}" data-one="{{ one }}" data-many="{{ many }}">
+  <div class="yrail" role="group" aria-label="Show one year" style="--n:{{ groups | length }}">
+    <button type="button" class="yrail__all is-on" data-y="" aria-pressed="true"><span>All</span><small>{{ list | length }}</small></button>
+    {% for g in groups | reverse %}<button type="button" data-y="{{ g.year }}" aria-pressed="false" style="--h:{{ g.pct }}"><small data-n>{{ g.items | length }}</small><i></i><span>{{ g.year }}</span></button>{% endfor %}
+  </div>
+  <div class="filter">
+    <label class="filter__year"><span class="sr">Year</span><select data-year><option value="">All years</option>{% for g in groups %}<option value="{{ g.year }}">{{ g.year }} ({{ g.items | length }})</option>{% endfor %}</select></label>
+    <label class="filter__q"><span class="sr">Search</span><input type="search" data-q placeholder="Search by outlet, place, or topic"></label>
+    <p class="filter__count" data-count aria-live="polite"></p>
+  </div>
+  {% for g in groups %}
+  <section class="ygroup" data-y="{{ g.year }}">
+    <h3 class="ygroup__h"><span>{{ g.year }}</span><small data-n>{{ g.items | length }}</small></h3>
+    <ol class="flist">
+      {% for i in g.items %}<li>{% if i.url %}<a href="{{ i.url }}" target="_blank" rel="noopener">{% endif %}<span class="flist__date">{{ i.date }}</span><b>{{ i.outlet or i.title }}</b><span>{% if i.outlet %}{{ i.title }}{% endif %}{% if i.url | ytid %} <em class="flist__tag">Video</em>{% endif %}</span>{% if i.url %}</a>{% endif %}</li>{% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+  <p class="ylist__none" data-none hidden>Nothing matches that search.</p>
+  <button type="button" class="btn btn--ghost flist__more" data-more hidden>Show more</button>
+</div>
+<script>
+(function(){var w=document.querySelector('[data-ylist="{{ listId }}"]'),gs=[].slice.call(w.querySelectorAll('.ygroup')),rail=[].slice.call(w.querySelectorAll('.yrail button')),ys=w.querySelector('[data-year]'),q=w.querySelector('[data-q]'),c=w.querySelector('[data-count]'),more=w.querySelector('[data-more]'),none=w.querySelector('[data-none]'),year='',limit=40;
+gs.forEach(function(g){g._li=[].slice.call(g.querySelectorAll('li'));g._li.forEach(function(li){li._t=li.textContent.toLowerCase()})});
+function run(){var t=q.value.trim().toLowerCase(),n=0,shown=0,per={},cap=year?1e9:limit;
+gs.forEach(function(g){var y=g.dataset.y,m=0,vis=0,on=!year||y===year;
+g._li.forEach(function(li){var ok=!t||li._t.indexOf(t)>-1;if(ok)m++;if(ok&&on){n++;var v=shown<cap;li.hidden=!v;if(v){shown++;vis++}}else li.hidden=true});
+per[y]=m;g.hidden=!vis;g.querySelector('[data-n]').textContent=on?m:0});
+rail.forEach(function(b){var y=b.dataset.y,on=y===year;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',String(on));if(y){b.querySelector('[data-n]').textContent=per[y];b.classList.toggle('is-empty',!per[y])}});
+ys.value=year;c.textContent=n+' '+(n===1?w.dataset.one:w.dataset.many)+(year?' in '+year:'');none.hidden=n>0;more.hidden=n<=shown}
+function pick(y){year=y;limit=40;run()}
+rail.forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.y===year?'':b.dataset.y)})});
+ys.addEventListener('change',function(){pick(ys.value)});q.addEventListener('input',function(){limit=40;run()});more.addEventListener('click',function(){limit+=80;run()});run()})();
+</script>

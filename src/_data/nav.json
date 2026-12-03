@@ -6,17 +6,36 @@
       { "label": "Leaders and bishops", "url": "/leaders/" },
       { "label": "Lives saved", "url": "/lives-saved/" },
       { "label": "Facts of Life", "url": "/facts/" },
-      { "label": "Media", "url": "/media/" }
+      { "label": "Media", "url": "/media/" },
+      { "label": "Team updates", "site": "updatesUrl" }
     ]},
-    { "label": "Relay", "url": "/relay/" },
     { "label": "Chapters", "url": "/chapters/", "children": [
-      { "label": "Start or find a chapter", "url": "/chapters/" },
+      { "label": "City and school chapters", "url": "/chapters/" },
       { "label": "Represent: tips and code", "url": "/chapters/#represent" },
       { "label": "Training", "url": "/training/" }
     ]},
-    { "label": "Creed", "url": "/creed/" },
-    { "label": "Dr. Pat", "url": "/dr-pat/" },
-    { "label": "Help", "url": "/help/" },
-    { "label": "Gear", "url": "https://stores.inksoft.com/liferunners/shop/home", "external": true }
+    { "label": "Events", "url": "/relay/", "children": [
+      { "label": "A-Cross America Relay", "url": "/relay/", "note": "relay" },
+      { "label": "Banquet", "url": "/banquet/", "note": "banquet" }
+    ]},
+    { "label": "Faith", "url": "/creed/", "children": [
+      { "label": "LIFE Runners Creed", "url": "/creed/" },
+      { "label": "Patron St. Padre Pio", "url": "/creed/#patron" },
+      { "label": "Daily Devotions", "site": "devotionsUrl" },
+      { "label": "Prayer Wall", "site": "prayerWallUrl" }
+    ]},
+    { "label": "Dr. Pat", "url": "/dr-pat/", "children": [
+      { "label": "Invite Dr. Pat to speak", "url": "/dr-pat/" },
+      { "label": "Watch Dr. Pat speak", "url": "/dr-pat/#watch" },
+      { "label": "Talks and events", "url": "/dr-pat/#talks" }
+    ]},
+    { "label": "Gear", "site": "storeUrl" },
+    { "label": "Help", "url": "/help/" }
+  ],
+  "team": [
+    { "label": "Join the Team", "url": "/join/" },
+    { "label": "Gear store", "site": "storeUrl" },
+    { "label": "Give", "url": "/give/" },
+    { "label": "Contact", "url": "/contact/" }
   ]
 }
