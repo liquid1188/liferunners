@@ -1,0 +1,78 @@
+---
+layout: base.njk
+title: About
+description: "World's largest Pro-Life team, founded with prayers, devotions, and teamwork."
+permalink: /about/
+---
+<header class="pagehead">
+  <div class="wrap">
+    <p class="eyebrow">About LIFE Runners</p>
+    <h1>{{ site.slogan }}</h1>
+    <p class="lede">Join Team. Pray Creed. Wear Jersey. Running optional.</p>
+  </div>
+</header>
+
+<section class="wrap creedline">
+  <dl class="pillars">
+    <div><dt>Mission</dt><dd>{{ site.mission }}</dd></div>
+    <div><dt>Slogan</dt><dd>{{ site.slogan }}</dd></div>
+    <div><dt>Cheer</dt><dd>{{ site.cheer }}</dd></div>
+    <div><dt>Jersey</dt><dd>“REMEMBER The Unborn, Jer 1:5”</dd></div>
+  </dl>
+</section>
+
+<section class="wrap twocol">
+  <div class="prose">
+    <h2>Why LIFE Runners?</h2>
+    <p class="big">{{ home.statNumber }} {{ home.statText }}</p>
+    <p>{{ about.why }}</p>
+    <p>We unite for local <a href="/chapters/">chapter huddles</a> and the international <a href="/relay/">A-Cross America Relay for Pro-Life</a>.</p>
+  </div>
+  <figure class="framed"><img src="/images/students-relay-collage-1280.webp" alt="Students in blue LIFE Runners shirts running and wearing Relay medals" width="1280" height="1272" loading="lazy"></figure>
+</section>
+
+<section id="jersey" class="band band--blue">
+  <div class="wrap twocol twocol--flip">
+    <figure class="jersey-explained__img" data-reveal>{% include "jerseyback.njk" %}</figure>
+    <div>
+      <p class="eyebrow eyebrow--light">The jersey</p>
+      <h2 class="h2">The Trinity on the front, the message on the back.</h2>
+      <dl class="marks marks--light">{% for j in about.jersey %}<div><dt>{{ j.mark }}</dt><dd>{{ j.text }}</dd></div>{% endfor %}</dl>
+      <a class="btn btn--white" href="{{ site.storeUrl }}" target="_blank" rel="noopener">Order here</a>
+    </div>
+  </div>
+</section>
+
+<section id="patron" class="wrap twocol">
+  <div class="prose">
+    <p class="eyebrow">The miraculous encounter</p>
+    <h2>Patron St. Padre Pio</h2>
+    <p>{{ creed.patron }}</p>
+    <p class="prayer">“{{ creed.pioPrayer }}”</p>
+    <p><a href="{{ creed.pioVideo }}">Watch the story</a></p>
+  </div>
+  <figure class="framed"><img src="/images/march-signs.webp" alt="Students at a march for life hold REMEMBER The Unborn signs" width="1324" height="1120" loading="lazy"></figure>
+</section>
+
+<section id="history" class="wrap">
+  <p class="eyebrow">History</p>
+  <h2 class="h2">From 12 teammates to {{ site.stats[0].number }}.</h2>
+  <ol class="timeline">
+    {% for y in about.history %}<li data-reveal><span class="timeline__year">{{ y.year }}</span><p>{{ y.text }}</p></li>{% endfor %}
+  </ol>
+</section>
+
+<section id="impact" class="band band--paper">
+  <div class="wrap">
+    <p class="eyebrow">Impact</p>
+    <h2 class="h2">{{ about.impactYear }}: millions of life-saving messages.</h2>
+    <ol class="impact">{% for i in about.impact %}<li data-reveal>{{ i }}</li>{% endfor %}</ol>
+  </div>
+</section>
+
+<section class="wrap roster">
+  <p class="eyebrow">Roster</p>
+  <h2 class="h2">All 50 states and {{ site.stats[1].number }} nations.</h2>
+  <div class="roster__in"><p class="roster__list">{{ chapters.nations }}</p>
+  <figure class="framed"><img src="/images/liberia-chapter.webp" alt="LIFE Runners chapter in Monrovia, Liberia, waving in blue shirts" width="960" height="540" loading="lazy"><figcaption class="muted">Monrovia, Liberia, a champion chapter since 2018.</figcaption></figure></div>
+</section>

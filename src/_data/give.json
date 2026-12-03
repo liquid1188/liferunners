@@ -1,0 +1,21 @@
+{
+  "intro": "Thank you for blessing our life-saving ministry work. Give online, one time or monthly. Gifts are tax-deductible.",
+  "why": "Your support amplifies the \"REMEMBER The Unborn\" message. School chapters help students become heroically Pro-Life, and the jersey brings a positive Pro-Life message to school, church, the grocery store, work, and races, encouraging mothers and fathers to choose life.",
+  "monthlyNote": "Monthly gifts of $10 or more can request an annual Relay shirt and a Banquet seat.",
+  "levels": [
+    { "name": "Bronze Friends", "amount": "$10", "gifts": "Shirt, medal" },
+    { "name": "Silver Friends", "amount": "$25", "gifts": "Shirt, medal, devotional" },
+    { "name": "Gold Friends", "amount": "$50", "gifts": "Shirt, medal, baton, devotional" },
+    { "name": "Bronze Partners", "amount": "$100", "gifts": "Jacket, shirt, medal, baton, devotional" },
+    { "name": "Silver Partners", "amount": "$200", "gifts": "2 jackets, 2 shirts, 2 medals, baton, devotional" },
+    { "name": "Gold Partners", "amount": "$400+", "gifts": "2 jackets, 2 shirts, 2 medals, 2 batons, 2 devotionals" }
+  ],
+  "otherWays": [
+    { "label": "Stock and grain", "url": "https://www.liferunners.org/noncashassets/" },
+    { "label": "Realtor fee (Real Estate for Life)", "url": "https://www.liferunners.org/real-estate-for-life-benefits-life-runners/" },
+    { "label": "Legacy gift in your will", "url": "https://mycatholicwill.com/liferunners" },
+    { "label": "Facebook birthday fundraiser", "url": "https://www.facebook.com/fundraisers" },
+    { "label": "Charity Mobile", "url": "https://www.charitymobile.com/" },
+    { "label": "Memorial and matching gifts", "url": "/contact/" }
+  ]
+}

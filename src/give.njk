@@ -1,0 +1,44 @@
+---
+layout: base.njk
+title: Give
+description: "Support the LIFE Runners messaging ministry. One-time or monthly, tax-deductible."
+permalink: /give/
+---
+<header class="pagehead pagehead--blue">
+  <div class="wrap givehead">
+    <div>
+      <p class="eyebrow eyebrow--light">Give</p>
+      <h1>Thank you for your holy teamwork.</h1>
+      <p class="lede">{{ give.intro }}</p>
+      <div class="hero__cta"><a class="btn btn--white" href="{{ site.giveUrl }}">Give online</a></div>
+      <p class="givehead__trust">{% for t in site.trust %}<a href="{{ t.url }}" target="_blank" rel="noopener">{{ t.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    </div>
+  </div>
+</header>
+
+<section class="wrap twocol">
+  <div class="prose">
+    <h2>Why give</h2>
+    <p>{{ give.why }}</p>
+    <p><a href="/about/#impact">See the impact report</a></p>
+  </div>
+  <figure class="framed"><img src="/images/march-signs.webp" alt="Students at a march hold REMEMBER The Unborn signs" width="1324" height="1120" loading="lazy"></figure>
+</section>
+
+<section class="band band--paper">
+  <div class="wrap">
+    <p class="eyebrow">Monthly giving</p>
+    <h2 class="h2">Gifts of thanks for monthly teammates</h2>
+    <p class="muted">{{ give.monthlyNote }}</p>
+    <ol class="levels">
+      {% for l in give.levels %}<li data-reveal><span class="levels__amt">{{ l.amount }}<small>/month</small></span><h3>{{ l.name }}</h3><p>{{ l.gifts }}</p></li>{% endfor %}
+    </ol>
+    <a class="btn btn--blue" href="{{ site.giveUrl }}">Set up monthly giving</a>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="h2">More ways to give</h2>
+  <ul class="ways-list">{% for w in give.otherWays %}<li><a href="{{ w.url }}">{{ w.label }}</a></li>{% endfor %}</ul>
+  <p class="muted">Mail a check to LIFE Runners, {{ site.mailing }}.</p>
+</section>

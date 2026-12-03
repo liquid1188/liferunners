@@ -1,0 +1,47 @@
+---
+layout: base.njk
+title: LIFE Runners Creed
+description: "Pray the LIFE Runners Creed to end abortion and heal wounds, for PEACE."
+permalink: /creed/
+bodyClass: creedpage
+---
+<header class="pagehead pagehead--navy">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--light">LIFE Runners Creed</p>
+    <h1>Pray to end abortion and heal wounds, for PEACE.</h1>
+  </div>
+</header>
+
+<section class="wrap creed">
+  <p class="creed__open">{{ creed.opening }}</p>
+  <ol class="creed__lines">
+    {% for l in creed.lines %}
+    <li data-reveal><span class="creed__letter" aria-hidden="true">{{ l.letter }}</span><p>{{ l.text }}</p></li>
+    {% endfor %}
+  </ol>
+  <p class="creed__close">{{ creed.closing }}</p>
+  <p class="creed__inter">{{ creed.intercessions }}</p>
+</section>
+
+<section class="band band--paper">
+  <div class="wrap twocol">
+    <div class="prose">
+      <h2>Why P-E-A-C-E</h2>
+      <p>{{ creed.peaceNote }}</p>
+      <p class="prayer">“{{ creed.teresa }}”</p>
+      <p>St. Mother Teresa</p>
+    </div>
+    <div id="patron" class="prose">
+      <h2>Patron St. Padre Pio</h2>
+      <p>{{ creed.patron }}</p>
+      <p class="prayer">“{{ creed.pioPrayer }}”</p>
+      <p><a href="{{ creed.pioVideo }}">Watch the story</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap morefaith">
+  <a href="{{ site.devotionsUrl }}"><b>Daily devotions</b><span>One-minute devotions from teammates</span></a>
+  <a href="{{ site.prayerWallUrl }}"><b>Prayer Wall</b><span>Share an intention with the team</span></a>
+  <a href="{{ site.devotionalUrl }}" target="_blank" rel="noopener"><b>Devotions book</b><span>366 devotions, one for each day</span></a>
+</section>

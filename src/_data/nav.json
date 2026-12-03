@@ -1,0 +1,22 @@
+{
+  "main": [
+    { "label": "About", "url": "/about/", "children": [
+      { "label": "Mission and jersey", "url": "/about/" },
+      { "label": "History and impact", "url": "/about/#history" },
+      { "label": "Leaders and bishops", "url": "/leaders/" },
+      { "label": "Lives saved", "url": "/lives-saved/" },
+      { "label": "Facts of Life", "url": "/facts/" },
+      { "label": "Media", "url": "/media/" }
+    ]},
+    { "label": "Relay", "url": "/relay/" },
+    { "label": "Chapters", "url": "/chapters/", "children": [
+      { "label": "Start or find a chapter", "url": "/chapters/" },
+      { "label": "Represent: tips and code", "url": "/chapters/#represent" },
+      { "label": "Training", "url": "/training/" }
+    ]},
+    { "label": "Creed", "url": "/creed/" },
+    { "label": "Dr. Pat", "url": "/dr-pat/" },
+    { "label": "Help", "url": "/help/" },
+    { "label": "Gear", "url": "https://stores.inksoft.com/liferunners/shop/home", "external": true }
+  ]
+}

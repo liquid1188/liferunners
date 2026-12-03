@@ -1,0 +1,13 @@
+---
+layout: base.njk
+---
+<header class="pagehead">
+  <div class="wrap">
+    <p class="eyebrow">{{ eyebrow or "LIFE Runners" }}</p>
+    <h1>{{ title }}</h1>
+    {% if description %}<p class="lede">{{ description }}</p>{% endif %}
+  </div>
+</header>
+<article class="wrap prose">
+{{ content | safe }}
+</article>

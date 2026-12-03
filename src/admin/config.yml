@@ -1,0 +1,213 @@
+# LIFE Runners site editor (Sveltia CMS).
+# Sign in with GitHub. Every save publishes to the site within about two minutes.
+backend:
+  name: github
+  repo: liquid1188/liferunners
+  branch: main
+
+site_url: https://liquid1188.github.io/liferunners
+media_folder: src/images
+public_folder: /images
+
+# Every picture is saved as WebP at up to 2560 pixels on its longest side.
+media_libraries:
+  all:
+    transformations:
+      raster_image: { format: webp, quality: 88, width: 2560, height: 2560 }
+  default:
+    config: { max_file_size: 52428800, slugify_filename: true }
+
+collections:
+  - name: settings
+    label: Site settings and pages
+    description: "Everything on the site lives here. Open a page, change the words, and press Save."
+    files:
+      - name: site
+        label: "Team numbers, links, and contact"
+        file: src/_data/site.json
+        fields:
+          - { name: stats, label: "Team numbers (race bibs on the homepage)", widget: list, hint: "Change a number here and it updates everywhere on the site.", fields: [{ name: number, label: Number }, { name: label, label: Label }] }
+          - { name: mission, label: Mission }
+          - { name: slogan, label: Slogan }
+          - { name: cheer, label: Cheer }
+          - { name: mailing, label: Mailing address }
+          - { name: email, label: Team email }
+          - { name: joinUrl, label: "Join form link" }
+          - { name: giveUrl, label: "Give online link" }
+          - { name: storeUrl, label: "Gear store link" }
+          - { name: devotionsUrl, label: "Daily devotions link" }
+          - { name: updatesUrl, label: "Team updates link" }
+          - { name: prayerWallUrl, label: "Prayer Wall link" }
+          - { name: social, label: Social links, widget: list, fields: [{ name: label, label: Name }, { name: url, label: Link }] }
+          - { name: trust, label: Charity ratings, widget: list, fields: [{ name: label, label: Label }, { name: url, label: Link }] }
+          - { name: proposal, label: "Show the draft notice at the top", widget: boolean }
+          - { name: proposalText, label: Draft notice text }
+          - { name: setupMode, label: "Hide from search engines (turn off at launch)", widget: boolean }
+          - { name: web3formsKey, label: "Contact form key (Web3Forms)", required: false }
+          - { name: name, label: Site name }
+          - { name: tagline, label: Tagline }
+          - { name: description, label: "Search description", widget: text }
+          - { name: url, label: Web address }
+      - name: home
+        label: Homepage
+        file: src/_data/home.json
+        fields:
+          - { name: heroEyebrow, label: "Small line above the jersey type" }
+          - { name: heroLine1, label: "Jersey line 1" }
+          - { name: heroLine2, label: "Jersey line 2" }
+          - { name: heroVerse, label: "Verse" }
+          - { name: heroText, label: "Hero sentence", widget: text }
+          - { name: heroImage, label: "Hero photo", widget: image, hint: "A wide photo, at least 2000 pixels across." }
+          - { name: heroImageAlt, label: "What the hero photo shows" }
+          - { name: statNumber, label: "Big number" }
+          - { name: statText, label: "Big number sentence", widget: text }
+          - { name: statNote, label: "Note under it", widget: text }
+          - { name: ways, label: "Three ways", widget: list, max: 3, fields: [{ name: title, label: Title }, { name: text, label: Text, widget: text }, { name: link, label: Link }, { name: linkText, label: Link words }] }
+          - { name: popeQuote, label: "Featured quote" }
+          - { name: popeCredit, label: "Quote credit", widget: text }
+          - { name: popeImage, label: "Quote photo", widget: image }
+          - { name: popeImageAlt, label: "What the photo shows" }
+          - { name: testimonials, label: Teammate quotes, widget: list, fields: [{ name: quote, label: Quote, widget: text }, { name: name, label: Name }, { name: role, label: Role }] }
+      - name: relay
+        label: A-Cross America Relay
+        file: src/_data/relay.json
+        fields:
+          - { name: title, label: Title }
+          - { name: dates, label: Dates }
+          - { name: miles, label: Miles }
+          - { name: intro, label: Intro, widget: text }
+          - { name: course, label: Course, widget: text }
+          - { name: map, label: Course map, widget: image }
+          - { name: mapAlt, label: "What the map shows" }
+          - { name: registerUrl, label: "Registration link (leave empty until it opens)", required: false }
+          - { name: registerNote, label: "Registration note" }
+          - { name: steps, label: Steps, widget: list, fields: [{ name: title, label: Title }, { name: text, label: Text, widget: text }] }
+          - { name: kickoffs, label: "Kickoffs and finish", widget: list, summary: "{{fields.leg}} · {{fields.where}}", fields: [{ name: leg, label: "Leg (West, East, South, North, Finish)" }, { name: where, label: City }, { name: when, label: "Time and date" }, { name: text, label: Details, widget: text }] }
+          - { name: press, label: "In the news", widget: list, fields: [{ name: outlet, label: Outlet }, { name: date, label: Date }, { name: title, label: Headline }, { name: url, label: Link }] }
+          - { name: quotes, label: Quotes, widget: list, fields: [{ name: quote, label: Quote, widget: text }, { name: name, label: Name }] }
+          - { name: sponsorsLabel, label: "Sponsors heading" }
+          - { name: sponsors, label: Sponsors, widget: list }
+          - { name: inspiration, label: Inspiration, widget: text }
+          - { name: faqUrl, label: FAQ link }
+          - { name: photosUrl, label: Photo submission link }
+      - name: banquet
+        label: Banquet
+        file: src/_data/banquet.json
+        fields:
+          - { name: show, label: Show banquet page, widget: boolean }
+          - { name: title, label: Title }
+          - { name: year, label: Year }
+          - { name: registration, label: "Registration status line" }
+          - { name: registerUrl, label: "Registration link (leave empty until it opens)", required: false }
+          - { name: date, label: Date }
+          - { name: venue, label: Venue }
+          - { name: speaker, label: Speaker }
+          - { name: prayers, label: Prayers }
+          - { name: schedule, label: Schedule, widget: list, fields: [{ name: time, label: Time }, { name: item, label: What }] }
+          - { name: menu, label: Menu }
+          - { name: attire, label: Attire }
+          - { name: auction, label: Auction, widget: text }
+          - { name: benefits, label: Benefits, widget: text }
+      - name: chapters
+        label: Chapters
+        file: src/_data/chapters.json
+        fields:
+          - { name: intro, label: Intro, widget: text }
+          - { name: city, label: City chapters, widget: object, fields: [{ name: count, label: Count }, { name: title, label: Title }, { name: text, label: Text, widget: text }] }
+          - { name: school, label: School chapters, widget: object, fields: [{ name: count, label: Count }, { name: title, label: Title }, { name: text, label: Text, widget: text }] }
+          - { name: criteria, label: Champion criteria, widget: list }
+          - name: champions
+            label: Champion chapters
+            widget: object
+            fields:
+              - { name: cities, label: Cities, widget: list, fields: [{ name: name, label: "State, city" }, { name: since, label: Year }] }
+              - { name: schools, label: Schools, widget: list, fields: [{ name: name, label: "State, school" }, { name: since, label: Year }] }
+              - { name: international, label: International, widget: list, fields: [{ name: name, label: "Country, city" }, { name: since, label: Year }] }
+          - { name: runTips, label: Run and walk tips, widget: list, fields: [{ name: title, label: Title }, { name: text, label: Text, widget: text }] }
+          - { name: growing, label: Growing your chapter, widget: text }
+          - { name: bulletin, label: Bulletin announcement, widget: text }
+          - { name: nations, label: "Nations on the roster", widget: text }
+      - name: about
+        label: About, history, impact
+        file: src/_data/about.json
+        fields:
+          - { name: why, label: "Why LIFE Runners", widget: text }
+          - { name: jersey, label: "Jersey meaning", widget: list, fields: [{ name: mark, label: Mark }, { name: text, label: Meaning, widget: text }] }
+          - { name: history, label: History, widget: list, summary: "{{fields.year}}", fields: [{ name: year, label: Year }, { name: text, label: Text }] }
+          - { name: impactYear, label: Impact year }
+          - { name: impact, label: Impact list, widget: list }
+      - name: leaders
+        label: Leaders and bishops
+        file: src/_data/leaders.json
+        fields:
+          - { name: people, label: Board and staff, widget: list, summary: "{{fields.name}} · {{fields.role}}", fields: [{ name: name, label: Name }, { name: state, label: State }, { name: role, label: Role }, { name: photo, label: Photo, widget: image, required: false }, { name: bio, label: Bio, widget: text }] }
+          - { name: bishopsCount, label: Number of bishops }
+          - { name: bishopsList, label: Bishops list, widget: text }
+          - { name: bishopQuotes, label: Bishop statements, widget: list, summary: "{{fields.name}}", fields: [{ name: quote, label: Quote, widget: text }, { name: name, label: Name }] }
+      - name: creed
+        label: Creed and patron
+        file: src/_data/creed.json
+        fields:
+          - { name: opening, label: Opening line, widget: text }
+          - { name: lines, label: "P-E-A-C-E lines", widget: list, fields: [{ name: letter, label: Letter }, { name: word, label: Word }, { name: text, label: Line, widget: text }] }
+          - { name: closing, label: Closing, widget: text }
+          - { name: intercessions, label: Intercessions, widget: text }
+          - { name: peaceNote, label: "Why P-E-A-C-E", widget: text }
+          - { name: teresa, label: St. Mother Teresa quote, widget: text }
+          - { name: patron, label: Patron St. Padre Pio, widget: text }
+          - { name: pioPrayer, label: St. Pio prayer, widget: text }
+          - { name: pioVideo, label: St. Pio video link }
+      - name: give
+        label: Give
+        file: src/_data/give.json
+        fields:
+          - { name: intro, label: Intro, widget: text }
+          - { name: why, label: Why give, widget: text }
+          - { name: monthlyNote, label: Monthly note, widget: text }
+          - { name: levels, label: Monthly levels, widget: list, fields: [{ name: name, label: Name }, { name: amount, label: Amount }, { name: gifts, label: Gifts of thanks }] }
+          - { name: otherWays, label: More ways to give, widget: list, fields: [{ name: label, label: Label }, { name: url, label: Link }] }
+      - name: speaking
+        label: Dr. Pat speaking
+        file: src/_data/speaking.json
+        fields:
+          - { name: intro, label: Intro, widget: text }
+          - { name: booking, label: Booking line, widget: text }
+          - { name: video, label: Talk video link }
+          - { name: facebook, label: Facebook link }
+          - { name: topics, label: Talk topics, widget: list }
+          - { name: quote, label: Host quote, widget: text }
+
+  - name: lists
+    label: Media and talks lists
+    description: "Add a new item at the top of the list. Newest first."
+    files:
+      - name: media
+        label: "Media: articles, radio, TV"
+        file: src/_data/media.json
+        fields:
+          - { name: note, label: Note, widget: hidden }
+          - { name: items, label: Stories, widget: list, summary: "{{fields.date}} · {{fields.outlet}} · {{fields.title}}", fields: [{ name: year, label: Year, widget: number }, { name: date, label: "Date, as written (e.g. 1 Dec 2026)" }, { name: outlet, label: Outlet }, { name: title, label: Headline }, { name: url, label: Link, required: false }] }
+      - name: appearances
+        label: "Dr. Pat: presentations and interviews"
+        file: src/_data/appearances.json
+        fields:
+          - { name: note, label: Note, widget: hidden }
+          - { name: items, label: Appearances, widget: list, summary: "{{fields.date}} · {{fields.outlet}}", fields: [{ name: year, label: Year, widget: number }, { name: date, label: Date }, { name: outlet, label: "Host or outlet" }, { name: title, label: Topic }, { name: url, label: Link, required: false }] }
+      - name: updates
+        label: "Homepage: latest team updates"
+        file: src/_data/updates.json
+        fields:
+          - { name: items, label: Updates, widget: list, root: true, fields: [{ name: title, label: Title }, { name: date, label: Date, widget: datetime, time_format: false, format: "YYYY-MM-DD" }, { name: url, label: Link }, { name: excerpt, label: Short summary, widget: text }] }
+
+  - name: pages
+    label: Text pages
+    description: "Facts of Life, Lives Saved, Help and Healing, Training."
+    folder: src/pages
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: Title }
+      - { name: description, label: "One-line summary", widget: text }
+      - { name: layout, label: Layout, widget: hidden, default: page.njk }
+      - { name: permalink, label: "Web address (e.g. /facts/)" }
+      - { name: body, label: Page text, widget: markdown }

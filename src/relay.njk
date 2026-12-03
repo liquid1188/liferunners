@@ -1,0 +1,74 @@
+---
+layout: base.njk
+title: A-Cross America Relay
+description: "Walk or run 5K legs of the largest spanning Pro-Life event, on the course or from anywhere in the world."
+permalink: /relay/
+bodyClass: relay
+---
+<header class="relayhead">
+  <div class="wrap relayhead__in">
+    <div>
+      <p class="eyebrow eyebrow--light">{{ relay.dates }}</p>
+      <h1>{{ relay.title }}</h1>
+      <p class="lede">{{ relay.intro }}</p>
+      <div class="hero__cta">
+        {% if relay.registerUrl %}<a class="btn btn--white" href="{{ relay.registerUrl }}">Register for 5K legs</a>{% else %}<a class="btn btn--white" href="/join/">Join the team for updates</a>{% endif %}
+        <a class="btn btn--line" href="{{ relay.photosUrl }}">Share photos</a>
+      </div>
+      <p class="relayhead__note">{{ relay.registerNote }}</p>
+    </div>
+    <p class="relayhead__miles"><span>{{ relay.miles }}</span> miles</p>
+  </div>
+</header>
+
+<section class="wrap mapblock">
+  <figure>
+    <img src="{{ relay.map | replace('.webp','-1280.webp') }}" srcset="{{ relay.map | replace('.webp','-1280.webp') }} 1280w, {{ relay.map }} 2560w" sizes="(max-width: 1240px) 100vw, 1200px" alt="{{ relay.mapAlt }}" width="2560" height="1192">
+    <figcaption><b>Course.</b> {{ relay.course }}</figcaption>
+  </figure>
+</section>
+
+<section class="wrap">
+  <p class="eyebrow">Five steps</p>
+  <h2 class="h2">How to run the Relay</h2>
+  <ol class="relaysteps">
+    {% for s in relay.steps %}<li data-reveal><span>{{ loop.index }}</span><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>{% endfor %}
+  </ol>
+</section>
+
+<section class="band band--paper">
+  <div class="wrap">
+    <p class="eyebrow">Kickoffs and finish</p>
+    <h2 class="h2">Four starts, one finish line.</h2>
+    <ol class="legs">
+      {% for k in relay.kickoffs %}
+      <li class="legs__item legs__item--{{ k.leg | lower }}" data-reveal>
+        <p class="legs__tag">{{ k.leg }}</p>
+        <h3>{{ k.where }}</h3>
+        <p class="legs__when">{{ k.when }}</p>
+        <p>{{ k.text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="wrap twocol">
+  <div>
+    <p class="eyebrow">Encouragement</p>
+    {% for q in relay.quotes %}<blockquote class="pull"><p>“{{ q.quote }}”</p><footer>{{ q.name }}</footer></blockquote>{% endfor %}
+  </div>
+  <div>
+    <p class="eyebrow">In the news</p>
+    <ul class="presslist">{% for p in relay.press %}<li><a href="{{ p.url }}"><b>{{ p.outlet }}</b> <span>{{ p.date }}</span> {{ p.title }}</a></li>{% endfor %}</ul>
+    <figure class="medal"><img src="/images/relay-medal.webp" alt="A-Cross America Relay finisher medal" width="713" height="616" loading="lazy"><figcaption>Finisher medal and limited Tour Shirt, ordered after your legs.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band band--paper">
+  <div class="wrap">
+    <p class="eyebrow">{{ relay.sponsorsLabel }}</p>
+    <ul class="sponsors">{% for s in relay.sponsors %}<li>{{ s }}</li>{% endfor %}</ul>
+    <p class="muted">{{ relay.inspiration }} <a href="{{ relay.faqUrl }}">Relay FAQs</a>.</p>
+  </div>
+</section>

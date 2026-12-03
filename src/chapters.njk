@@ -1,0 +1,68 @@
+---
+layout: base.njk
+title: Chapters
+description: "City and school chapters huddle in jerseys as a public witness. Five teammates and a leader start a chapter."
+permalink: /chapters/
+---
+<header class="pagehead">
+  <div class="wrap">
+    <p class="eyebrow">Chapters</p>
+    <h1>Huddle up in jerseys.</h1>
+    <p class="lede">{{ chapters.intro }}</p>
+  </div>
+</header>
+
+<section class="wrap chaptertypes">
+  {% for c in [chapters.city, chapters.school] %}
+  <article data-reveal>
+    <p class="chaptertypes__count">{{ c.count }}</p>
+    <h2>{{ c.title }}</h2>
+    <p>{{ c.text }}</p>
+  </article>
+  {% endfor %}
+  <aside class="chaptertypes__start" data-reveal>
+    <h2>Start a chapter</h2>
+    <p>Send the names of five registered teammates and your designated leader.</p>
+    <a class="btn btn--blue" href="mailto:{{ site.email }}?subject=New%20LIFE%20Runners%20chapter">Email {{ site.email }}</a>
+    <a class="arrow" href="/join/">Each teammate registers here first</a>
+  </aside>
+</section>
+
+<section class="band band--blue">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--light">Champion chapters</p>
+    <h2 class="h2">Annual criteria</h2>
+    <ol class="criteria">{% for c in chapters.criteria %}<li>{{ c }}</li>{% endfor %}</ol>
+  </div>
+</section>
+
+<section class="wrap champs">
+  {% set groups = [["Champion cities", chapters.champions.cities], ["Champion schools", chapters.champions.schools], ["Champion international", chapters.champions.international]] %}
+  {% for g in groups %}
+  <div data-reveal>
+    <h3>{{ g[0] }}</h3>
+    <ul>{% for c in g[1] %}<li><span>{{ c.name }}</span><span class="champs__yr">{{ c.since }}</span></li>{% endfor %}</ul>
+  </div>
+  {% endfor %}
+</section>
+
+<section id="represent" class="band band--paper">
+  <div class="wrap">
+    <p class="eyebrow">Represent</p>
+    <h2 class="h2">Run and walk tips for chapters</h2>
+    <div class="tips">{% for t in chapters.runTips %}<div data-reveal><h3>{{ t.title }}</h3><p>{{ t.text }}</p></div>{% endfor %}</div>
+
+    <div class="twocol twocol--top">
+      <div class="prose">
+        <h3>Growing your chapter</h3>
+        <p>{{ chapters.growing }}</p>
+        <h3>Bulletin announcement</h3>
+        <p class="copyblock">{{ chapters.bulletin }}</p>
+      </div>
+      <div>
+        <h3>Be-attitudes <span class="muted">(code of conduct)</span></h3>
+        <ol class="beatt">{% for b in chapters.beattitudes %}<li><b>{{ b[0] }}</b> {{ b[1] }}</li>{% endfor %}</ol>
+      </div>
+    </div>
+  </div>
+</section>

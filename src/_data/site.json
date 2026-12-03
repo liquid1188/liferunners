@@ -1,0 +1,38 @@
+{
+  "name": "LIFE Runners",
+  "tagline": "World's largest Pro-Life team",
+  "description": "LIFE Runners wear \"REMEMBER The Unborn\" jerseys as a public witness to prevent abortion. 26,447 teammates in 4,061 cities across 53 nations. Running optional, jersey required.",
+  "url": "https://www.liferunners.org",
+  "setupMode": true,
+  "proposal": true,
+  "proposalText": "Design proposal by Lickity Split Web Design for LIFE Runners. This is a draft, not the live site.",
+  "mission": "Prevent abortion by wearing a life-saving message.",
+  "slogan": "God first, Life always, Teammates forever!",
+  "cheer": "All In Christ for Pro-Life!",
+  "mailing": "P.O. Box 460651, Papillion, NE 68046",
+  "email": "exec@liferunners.org",
+  "joinUrl": "https://www.liferunners.org/join-now-2/",
+  "giveUrl": "https://www.liferunners.org/giveform/",
+  "storeUrl": "https://stores.inksoft.com/liferunners/shop/home",
+  "devotionalUrl": "https://stores.inksoft.com/liferunners/shop/product-detail/1002991",
+  "devotionsUrl": "https://www.liferunners.org/category/devotions/",
+  "updatesUrl": "https://www.liferunners.org/category/updates/",
+  "photosUrl": "https://www.liferunners.org/photos/",
+  "prayerWallUrl": "https://www.liferunners.org/prayers/",
+  "social": [
+    { "label": "Facebook", "url": "https://www.facebook.com/liferunners413/" },
+    { "label": "Instagram", "url": "https://www.instagram.com/liferunners413/" },
+    { "label": "YouTube", "url": "https://www.youtube.com/@liferunners4871/videos" }
+  ],
+  "stats": [
+    { "number": "26,447", "label": "Teammates" },
+    { "number": "53", "label": "Nations" },
+    { "number": "4,061", "label": "Cities" },
+    { "number": "389", "label": "Chapters" }
+  ],
+  "trust": [
+    { "label": "GuideStar Platinum Seal of Transparency", "url": "https://www.guidestar.org/profile/61-1672563" },
+    { "label": "Four-star Charity Navigator rating", "url": "https://www.charitynavigator.org/ein/611672563" }
+  ],
+  "web3formsKey": ""
+}

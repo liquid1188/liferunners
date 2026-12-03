@@ -1,0 +1,14 @@
+<div class="filter" data-filter="{{ listId }}">
+  <label><span class="sr">Year</span><select data-year><option value="">All years</option>{% for y in list | years %}<option>{{ y }}</option>{% endfor %}</select></label>
+  <label class="filter__q"><span class="sr">Search</span><input type="search" data-q placeholder="Search by outlet, place, or topic"></label>
+  <p class="filter__count" data-count aria-live="polite"></p>
+</div>
+<ol class="flist" id="{{ listId }}">
+  {% for i in list %}<li data-y="{{ i.year }}">{% if i.url %}<a href="{{ i.url }}" target="_blank" rel="noopener">{% endif %}<span class="flist__date">{{ i.date }}</span><b>{{ i.outlet }}</b><span>{{ i.title }}</span>{% if i.url %}</a>{% endif %}</li>{% endfor %}
+</ol>
+<button class="btn btn--ghost flist__more" data-more hidden>Show more</button>
+<script>
+(function(){var w=document.querySelector('[data-filter="{{ listId }}"]'),ol=document.getElementById('{{ listId }}'),items=[].slice.call(ol.children),ys=w.querySelector('[data-year]'),q=w.querySelector('[data-q]'),c=w.querySelector('[data-count]'),more=ol.nextElementSibling,limit=40;
+function run(){var y=ys.value,t=q.value.trim().toLowerCase(),n=0,shown=0;items.forEach(function(li){var ok=(!y||li.dataset.y===y)&&(!t||li.textContent.toLowerCase().indexOf(t)>-1);if(ok){n++;var v=shown<limit;li.hidden=!v;if(v)shown++}else li.hidden=true});c.textContent=n+' item'+(n===1?'':'s');more.hidden=n<=limit}
+ys.onchange=function(){limit=40;run()};q.oninput=function(){limit=40;run()};more.onclick=function(){limit+=80;run()};run()})();
+</script>

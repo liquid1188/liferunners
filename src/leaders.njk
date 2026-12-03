@@ -1,0 +1,36 @@
+---
+layout: base.njk
+title: Leaders
+description: "LIFE Runners board, staff, team chaplain, and the bishops who wear the jacket."
+permalink: /leaders/
+---
+<header class="pagehead">
+  <div class="wrap">
+    <p class="eyebrow">Leaders</p>
+    <h1>Board, staff, and chaplain</h1>
+  </div>
+</header>
+
+<section class="wrap people">
+  {% for p in leaders.people %}
+  <article class="person{% if p.photo %} person--photo{% endif %}" id="{{ p.name | slugify }}">
+    {% if p.photo %}<img src="{{ p.photo }}" alt="{{ p.name }}" width="690" height="862" loading="lazy">{% endif %}
+    <div>
+      <p class="person__role">{{ p.role }} · {{ p.state }}</p>
+      <h2>{{ p.name }}</h2>
+      <details{% if loop.first %} open{% endif %}><summary>Read bio</summary><p>{{ p.bio }}</p></details>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+
+<section id="bishops" class="band band--navy">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--light">LIFE Runner bishops</p>
+    <h2 class="h2">{{ leaders.bishopsCount }} bishops have a “REMEMBER The Unborn” jacket.</h2>
+    <p class="bishoplist">{{ leaders.bishopsList }}</p>
+    <div class="bquotes">
+      {% for q in leaders.bishopQuotes %}<blockquote data-reveal><p>“{{ q.quote }}”</p><footer>{{ q.name }}</footer></blockquote>{% endfor %}
+    </div>
+  </div>
+</section>

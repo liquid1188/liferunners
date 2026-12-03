@@ -1,0 +1,33 @@
+---
+layout: base.njk
+title: Contact
+description: "Contact LIFE Runners."
+permalink: /contact/
+---
+<header class="pagehead">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h1>Thank you for supporting our life-saving ministry.</h1>
+  </div>
+</header>
+<section class="wrap twocol twocol--top">
+  <form class="form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="{{ site.web3formsKey }}">
+    <input type="hidden" name="subject" value="New message from liferunners.org">
+    <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off">
+    <div class="form__row"><label>First name<input name="first_name" required autocomplete="given-name"></label><label>Last name<input name="last_name" required autocomplete="family-name"></label></div>
+    <label>Email<input type="email" name="email" required autocomplete="email"></label>
+    <label>Subject<input name="topic" required></label>
+    <label>Message<textarea name="message" rows="6" required></textarea></label>
+    <button class="btn btn--blue" type="submit"{% if not site.web3formsKey %} disabled title="The form goes live once LIFE Runners has its own form key"{% endif %}>Send message</button>
+    {% if not site.web3formsKey %}<p class="muted">This draft form is not connected yet. Email <a href="mailto:{{ site.email }}">{{ site.email }}</a> in the meantime.</p>{% endif %}
+  </form>
+  <div class="prose">
+    <h2>Mail</h2>
+    <p>LIFE Runners<br>{{ site.mailing }}</p>
+    <h2>Email</h2>
+    <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    <h2>Need help now?</h2>
+    <p>24 hours every day: 844-289-HOPE or 800-848-LOVE. <a href="/help/">Help and healing resources</a>.</p>
+  </div>
+</section>

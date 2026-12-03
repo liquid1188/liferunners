@@ -1,0 +1,17 @@
+---
+layout: base.njk
+title: Media
+description: "Articles, radio, and TV coverage of LIFE Runners since 2011."
+permalink: /media/
+---
+<header class="pagehead">
+  <div class="wrap">
+    <p class="eyebrow">Media</p>
+    <h1>Articles, radio, and TV</h1>
+    <p class="lede">{{ media.items | length }} stories since 2011. Press inquiries go to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+  </div>
+</header>
+<section class="wrap">
+  {% set list = media.items %}{% set listId = "media" %}
+  {% include "filterlist.njk" %}
+</section>

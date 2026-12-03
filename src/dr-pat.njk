@@ -1,0 +1,41 @@
+---
+layout: base.njk
+title: Dr. Pat Castle
+description: "Invite LIFE Runners founder Dr. Pat Castle to speak at your banquet, conference, school, or church."
+permalink: /dr-pat/
+---
+{% set pat = leaders.people[0] %}
+<header class="pathead">
+  <div class="wrap pathead__in">
+    <div>
+      <p class="eyebrow">Founder and president</p>
+      <h1>Invite Dr. Pat to speak</h1>
+      <p class="lede">{{ speaking.intro }}</p>
+      <div class="hero__cta"><a class="btn btn--blue" href="mailto:{{ site.email }}?subject=Speaking%20invitation%20for%20Dr.%20Pat">Book Dr. Pat</a><a class="btn btn--ghost" href="{{ speaking.video }}">Watch a talk</a></div>
+    </div>
+    <img src="/images/dr-pat-castle.webp" alt="Dr. Pat Castle" width="690" height="862">
+  </div>
+</header>
+
+<section class="wrap twocol twocol--top">
+  <div>
+    <p class="eyebrow">Banquet, conference, school, church</p>
+    <h2 class="h2">Talks</h2>
+    <ol class="talks">{% for t in speaking.topics %}<li>{{ t }}</li>{% endfor %}</ol>
+    <blockquote class="pull"><p>“{{ speaking.quote }}”</p></blockquote>
+  </div>
+  <div class="prose">
+    <h2>Biography</h2>
+    <p>{{ pat.bio }}</p>
+    <p><a href="{{ speaking.facebook }}">Follow Dr. Pat on Facebook</a></p>
+  </div>
+</section>
+
+<section class="band band--paper">
+  <div class="wrap">
+    <p class="eyebrow">{{ appearances.items | length }} listed</p>
+    <h2 class="h2">Presentations and interviews</h2>
+    {% set list = appearances.items %}{% set listId = "talks" %}
+    {% include "filterlist.njk" %}
+  </div>
+</section>

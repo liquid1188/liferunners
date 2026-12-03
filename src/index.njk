@@ -1,0 +1,137 @@
+---
+layout: base.njk
+title: LIFE Runners
+bodyClass: home
+---
+{% set h = home %}
+<section class="hero">
+  <figure class="hero__photo">
+    <img src="{{ h.heroImage }}" srcset="{{ h.heroImage | replace('.webp','-1280.webp') }} 1280w, {{ h.heroImage }} 2560w" sizes="(max-width: 900px) 100vw, 58vw" alt="{{ h.heroImageAlt }}" width="2560" height="1610" fetchpriority="high">
+  </figure>
+  <div class="hero__words">
+    <p class="eyebrow eyebrow--light">{{ h.heroEyebrow }}</p>
+    <h1 class="jersey"><span class="jersey__big">{{ h.heroLine1 }}</span><span class="jersey__mid">{{ h.heroLine2 }}</span><span class="jersey__verse">{{ h.heroVerse }}</span></h1>
+    <p class="hero__text">{{ h.heroText }}</p>
+    <div class="hero__cta"><a class="btn btn--white" href="/join/">Join the Team</a><a class="btn btn--line" href="/relay/">Relay with Us</a></div>
+  </div>
+</section>
+
+<section class="one">
+  <div class="wrap one__in" data-reveal>
+    <p class="one__num">{{ h.statNumber }}</p>
+    <div>
+      <p class="one__text">{{ h.statText }}</p>
+      <p class="one__note">{{ h.statNote }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="ways">
+  <div class="wrap">
+    <p class="eyebrow">Three ways to run with us</p>
+    <h2 class="h2">Running optional. Prayer required.</h2>
+    <ol class="course">
+      {% for w in h.ways %}
+      <li class="course__leg" data-reveal>
+        <span class="course__marker" aria-hidden="true">{{ loop.index }}</span>
+        <h3>{{ w.title }}</h3>
+        <p>{{ w.text }}</p>
+        <a class="arrow" href="{{ w.link }}">{{ w.linkText }}</a>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="bibs" aria-label="Team roster">
+  <div class="wrap">
+    <ul class="bibs__row">
+      {% for s in site.stats %}
+      <li class="bib" data-reveal><span class="bib__label">{{ s.label }}</span><span class="bib__num">{{ s.number }}</span><span class="bib__foot">LIFE Runners</span></li>
+      {% endfor %}
+    </ul>
+    <p class="bibs__note">Teammates ages .1 to 101, from 12 in 2008. <a href="/about/#history">See the history</a>.</p>
+  </div>
+</section>
+
+<section class="relay-feature">
+  <div class="wrap relay-feature__in">
+    <div class="relay-feature__words" data-reveal>
+      <p class="eyebrow">{{ relay.dates }}</p>
+      <h2 class="h2">{{ relay.title }}</h2>
+      <p>{{ relay.intro }}</p>
+      <ul class="kickoffs">
+        {% for k in relay.kickoffs %}<li><b>{{ k.leg }}</b><span>{{ k.where }}</span><span>{{ k.when }}</span></li>{% endfor %}
+      </ul>
+      <a class="btn btn--blue" href="/relay/">See the course and steps</a>
+    </div>
+    <figure class="relay-feature__map" data-reveal>
+      <img src="{{ relay.map | replace('.webp','-1280.webp') }}" srcset="{{ relay.map | replace('.webp','-1280.webp') }} 1280w, {{ relay.map }} 2560w" sizes="(max-width: 900px) 100vw, 50vw" alt="{{ relay.mapAlt }}" width="2560" height="1192" loading="lazy">
+      <figcaption>{{ relay.miles }} miles, four routes, one cross.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="pope">
+  <div class="wrap pope__in">
+    <figure class="pope__photo" data-reveal><img src="{{ h.popeImage }}" alt="{{ h.popeImageAlt }}" width="1445" height="1280" loading="lazy"></figure>
+    <blockquote class="pope__quote" data-reveal>
+      <p>“{{ h.popeQuote }}”</p>
+      <footer>{{ h.popeCredit }}</footer>
+      <a class="arrow arrow--light" href="/leaders/#bishops">{{ leaders.bishopsCount }} bishops wear the jacket</a>
+    </blockquote>
+  </div>
+</section>
+
+<section class="jersey-explained">
+  <div class="wrap jersey-explained__in">
+    <div data-reveal>
+      <p class="eyebrow">The jersey</p>
+      <h2 class="h2">What you wear is the message.</h2>
+      <dl class="marks">
+        {% for j in about.jersey %}<div><dt>{{ j.mark }}</dt><dd>{{ j.text }}</dd></div>{% endfor %}
+      </dl>
+      <a class="arrow" href="{{ site.storeUrl }}" target="_blank" rel="noopener">Order shirts, jackets, and more</a>
+    </div>
+    <figure class="jersey-explained__img" data-reveal>{% include "jerseyback.njk" %}</figure>
+  </div>
+</section>
+
+<section class="chapters-teaser">
+  <div class="wrap">
+    <p class="eyebrow">Chapters</p>
+    <h2 class="h2">Huddle with teammates near you.</h2>
+    <div class="split">
+      <article class="split__card" data-reveal>
+        <img src="/images/school-chapter-flag-1280.webp" alt="Students in LIFE Runners shirts run behind a school flag" width="1280" height="998" loading="lazy">
+        <div><p class="split__count">{{ chapters.school.count }}</p><h3>{{ chapters.school.title }}</h3><p>On the 1st Wednesday of each month, students wear the shirt at school and huddle to pray the Creed.</p></div>
+      </article>
+      <article class="split__card" data-reveal>
+        <img src="/images/relay-legs.webp" alt="A LIFE Runners chapter running together through a park in blue shirts" width="1200" height="675" loading="lazy">
+        <div><p class="split__count">{{ chapters.city.count }}</p><h3>{{ chapters.city.title }}</h3><p>Five teammates and a leader make a chapter. Huddle six times a year in jerseys: a run, a prayer vigil, a race, a meal.</p></div>
+      </article>
+    </div>
+    <a class="btn btn--blue" href="/chapters/">Start or join a chapter</a>
+  </div>
+</section>
+
+<section class="voices">
+  <div class="wrap">
+    <p class="eyebrow">Teammates</p>
+    <ul class="voices__list">
+      {% for t in h.testimonials %}<li data-reveal><blockquote><p>“{{ t.quote }}”</p><footer><b>{{ t.name }}</b> {{ t.role }}</footer></blockquote></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="news">
+  <div class="wrap">
+    <div class="news__head"><div><p class="eyebrow">Team updates</p><h2 class="h2">From the team</h2></div><a class="arrow" href="{{ site.updatesUrl }}">All updates</a></div>
+    <ul class="news__list">
+      {% for u in updates | head(3) %}
+      <li data-reveal><time datetime="{{ u.date }}">{{ u.date | longDate }}</time><h3><a href="{{ u.url }}">{{ u.title }}</a></h3><p>{{ u.excerpt }}</p></li>
+      {% endfor %}
+    </ul>
+    <div class="news__dev"><p><b>Daily devotions.</b> Read one-minute devotions from teammates, or get the LIFE Runners Daily Devotions book.</p><a class="arrow" href="{{ site.devotionsUrl }}">Read devotions</a></div>
+  </div>
+</section>

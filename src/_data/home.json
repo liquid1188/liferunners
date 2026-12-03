@@ -1,0 +1,27 @@
+{
+  "heroEyebrow": "World's largest Pro-Life team",
+  "heroLine1": "REMEMBER",
+  "heroLine2": "The Unborn",
+  "heroVerse": "Jer 1:5",
+  "heroText": "Teammates ages .1 to 101 wear the jersey everywhere they go, so a mother who sees it meets one supportive message. Running optional, jersey required.",
+  "heroImage": "/images/relay-finish-hill.webp",
+  "heroImageAlt": "Students in blue LIFE Runners shirts run up a hill at the A-Cross America Relay finish at Benedictine College",
+  "statNumber": "60%",
+  "statText": "of abortion-minded mothers choose life if they encounter ONE supportive person or encouraging message.",
+  "statNote": "With access to abortion in the mail and across state lines, LIFE Runners wear life-saving messages everywhere.",
+  "ways": [
+    { "word": "Witness", "title": "We Witness", "text": "Wear your witness. The \"REMEMBER The Unborn\" jersey goes to school, church, work, the grocery store, and the starting line.", "link": "/join/", "linkText": "Join the team" },
+    { "word": "Relay", "title": "We Relay", "text": "Walk or run 5K legs of the A-Cross America Relay on the course or from anywhere in the world.", "link": "/relay/", "linkText": "Relay with us" },
+    { "word": "Pray", "title": "We Pray", "text": "Pray the LIFE Runners Creed before every run, huddle, and Relay leg, to end abortion and heal its wounds.", "link": "/creed/", "linkText": "Pray the Creed" }
+  ],
+  "popeQuote": "This is very good.",
+  "popeCredit": "Pope Leo XIV, after putting on a \"REMEMBER The Unborn\" wristband and receiving a white jacket from Dr. Pat Castle at Saint Peter's Basilica, 6 Dec 2025",
+  "popeImage": "/images/pope-leo-dr-pat.webp",
+  "popeImageAlt": "Pope Leo XIV holds a white REMEMBER The Unborn jacket beside Dr. Pat Castle",
+  "testimonials": [
+    { "quote": "I believe in getting the message out about saving the unborn in a positive manner.", "name": "Deb", "role": "Teammate" },
+    { "quote": "I feel dignity of human life is the most critical issue of our time.", "name": "Mark", "role": "Teammate" },
+    { "quote": "LIFE Runners are accompanied by Saints and Angels.", "name": "Bishop Paprocki", "role": "Team chaplain" },
+    { "quote": "Cheers for holy teamwork to reach students with life-saving truth before abortion reaches them.", "name": "Dr. Pat Castle", "role": "Founder and president" }
+  ]
+}
