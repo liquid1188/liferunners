@@ -10,6 +10,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("longDate", (iso) =>
     new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }));
   eleventyConfig.addFilter("years", (items) => [...new Set((items || []).map((i) => i.year))].sort((a, b) => b - a));
+  eleventyConfig.addFilter("paras", (s) => (s || "").split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean));
   eleventyConfig.addGlobalData("buildId", () => Date.now().toString(36));
 
   return {

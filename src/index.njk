@@ -21,6 +21,7 @@ bodyClass: home
     <p class="one__num">{{ h.statNumber }}</p>
     <div>
       <p class="one__text">{{ h.statText }}</p>
+      {% if h.statSource %}<p class="one__source">Source: <a href="{{ h.statSourceUrl }}" target="_blank" rel="noopener">{{ h.statSource }}</a></p>{% endif %}
       <p class="one__note">{{ h.statNote }}</p>
     </div>
   </div>
@@ -33,7 +34,7 @@ bodyClass: home
     <ol class="course">
       {% for w in h.ways %}
       <li class="course__leg" data-reveal>
-        <span class="course__marker" aria-hidden="true">{{ loop.index }}</span>
+        <span class="course__marker" aria-hidden="true"></span>
         <h3>{{ w.title }}</h3>
         <p>{{ w.text }}</p>
         <a class="arrow" href="{{ w.link }}">{{ w.linkText }}</a>
@@ -78,7 +79,7 @@ bodyClass: home
     <blockquote class="pope__quote" data-reveal>
       <p>“{{ h.popeQuote }}”</p>
       <footer>{{ h.popeCredit }}</footer>
-      <a class="arrow arrow--light" href="/leaders/#bishops">{{ leaders.bishopsCount }} bishops wear the jacket</a>
+      <a class="arrow arrow--light" href="/leaders/#bishops">{{ leaders.bishopsCount }} bishops have the jacket</a>
     </blockquote>
   </div>
 </section>
@@ -87,7 +88,7 @@ bodyClass: home
   <div class="wrap jersey-explained__in">
     <div data-reveal>
       <p class="eyebrow">The jersey</p>
-      <h2 class="h2">What you wear is the message.</h2>
+      <h2 class="h2">The Trinity on the front, the message on the back.</h2>
       <dl class="marks">
         {% for j in about.jersey %}<div><dt>{{ j.mark }}</dt><dd>{{ j.text }}</dd></div>{% endfor %}
       </dl>
@@ -100,7 +101,7 @@ bodyClass: home
 <section class="chapters-teaser">
   <div class="wrap">
     <p class="eyebrow">Chapters</p>
-    <h2 class="h2">Huddle with teammates near you.</h2>
+    <h2 class="h2">Huddle with teammates.</h2>
     <div class="split">
       <article class="split__card" data-reveal>
         <img src="/images/school-chapter-flag-1280.webp" alt="Students in LIFE Runners shirts run behind a school flag" width="1280" height="998" loading="lazy">
@@ -108,7 +109,7 @@ bodyClass: home
       </article>
       <article class="split__card" data-reveal>
         <img src="/images/relay-legs.webp" alt="A LIFE Runners chapter running together through a park in blue shirts" width="1200" height="675" loading="lazy">
-        <div><p class="split__count">{{ chapters.city.count }}</p><h3>{{ chapters.city.title }}</h3><p>Five teammates and a leader make a chapter. Huddle six times a year in jerseys: a run, a prayer vigil, a race, a meal.</p></div>
+        <div><p class="split__count">{{ chapters.city.count }}</p><h3>{{ chapters.city.title }}</h3><p>Five teammates and a leader make a chapter. Huddle at least six times a year in jerseys: a run or walk, prayer at an abortion facility, a race, a restaurant, an event.</p></div>
       </article>
     </div>
     <a class="btn btn--blue" href="/chapters/">Start or join a chapter</a>
@@ -117,7 +118,7 @@ bodyClass: home
 
 <section class="voices">
   <div class="wrap">
-    <p class="eyebrow">Teammates</p>
+    <p class="eyebrow">Testimonials</p>
     <ul class="voices__list">
       {% for t in h.testimonials %}<li data-reveal><blockquote><p>“{{ t.quote }}”</p><footer><b>{{ t.name }}</b> {{ t.role }}</footer></blockquote></li>{% endfor %}
     </ul>
@@ -126,12 +127,12 @@ bodyClass: home
 
 <section class="news">
   <div class="wrap">
-    <div class="news__head"><div><p class="eyebrow">Team updates</p><h2 class="h2">From the team</h2></div><a class="arrow" href="{{ site.updatesUrl }}">All updates</a></div>
+    <div class="news__head"><h2 class="h2">Team updates</h2><a class="arrow" href="{{ site.updatesUrl }}">All updates</a></div>
     <ul class="news__list">
       {% for u in updates | head(3) %}
       <li data-reveal><time datetime="{{ u.date }}">{{ u.date | longDate }}</time><h3><a href="{{ u.url }}">{{ u.title }}</a></h3><p>{{ u.excerpt }}</p></li>
       {% endfor %}
     </ul>
-    <div class="news__dev"><p><b>Daily devotions.</b> Read one-minute devotions from teammates, or get the LIFE Runners Daily Devotions book.</p><a class="arrow" href="{{ site.devotionsUrl }}">Read devotions</a></div>
+    <div class="news__dev"><p><b>Devotions.</b> Read LIFE Runners devotions online, or get the LIFE Runners Daily Devotions book.</p><a class="arrow" href="{{ site.devotionsUrl }}">Read devotions</a></div>
   </div>
 </section>

@@ -65,5 +65,3 @@ permalink: /facts/
 8. Sidewalk ministry.  
 9. Reaching youth.  
 10. Education: abortion is a lie. 
-
-Support *LIFE Runners* growing mission!

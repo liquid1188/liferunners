@@ -61,6 +61,8 @@ collections:
           - { name: heroImageAlt, label: "What the hero photo shows" }
           - { name: statNumber, label: "Big number" }
           - { name: statText, label: "Big number sentence", widget: text }
+          - { name: statSource, label: "Source for the number (study and year)" }
+          - { name: statSourceUrl, label: "Link to the source" }
           - { name: statNote, label: "Note under it", widget: text }
           - { name: ways, label: "Three ways", widget: list, max: 3, fields: [{ name: title, label: Title }, { name: text, label: Text, widget: text }, { name: link, label: Link }, { name: linkText, label: Link words }] }
           - { name: popeQuote, label: "Featured quote" }
@@ -140,7 +142,7 @@ collections:
         label: Leaders and bishops
         file: src/_data/leaders.json
         fields:
-          - { name: people, label: Board and staff, widget: list, summary: "{{fields.name}} · {{fields.role}}", fields: [{ name: name, label: Name }, { name: state, label: State }, { name: role, label: Role }, { name: photo, label: Photo, widget: image, required: false }, { name: bio, label: Bio, widget: text }] }
+          - { name: people, label: Board and staff, widget: list, summary: "{{fields.name}} · {{fields.role}}", fields: [{ name: name, label: Name }, { name: state, label: State }, { name: role, label: Role }, { name: since, label: "Serving since (year)", required: false }, { name: photo, label: Photo, widget: image, required: false }, { name: bio, label: Bio, widget: text, hint: "Leave a blank line between paragraphs." }] }
           - { name: bishopsCount, label: Number of bishops }
           - { name: bishopsList, label: Bishops list, widget: text }
           - { name: bishopQuotes, label: Bishop statements, widget: list, summary: "{{fields.name}}", fields: [{ name: quote, label: Quote, widget: text }, { name: name, label: Name }] }
@@ -188,11 +190,11 @@ collections:
           - { name: note, label: Note, widget: hidden }
           - { name: items, label: Stories, widget: list, summary: "{{fields.date}} · {{fields.outlet}} · {{fields.title}}", fields: [{ name: year, label: Year, widget: number }, { name: date, label: "Date, as written (e.g. 1 Dec 2026)" }, { name: outlet, label: Outlet }, { name: title, label: Headline }, { name: url, label: Link, required: false }] }
       - name: appearances
-        label: "Dr. Pat: presentations and interviews"
+        label: "Dr. Pat: talks and events"
         file: src/_data/appearances.json
         fields:
           - { name: note, label: Note, widget: hidden }
-          - { name: items, label: Appearances, widget: list, summary: "{{fields.date}} · {{fields.outlet}}", fields: [{ name: year, label: Year, widget: number }, { name: date, label: Date }, { name: outlet, label: "Host or outlet" }, { name: title, label: Topic }, { name: url, label: Link, required: false }] }
+          - { name: items, label: "Talks and events", widget: list, summary: "{{fields.date}} · {{fields.outlet}}", fields: [{ name: year, label: Year, widget: number }, { name: date, label: Date }, { name: outlet, label: "Host and place" }, { name: title, label: Topic }, { name: url, label: Link, required: false }] }
       - name: updates
         label: "Homepage: latest team updates"
         file: src/_data/updates.json
@@ -210,4 +212,5 @@ collections:
       - { name: description, label: "One-line summary", widget: text }
       - { name: layout, label: Layout, widget: hidden, default: page.njk }
       - { name: permalink, label: "Web address (e.g. /facts/)" }
+      - { name: hotlines, label: "Phone numbers shown large at the top", widget: list, required: false, fields: [{ name: label, label: Label }, { name: number, label: "Number as shown" }, { name: tel, label: "Number to dial (e.g. +18442894673)" }] }
       - { name: body, label: Page text, widget: markdown }

@@ -32,18 +32,16 @@ permalink: /chapters/
   <div class="wrap">
     <p class="eyebrow eyebrow--light">Champion chapters</p>
     <h2 class="h2">Annual criteria</h2>
-    <ol class="criteria">{% for c in chapters.criteria %}<li>{{ c }}</li>{% endfor %}</ol>
+    <ul class="criteria">{% for c in chapters.criteria %}<li>{{ c }}</li>{% endfor %}</ul>
   </div>
 </section>
 
 <section class="wrap champs">
-  {% set groups = [["Champion cities", chapters.champions.cities], ["Champion schools", chapters.champions.schools], ["Champion international", chapters.champions.international]] %}
-  {% for g in groups %}
-  <div data-reveal>
-    <h3>{{ g[0] }}</h3>
-    <ul>{% for c in g[1] %}<li><span>{{ c.name }}</span><span class="champs__yr">{{ c.since }}</span></li>{% endfor %}</ul>
-  </div>
-  {% endfor %}
+  {% macro champs(title, list) %}<h3>{{ title }}</h3>
+    <ul>{% for c in list %}<li><span>{{ c.name }}</span><span class="champs__yr">{{ c.since }}</span></li>{% endfor %}</ul>{% endmacro %}
+  <div>{{ champs("Champion cities", chapters.champions.cities) }}</div>
+  <div>{{ champs("Champion schools", chapters.champions.schools) }}
+    {{ champs("Champion international", chapters.champions.international) }}</div>
 </section>
 
 <section id="represent" class="band band--paper">
@@ -61,7 +59,7 @@ permalink: /chapters/
       </div>
       <div>
         <h3>Be-attitudes <span class="muted">(code of conduct)</span></h3>
-        <ol class="beatt">{% for b in chapters.beattitudes %}<li><b>{{ b[0] }}</b> {{ b[1] }}</li>{% endfor %}</ol>
+        <ul class="beatt">{% for b in chapters.beattitudes %}<li><b>{{ b[0] }}</b> {{ b[1] }}</li>{% endfor %}</ul>
       </div>
     </div>
   </div>

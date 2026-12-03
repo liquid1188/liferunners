@@ -1,5 +1,5 @@
 {
-"note": "Newest first. Add a new item at the top.",
+"note": "Radio, TV, podcast, and press. Newest first. Add a new item at the top.",
 "items": [
 {
 "year": 2026,
@@ -402,16 +402,16 @@
 },
 {
 "year": 2025,
-"outlet": "",
-"date": "2025",
-"title": "Medical Prime Time radio, Kansas City (13 Jul 2025)",
+"outlet": "Medical Prime Time radio, Kansas City",
+"date": "13 Jul 2025",
+"title": "",
 "url": ""
 },
 {
 "year": 2025,
-"outlet": "",
-"date": "2025",
-"title": "Sports Roundup radio, Kansas City (13 Jul 2025)",
+"outlet": "Sports Roundup radio, Kansas City",
+"date": "13 Jul 2025",
+"title": "",
 "url": ""
 },
 {
@@ -650,7 +650,7 @@
 "outlet": "Benedictine College",
 "date": "22 Oct 2024",
 "title": "LIFE Runner wins Kansas City Marathon!",
-"url": "https://www.ravenathletics.com/sports/mxc/2024-25/Releases/20241022lvbu90"
+"url": ""
 },
 {
 "year": 2024,
@@ -685,7 +685,7 @@
 "outlet": "Positively Pro-Life! podcast, PA",
 "date": "9 Oct 2024",
 "title": "Running for Life",
-"url": "https://wwdbam.com/episodes/positively-pro-life-running-for-life/"
+"url": ""
 },
 {
 "year": 2024,
@@ -699,7 +699,7 @@
 "outlet": "Oregon Right to Life",
 "date": "8 Oct 2024",
 "title": "LIFE Runners bring Pro-Life message to Portland Marathon",
-"url": "https://www.ortl.org/2024/10/life-runners-bring-pro-life-message-to-portland-marathon/"
+"url": ""
 },
 {
 "year": 2024,
@@ -811,7 +811,7 @@
 "outlet": "Catholic Connection",
 "date": "16 Aug 2024",
 "title": "A-Cross America Relay for Pro-Life",
-"url": "https://avemariaradio.net/catholic-connection-08-16-2024-2/"
+"url": ""
 },
 {
 "year": 2024,
@@ -1084,7 +1084,14 @@
 "outlet": "Catholic Connection",
 "date": "3 Jan 2024",
 "title": "2024 LIFE Runners events",
-"url": "https://avemariaradio.net/catholic-connection-01-03-2024-2/"
+"url": ""
+},
+{
+"year": 2023,
+"outlet": "LifeSiteNews",
+"date": "18 Dec 2023",
+"title": "Law of Life Summit emcee",
+"url": "https://www.lifesitenews.com/news/register-now-limited-spots-available-at-law-of-life-summit-on-eve-of-the-2024-march-for-life/"
 },
 {
 "year": 2023,
@@ -1305,6 +1312,13 @@
 },
 {
 "year": 2023,
+"outlet": "Truth-Culture-Life show, Spirit Radio, Bloomington-Normal IL",
+"date": "20 Jan 2023",
+"title": "DC Law of Life Summit",
+"url": ""
+},
+{
+"year": 2023,
 "outlet": "Reel Nebraska Midwest Media",
 "date": "6 Jan 2023",
 "title": "Ending abortion in Bellevue",
@@ -1322,14 +1336,14 @@
 "outlet": "Catholic Connection, EWTN radio",
 "date": "20 Dec 2022",
 "title": "LIFE Runners national race",
-"url": "https://avemariaradio.net/catholic-connection-12-20-2022-2/"
+"url": ""
 },
 {
 "year": 2022,
 "outlet": "Real Presence Radio, Fargo ND",
 "date": "19 Dec 2022",
 "title": "LIFE Runners",
-"url": "https://yourcatholicradiostation.com/node/62116"
+"url": ""
 },
 {
 "year": 2022,
@@ -1371,7 +1385,14 @@
 "outlet": "KFAB radio, Omaha NE",
 "date": "27 Sep 2022",
 "title": "LIFE Runners Joggler",
-"url": "https://www.spreaker.com/user/9808558/the-joggler-beat-his-personal-best-marat"
+"url": ""
+},
+{
+"year": 2022,
+"outlet": "Quorum Radio",
+"date": "23 Sep 2022",
+"title": "Pike’s Peak, St. Pio, LIFE Runners",
+"url": "https://www.spreaker.com/user/4798726/dr-pat-castle-on-pikes-peak-st-padre-pio"
 },
 {
 "year": 2022,
@@ -1434,7 +1455,14 @@
 "outlet": "KNOP TV, North Platte NE",
 "date": "3 Aug 2022",
 "title": "Citizen initiative petitioning for life",
-"url": "https://www.knopnews2.com/2022/08/03/citizens-initiative-petitioning-life-nebraska-kansas-protects-abortion/"
+"url": ""
+},
+{
+"year": 2022,
+"outlet": "The Jason Jones Show",
+"date": "2 Aug 2022",
+"title": "LIFE Runners",
+"url": "https://podcasts.apple.com/us/podcast/the-jason-jones-show/id1396065126?i=1000574837584"
 },
 {
 "year": 2022,
@@ -1511,7 +1539,7 @@
 "outlet": "Catholic Connection, MI",
 "date": "30 Jun 2022",
 "title": "A-Cross America Relay for Pro-Life!",
-"url": "https://avemariaradio.net/catholic-connection-06-30-2022-2/"
+"url": ""
 },
 {
 "year": 2022,
@@ -1630,7 +1658,7 @@
 "outlet": "Humphrey Democrat",
 "date": "9 Mar 2022",
 "title": "Right to Life Chapter Supports LIFE Runners Campaign",
-"url": "https://www.humphreydemocrat.com/news/right-life-chapter-support-life-runners-campaign#.Yi-1rrxsNFI.mailto"
+"url": ""
 },
 {
 "year": 2022,
@@ -1711,10 +1739,17 @@
 },
 {
 "year": 2021,
+"outlet": "Covenant Radio Network, St. Louis MO",
+"date": "3 Nov 2021",
+"title": "Jn 10:10",
+"url": ""
+},
+{
+"year": 2021,
 "outlet": "Simple Truth radio, NY",
 "date": "26 Oct 2021",
 "title": "Testimony Tuesday",
-"url": "http://traffic.libsyn.com/thesimpletruth/TST-102621.mp3"
+"url": ""
 },
 {
 "year": 2021,
@@ -1756,7 +1791,7 @@
 "outlet": "Catholic Voice, Omaha NE",
 "date": "17 Sep 2021",
 "title": "LIFE Runners witness to life in Tanzania",
-"url": "https://issuu.com/archomaha/docs/vol_119-3/6"
+"url": ""
 },
 {
 "year": 2021,
@@ -1819,7 +1854,7 @@
 "outlet": "Real Presence Radio Network",
 "date": "15 Jun 2021",
 "title": "A-Cross America Relay",
-"url": "https://yourcatholicradiostation.com/node/54867"
+"url": ""
 },
 {
 "year": 2021,
@@ -1882,7 +1917,7 @@
 "outlet": "Relevant Radio",
 "date": "6 Apr 2021",
 "title": "Easter",
-"url": "http://relevantradio-od.streamguys1.com/morningair/MA20210406d.mp3"
+"url": ""
 },
 {
 "year": 2021,
@@ -1893,9 +1928,9 @@
 },
 {
 "year": 2021,
-"outlet": "",
-"date": "2021",
-"title": "Spirit Radio, Omaha NE (22 Mar 2021)",
+"outlet": "Spirit Radio, Omaha NE",
+"date": "22 Mar 2021",
+"title": "",
 "url": ""
 },
 {
@@ -1903,20 +1938,20 @@
 "outlet": "Relevant Radio",
 "date": "15 Mar 2021",
 "title": "Fatherhood",
-"url": "http://relevantradio-od.streamguys1.com/morningair/MA20210315d.mp3"
-},
-{
-"year": 2021,
-"outlet": "",
-"date": "2021",
-"title": "KGBI radio, Omaha NE (11 Mar 2021)",
 "url": ""
 },
 {
 "year": 2021,
-"outlet": "",
-"date": "2021",
-"title": "Right to Life podcast, Lincoln NE (6 Mar 2021)",
+"outlet": "KGBI radio, Omaha NE",
+"date": "11 Mar 2021",
+"title": "",
+"url": ""
+},
+{
+"year": 2021,
+"outlet": "Right to Life podcast, Lincoln NE",
+"date": "6 Mar 2021",
+"title": "",
 "url": ""
 },
 {
@@ -1938,7 +1973,7 @@
 "outlet": "Relevant Radio",
 "date": "24 Feb 2021",
 "title": "Exercise your faith",
-"url": "http://relevantradio-od.streamguys1.com/morningair/MA20210224g.mp3"
+"url": ""
 },
 {
 "year": 2021,
@@ -1959,7 +1994,7 @@
 "outlet": "Relevant Radio",
 "date": "15 Feb 2021",
 "title": "LIFE Runners Daily Devotions book",
-"url": "http://relevantradio-od.streamguys1.com/morningair/MA20210215g.mp3"
+"url": ""
 },
 {
 "year": 2021,
@@ -1987,21 +2022,21 @@
 "outlet": "Radio show, Salem OR",
 "date": "29 Jan 2021",
 "title": "March for Life",
-"url": "https://www.kslm.news/.../29/good-morning-salem-01-29-2021/"
+"url": ""
 },
 {
 "year": 2021,
 "outlet": "Relevant Radio",
 "date": "29 Jan 2021",
 "title": "Fast for Life",
-"url": "http://relevantradio-od.streamguys1.com/morningair/MA20210129g.mp3"
+"url": ""
 },
 {
 "year": 2021,
 "outlet": "Relevant Radio",
 "date": "18 Jan 2021",
 "title": "Fast for Life",
-"url": "http://relevantradio-od.streamguys1.com/morningair/MA20210118g.mp3"
+"url": ""
 },
 {
 "year": 2021,
@@ -2033,10 +2068,17 @@
 },
 {
 "year": 2020,
+"outlet": "Catholic Radio Network, Kansas City MO",
+"date": "9 Dec 2020",
+"title": "Our Lady of Guadalupe",
+"url": ""
+},
+{
+"year": 2020,
 "outlet": "Relevant Radio",
 "date": "2 Dec 2020",
 "title": "hope-filled crisis pregnancy",
-"url": "http://relevantradio-od.streamguys1.com/morningair/MA20201202d.mp3"
+"url": ""
 },
 {
 "year": 2020,
@@ -2071,7 +2113,7 @@
 "outlet": "Relevant Radio",
 "date": "7 Oct 2020",
 "title": "First Wednesday!",
-"url": "http://relevantradio-od.streamguys1.com/morningair/MA20201007f.mp3"
+"url": ""
 },
 {
 "year": 2020,
@@ -2099,7 +2141,7 @@
 "outlet": "Law of Life Summit",
 "date": "9 Sep 2020",
 "title": "webinar",
-"url": "https://event.webinarjam.com/replay/22/r48vms5hw4h0yt54"
+"url": ""
 },
 {
 "year": 2020,
@@ -2127,7 +2169,7 @@
 "outlet": "Divine Mercy Radio, Hays KS",
 "date": "21-22 Apr 2020",
 "title": "Meeting St. Pio, Pray, Hope & Don’t Worry",
-"url": "https://youtu.be/-rTe16wRsBQ"
+"url": ""
 },
 {
 "year": 2020,
@@ -2169,7 +2211,7 @@
 "outlet": "Relevant Radio",
 "date": "5 Aug 2020",
 "title": "A-Cross America Relay (start 17:40)",
-"url": "https://relevantradio.com/2020/08/biking-for-vocations-life-runners-rome-report/"
+"url": ""
 },
 {
 "year": 2020,
@@ -2197,14 +2239,14 @@
 "outlet": "Radio show, Salem OR",
 "date": "13 Jul 2020",
 "title": "COVID perspective",
-"url": "https://kslm.news/stacey-7-13-2020/"
+"url": ""
 },
 {
 "year": 2020,
 "outlet": "Radio show, Salem OR",
 "date": "6 Jul 2020",
 "title": "A-Cross America Relay",
-"url": "https://kslm.news/good-morning-salem-7-6-2020/"
+"url": ""
 },
 {
 "year": 2020,
@@ -2225,7 +2267,14 @@
 "outlet": "Divine Mercy Radio, Hays KS",
 "date": "29 Apr 2020",
 "title": "Meeting St. Pio, Pray, Hope & Don’t Worry",
-"url": "https://youtu.be/-rTe16wRsBQ"
+"url": ""
+},
+{
+"year": 2020,
+"outlet": "WCAT Radio",
+"date": "9 Apr 2020",
+"title": "Tanzania Africa, COVID-19",
+"url": ""
 },
 {
 "year": 2020,
@@ -2267,7 +2316,7 @@
 "outlet": "Life Wednesdays morning show, Salem OR",
 "date": "4 Mar 2020",
 "title": "listen here",
-"url": "https://kslm.news/good-morning-salem-3-4-2020/"
+"url": ""
 },
 {
 "year": 2020,
@@ -2303,6 +2352,13 @@
 "date": "16 Jan 2020",
 "title": "9,000 People Flood the Streets of Chicago during March for Life",
 "url": "http://www.lifenews.com/2020/01/14/9000-people-flood-the-streets-of-chicago-during-march-for-life-to-protest-abortion/"
+},
+{
+"year": 2020,
+"outlet": "Pregnancy Help News",
+"date": "14 Jan 2020",
+"title": "March for Life Chicago",
+"url": ""
 },
 {
 "year": 2020,
@@ -2393,7 +2449,7 @@
 "outlet": "Abortion Hurts God Heals podcast",
 "date": "1 Dec 2019",
 "title": "Certificate of Life",
-"url": "https://omny.fm/shows/abortion-hurts-god-heals/certificate-of-life-w-dr-pat-castle"
+"url": ""
 },
 {
 "year": 2019,
@@ -2477,21 +2533,21 @@
 "outlet": "KFAB’s Morning Show, Omaha NE",
 "date": "3 Oct 2019",
 "title": "World-Herald rejects obituary notice for aborted child",
-"url": "https://www.iheart.com/podcast/139-kfabs-morning-news-28366287/episode/world-herald-rejects-obituary-notice-for-aborted-50207588/"
+"url": ""
 },
 {
 "year": 2019,
 "outlet": "Catholic Voice, Omaha NE",
 "date": "3 Oct 2019",
 "title": "Power of prayer evidenced at vigil for life",
-"url": "http://catholicvoiceomaha.com/news/power-prayer-evidenced-annual-vigil-life"
+"url": ""
 },
 {
 "year": 2019,
 "outlet": "Catholic Voice, Omaha NE",
 "date": "3 Oct 2019",
 "title": "Obituary for aborted baby Liam Michael Allen",
-"url": "http://catholicvoiceomaha.com/obituaries/allen-liam-michael?fbclid=IwAR1ESuqntlbw8MRvmYNiYmY99iJZTuFEKcvzgqCsVxgpdtNQtp0RxZRmOiw"
+"url": ""
 },
 {
 "year": 2019,
@@ -2561,7 +2617,7 @@
 "outlet": "Teresa Tomeo Show",
 "date": "8 Aug 2019",
 "title": "A-Cross America Relay (26:05 to 34:55)",
-"url": "https://avemariaradio.net/audio-archive/catholic-connection-august-8-2019-hour-2/"
+"url": ""
 },
 {
 "year": 2019,
@@ -2596,7 +2652,7 @@
 "outlet": "The Shepherd’s Voice, Kansas City KS",
 "date": "26 Jul 2019",
 "title": "Remember The Unborn",
-"url": "http://archkck.libsyn.com/website/remember-the-unborn?fbclid=IwAR2qMVAYzG5QiVfQ-pw5pz4pgIcA7_JK3GQDqSqPXZh32ClniWj8BmT_WBs"
+"url": ""
 },
 {
 "year": 2019,
@@ -2624,7 +2680,7 @@
 "outlet": "WeDignify podcast, Chicago IL",
 "date": "1 Jul 2019",
 "title": "The Call of Every Man to Stand for Life",
-"url": "https://wedignify.org/041-the-call-of-every-man-to-stand-for-life-with-dr-pat-castle-from-life-runners/"
+"url": ""
 },
 {
 "year": 2019,
@@ -2663,9 +2719,9 @@
 },
 {
 "year": 2019,
-"outlet": "",
-"date": "2019",
-"title": "Bishop Sheridan radio show, Colorado Springs CO (26 May 2019)",
+"outlet": "Bishop Sheridan radio show, Colorado Springs CO",
+"date": "26 May 2019",
+"title": "",
 "url": ""
 },
 {
@@ -2733,9 +2789,9 @@
 },
 {
 "year": 2019,
-"outlet": "",
-"date": "2019",
-"title": "Spirit Radio Care-a-thon, Omaha NE (27 Mar 2019)",
+"outlet": "Spirit Radio Care-a-thon, Omaha NE",
+"date": "27 Mar 2019",
+"title": "",
 "url": ""
 },
 {
@@ -2764,7 +2820,7 @@
 "outlet": "Podcast",
 "date": "22 Feb 2019",
 "title": "Abby Johnson presentation at LR banquet",
-"url": "https://www.liferunners.org/lr-banquet-with-abby-johnson-22-feb-2019/"
+"url": ""
 },
 {
 "year": 2019,
@@ -2810,9 +2866,9 @@
 },
 {
 "year": 2019,
-"outlet": "",
-"date": "2019",
-"title": "EWTN TV, March for Life DC (18 Jan 2019)",
+"outlet": "EWTN TV, March for Life DC",
+"date": "18 Jan 2019",
+"title": "",
 "url": ""
 },
 {
@@ -2825,6 +2881,13 @@
 {
 "year": 2019,
 "outlet": "Spirit Catholic Radio, NE",
+"date": "14 Jan 2019",
+"title": "March and Walk for Life",
+"url": ""
+},
+{
+"year": 2019,
+"outlet": "Spirit Radio, NE",
 "date": "14 Jan 2019",
 "title": "March and Walk for Life",
 "url": ""
@@ -2890,14 +2953,21 @@
 "outlet": "Kenrick-Glennon Seminary Herald",
 "date": "24 Oct 2018",
 "title": "LIFE Runners Chapter (pg 13)",
-"url": "https://kenrick.edu/wp-content/uploads/FINAL-1807-04_TheHerald_16_Fall_web.pdf"
+"url": ""
 },
 {
 "year": 2018,
 "outlet": "Teresa Tomeo Radio Show",
 "date": "23 Oct 2018",
 "title": "Unleash the Culture of Life (19:00 to 39:00)",
-"url": "https://avemariaradio.net/audio-archive/catholic-connection-october-23-2018-hour-1/"
+"url": ""
+},
+{
+"year": 2018,
+"outlet": "KELO Radio South Dakota",
+"date": "10 Sep 2018",
+"title": "It’s Your Business",
+"url": ""
 },
 {
 "year": 2018,
@@ -2932,7 +3002,7 @@
 "outlet": "KCTV",
 "date": "28 Jun 2018",
 "title": "National Right to Life Convention",
-"url": "http://www.kctv5.com/story/38536304/national-right-to-life-convention-takes-place-in-overland-park"
+"url": ""
 },
 {
 "year": 2018,
@@ -2992,6 +3062,13 @@
 },
 {
 "year": 2018,
+"outlet": "Spirit Radio Care-A-Thon, Omaha NE",
+"date": "19 Mar 2018",
+"title": "Run so as to win!",
+"url": ""
+},
+{
+"year": 2018,
 "outlet": "The Beacon, Paterson NJ",
 "date": "15 Mar 2018",
 "title": "Pro-Life 5K draws record crowd",
@@ -3003,6 +3080,13 @@
 "date": "10 Mar 2018",
 "title": "A-Cross America Relay",
 "url": "https://lambradio.com/podcast/seize-the-day-with-pat-castle-founder-of-life-runners-march-14th-2018/"
+},
+{
+"year": 2018,
+"outlet": "KFHC Radio, Sioux City IA",
+"date": "9 Mar 2018",
+"title": "A-Cross America Relay",
+"url": ""
 },
 {
 "year": 2018,
@@ -3023,7 +3107,7 @@
 "outlet": "Teresa Tomeo Radio",
 "date": "6 Mar 2018",
 "title": "LIFE Runners (39:00-54:00)",
-"url": "https://avemariaradio.net/audio-archive/catholic-connection-march-6-2018-hour-2/"
+"url": ""
 },
 {
 "year": 2018,
@@ -3051,13 +3135,13 @@
 "outlet": "Fiji Sun",
 "date": "18 Feb 2018",
 "title": "Life Runners Church Fun Run",
-"url": "http://fijisun.com.fj/2018/02/18/fun-run-promotes-healthy-living-minister/"
+"url": ""
 },
 {
 "year": 2018,
-"outlet": "",
-"date": "2018",
-"title": "Life Matters TV, Boston MA (15 Feb 2018).  LIFE Runners",
+"outlet": "Life Matters TV, Boston MA",
+"date": "15 Feb 2018",
+"title": "LIFE Runners",
 "url": "http://www.lifematterstv.com/viewshows.html"
 },
 {
@@ -3079,14 +3163,14 @@
 "outlet": "Teresa Tomeo Radio",
 "date": "6 Feb 2018",
 "title": "Catholic Connection (40:00-55:00)",
-"url": "https://avemariaradio.net/audio-archive/catholic-connection-february-6-2018-hour-2/"
+"url": ""
 },
 {
 "year": 2018,
 "outlet": "WCAT Radio",
 "date": "29 Jan 2018",
 "title": "I thought you’d like to know",
-"url": "http://www.wcatradio.com/uploads/8/1/0/8/81085594/wcat_radio_i_thought_youd_like_to_know_this_012918.mp3"
+"url": ""
 },
 {
 "year": 2018,
@@ -3156,21 +3240,21 @@
 "outlet": "Catholic Voice",
 "date": "6 Oct 2017",
 "title": "LIFE Runners run with purpose, expand in Omaha",
-"url": "http://catholicvoiceomaha.com/respect-life/life-runners-run-purpose-expand-omaha"
+"url": ""
 },
 {
 "year": 2017,
 "outlet": "Gross High School",
 "date": "6 Sep 2017",
 "title": "LIFE Runners chapter born!",
-"url": "http://grosscatholic.org/2017/09/07/life-runners-born-today/"
+"url": ""
 },
 {
 "year": 2017,
 "outlet": "WCAT Radio",
 "date": "8 May 2017",
 "title": "I thought you’d like to know",
-"url": "http://www.wcatradio.com/like-to-know"
+"url": ""
 },
 {
 "year": 2017,
@@ -3198,7 +3282,7 @@
 "outlet": "Fiji Times",
 "date": "8 Mar 2017",
 "title": "24-hour prayer session",
-"url": "http://www.fijitimes.com/story.aspx?ref=archive&id=391964"
+"url": ""
 },
 {
 "year": 2017,
@@ -3233,7 +3317,7 @@
 "outlet": "At Home with Jim & Joy TV",
 "date": "16 Feb 2017",
 "title": "A-Cross America Relay (from 43:10 to 50:50)",
-"url": "http://www.ewtn.com/tv/live/athomewithjimandjoy.asp"
+"url": ""
 },
 {
 "year": 2017,
@@ -3261,7 +3345,7 @@
 "outlet": "The Wanderer",
 "date": "28 Jan 2017",
 "title": "Fiji Islands LR at Walk for Life West Coast",
-"url": "http://thewandererpress.com/catholic/news/frontpage/hope-for-trump-hate-for-trump-pass-each-other-on-san-francisco-streets/"
+"url": ""
 },
 {
 "year": 2017,
@@ -3391,6 +3475,13 @@
 },
 {
 "year": 2016,
+"outlet": "Kansas City Fox4 TV news",
+"date": "20 Mar 2016",
+"title": "A-Cross America Relay Finish Line",
+"url": ""
+},
+{
+"year": 2016,
 "outlet": "Daily Signal",
 "date": "17 Mar 2016",
 "title": "A Palm Sunday Convergence of Pro-Life Runners from Across America",
@@ -3436,7 +3527,7 @@
 "outlet": "St. Joseph Radio on EWTN network, 240 stations",
 "date": "7 Feb 2016",
 "title": "A-Cross America Relay",
-"url": "http://www.ewtn.com/radio/weekend/stjosephradio.asp"
+"url": ""
 },
 {
 "year": 2016,
@@ -3506,14 +3597,14 @@
 "outlet": "KDLT News",
 "date": "29 Mar 2015",
 "title": "A-Cross America Relay Wraps Up In Sioux Falls",
-"url": "http://www.kdlt.com/news/local-news/across-america-relay-wraps-up-in-sioux-falls/32079610"
+"url": ""
 },
 {
 "year": 2015,
 "outlet": "Fiji Times",
 "date": "23 Mar 2015",
 "title": "Providing women a way out",
-"url": "http://www.fijitimes.com/story.aspx?id=299124"
+"url": ""
 },
 {
 "year": 2015,
@@ -3527,7 +3618,7 @@
 "outlet": "OneNewsNow.com",
 "date": "18 Feb 2015",
 "title": "Running to remember, pray for unborn",
-"url": "http://www.onenewsnow.com/pro-life/2015/02/18/running-to-remember-pray-for-unborn"
+"url": ""
 },
 {
 "year": 2015,
@@ -3590,7 +3681,7 @@
 "outlet": "Aleteia.org article",
 "date": "22 Jan 2015",
 "title": "March for Life expands",
-"url": "http://www.aleteia.org/en/politics/article/not-your-grandmas-pro-life-movement-5808716901253120"
+"url": ""
 },
 {
 "year": 2015,
@@ -3643,9 +3734,9 @@
 },
 {
 "year": 2014,
-"outlet": "",
-"date": "2014",
-"title": "Bott Radio Network (1 Oct 2014)",
+"outlet": "Bott Radio Network",
+"date": "1 Oct 2014",
+"title": "",
 "url": ""
 },
 {
@@ -3671,9 +3762,9 @@
 },
 {
 "year": 2014,
-"outlet": "",
-"date": "2014",
-"title": "Cardinal Dolan’s Radio Show (16 Sep 2014)",
+"outlet": "Cardinal Dolan’s Radio Show",
+"date": "16 Sep 2014",
+"title": "",
 "url": ""
 },
 {
@@ -3737,7 +3828,7 @@
 "outlet": "KDLT TV, Sioux Falls, SD",
 "date": "13 Apr 2014",
 "title": "Running Across the Nation for Life",
-"url": "http://www.kdlt.com/index.php?option=com_content&task=view&id=35090&Itemid=57"
+"url": ""
 },
 {
 "year": 2014,
@@ -3751,7 +3842,7 @@
 "outlet": "Catholic Globe",
 "date": "2 Apr 2014",
 "title": "LIFE Runners Bring Relay to Sioux City",
-"url": "http://www.catholicglobe.org/Joanne4.3.14.a.html"
+"url": ""
 },
 {
 "year": 2014,
@@ -3807,14 +3898,14 @@
 "outlet": "Teresa Tomeo Show",
 "date": "27 Feb 2014",
 "title": "interview (39:00 to 56:00)",
-"url": "http://www.avemariaradio.net/audio_archive/catholic-connection-february-27-2014-hour-2/"
+"url": ""
 },
 {
 "year": 2014,
 "outlet": "At Home with Jim and Joy Pinto",
 "date": "26 Feb 2014",
 "title": "interview (10:00 to 53:00)",
-"url": "http://www.ewtn.com/live/ewtnplayer/jwplayer.asp?feed=mp3&mp3audio=pinto226&mp3show=At+Home+with+Jim+and+Joy"
+"url": ""
 },
 {
 "year": 2014,
@@ -3856,7 +3947,7 @@
 "outlet": "Rapid City SD local TV news",
 "date": "16 Feb 2014",
 "title": "Couples 5K",
-"url": "https://www.liferunners.org/press/www.newscenter1.tv/story/couples-5k-run-20140217"
+"url": ""
 },
 {
 "year": 2014,
@@ -3870,7 +3961,7 @@
 "outlet": "Arlington Catholic Herald",
 "date": "29 Jan 2014",
 "title": "LIFE Runners banner photo",
-"url": "http://catholicherald.com/stories/A-protest-to-change-laws-hearts,25288?utm_source=Copy+of+Jan.+22%2C+2014&utm_campaign=Jan+29+newsletter&utm_medium=email"
+"url": ""
 },
 {
 "year": 2014,
@@ -3895,9 +3986,9 @@
 },
 {
 "year": 2014,
-"outlet": "",
-"date": "2014",
-"title": "Eleven Inspiring Signs at March for Life (22 Jan 2014)",
+"outlet": "Eleven Inspiring Signs at March for Life",
+"date": "22 Jan 2014",
+"title": "",
 "url": "http://blog.heritage.org/2014/01/22/11-inspiring-signs-march-life/"
 },
 {
@@ -3947,20 +4038,20 @@
 "outlet": "LIFE Runners president will also lead Vitae Foundation starting June 1st",
 "date": "Jan 2014",
 "title": "press release,LifeSiteNews, ChristianNewsWire, St. Louis Review, Jefferson City, High Street Beat",
-"url": "http://vitaefoundationsblog.com/2014/01/02/vitae-foundation-names-new-president/"
+"url": ""
 },
 {
 "year": 2013,
 "outlet": "“Sidewalk Advocates” national telecon",
 "date": "17 Dec 2013",
 "title": "LIFE Runners emcee (recording)",
-"url": "http://anewdawnwebcast.com/"
+"url": ""
 },
 {
 "year": 2013,
-"outlet": "",
-"date": "2013",
-"title": "WORLD RECORD half marathon by 6 y/o LR Keelan Glass (Oct 2013) – LIFE Runners Blog, LifeSiteNews, Dallas Morning News, Abilene KTXS, MSN/Fox Sports, The Blaze, Runner’s World, Good Morning America, CNN, England,Live Action, Today, etc",
+"outlet": "WORLD RECORD half marathon by 6 y/o LR Keelan Glass",
+"date": "Oct 2013",
+"title": "– LIFE Runners Blog, LifeSiteNews, Dallas Morning News, Abilene KTXS, MSN/Fox Sports, The Blaze, Runner’s World, Good Morning America, CNN, England,Live Action, Today, etc",
 "url": "http://liferunners.org/6-yr-old-life-runner-keelan-glass-sets-world-record/"
 },
 {
@@ -3982,7 +4073,7 @@
 "outlet": "St. Louis Review",
 "date": "17 Oct 2013",
 "title": "Blizzard cancels marathon; retreat breaks out",
-"url": "http://stlouisreview.com/article/2013-10-16/blizzard-cancels"
+"url": ""
 },
 {
 "year": 2013,
@@ -3996,21 +4087,21 @@
 "outlet": "Massachusetts WACE Radio",
 "date": "22 Sep 2013",
 "title": "Cause of Joy",
-"url": "https://www.liferunners.org/press/www.waceradio.com/index.html"
+"url": ""
 },
 {
 "year": 2013,
 "outlet": "The SD Crusader",
 "date": "Sep 2013",
 "title": "Knights inspire through prayer, awareness, fundraising",
-"url": "http://kofcsd.org/crusader/crusader_201309.pdf"
+"url": ""
 },
 {
 "year": 2013,
 "outlet": "EWTN radio",
 "date": "10 Sep 2013",
 "title": "At Home with Jim and Joy",
-"url": "http://www.ewtn.com/vondemand/audio/seriessearchprog.asp?seriesID=6696&T1=at+home"
+"url": ""
 },
 {
 "year": 2013,
@@ -4045,7 +4136,7 @@
 "outlet": "National Review",
 "date": "2 Aug 2013",
 "title": "IRS Harasses Pro-Life groups",
-"url": "http://www.nationalreview.com/article/355021/irs-harasses-pro-life-groups-katrina-trinko"
+"url": ""
 },
 {
 "year": 2013,
@@ -4066,21 +4157,21 @@
 "outlet": "EWTN radio",
 "date": "29 May 2013",
 "title": "At Home with Jim and Joy",
-"url": "http://www.ewtn.com/vondemand/audio/seriessearchprog.asp?seriesID=6696&T1=at+home"
+"url": ""
 },
 {
 "year": 2013,
 "outlet": "Guadalupe Radio Network",
 "date": "27 May 2013",
 "title": "Culture Lifeline",
-"url": "https://itunes.apple.com/us/podcast/culture-lifeline/id652176056?mt=2"
+"url": ""
 },
 {
 "year": 2013,
 "outlet": "Denver Archdiocese",
 "date": "7 May 2013",
 "title": "Runners respond to Boston Marathon",
-"url": "http://archden.org/repository/Documents/DCR/2013/DCR_05-08-13_website.pdf"
+"url": ""
 },
 {
 "year": 2013,
@@ -4094,7 +4185,7 @@
 "outlet": "St. Louis Review",
 "date": "17 Apr 2013",
 "title": "LIFE Runners react to Boston Marathon bombing",
-"url": "http://stlouisreview.com/article/2013-04-16/life-runners-react"
+"url": ""
 },
 {
 "year": 2013,
@@ -4122,7 +4213,7 @@
 "outlet": "Omaha Archdiocese",
 "date": "8 Mar 2013",
 "title": "Families teaming up for relay",
-"url": "http://catholicvoiceomaha.com/families-teaming-pro-life-relay-race-will-span-country"
+"url": ""
 },
 {
 "year": 2013,
@@ -4143,7 +4234,14 @@
 "outlet": "St. Louis Review",
 "date": "13 Feb 2013",
 "title": "LIFE Runners convene A-Cross the Country Relay",
-"url": "http://stlouisreview.com/article/2013-02-13/life-runners-convene"
+"url": ""
+},
+{
+"year": 2013,
+"outlet": "Sacramento Bishop’s Radio Hour",
+"date": "12 Feb 2013",
+"title": "interview",
+"url": ""
 },
 {
 "year": 2013,
@@ -4185,14 +4283,14 @@
 "outlet": "St. Louis Review",
 "date": "26 Jan 2013",
 "title": "St. Louis LIFE Runner finds value in suffering for the unborn",
-"url": "http://stlouisreview.com/article/2013-01-26/st-louis-life-runner"
+"url": ""
 },
 {
 "year": 2013,
 "outlet": "EWTN TV",
 "date": "25 Jan 2013",
 "title": "March for Life",
-"url": "https://www.youtube.com/watch?v=hzI--klFnA0&feature=endscreen&NR=1"
+"url": ""
 },
 {
 "year": 2013,
@@ -4227,7 +4325,7 @@
 "outlet": "",
 "date": "2013",
 "title": "Knights Columbia (Jan 2013, delivered to 1.6 million homes):  Running for Their Lives",
-"url": "http://www.kofc.org/un/en/columbia/detail/2013_01_life_runners.html"
+"url": ""
 },
 {
 "year": 2012,
@@ -4241,7 +4339,7 @@
 "outlet": "Catholic Connection radio",
 "date": "20 Dec 2012",
 "title": "EWTN (186 stations)",
-"url": "http://htl.li/9dcdQ"
+"url": ""
 },
 {
 "year": 2012,
@@ -4255,7 +4353,7 @@
 "outlet": "St. Louis Review",
 "date": "25 Oct 2012",
 "title": "LIFE Runners race for the unborn (1, 2, 3)",
-"url": "http://stlouisreview.com/article/2012-10-25/life-runners-race"
+"url": ""
 },
 {
 "year": 2012,
@@ -4290,7 +4388,7 @@
 "outlet": "Rapid City Care Net PRC walk/run",
 "date": "8 Sep 2012",
 "title": "5K run director",
-"url": "http://www.carenetpartners.com/"
+"url": ""
 },
 {
 "year": 2012,
@@ -4332,14 +4430,14 @@
 "outlet": "Life & Liberty Group TV",
 "date": "1/8 Jul 2012",
 "title": "Running for Life.  Pro-Life Science",
-"url": "http://www.youtube.com/watch?list=PL3E17DAE5F6FDB8FB&v=1PQ0yUjsYnA&feature=player_embedded"
+"url": ""
 },
 {
 "year": 2012,
 "outlet": "Running With God Across America by Jeff Grabosky",
 "date": "18 Jun 2012",
 "title": "review (pg 1) and beneficiary",
-"url": "http://www.amazon.com/Running-With-Across-America-ebook/dp/B008CBDEFW"
+"url": ""
 },
 {
 "year": 2012,
@@ -4367,14 +4465,14 @@
 "outlet": "Covenant Network Radio",
 "date": "15, 17, 19, 23 May 2012",
 "title": "Motivating Mom show",
-"url": "http://lifegroup413.org/audio/15may2012.mp3"
+"url": ""
 },
 {
 "year": 2012,
 "outlet": "St. Louis Review",
 "date": "9 May 2012",
 "title": "LIFE Runners stepping up their game with new growth",
-"url": "http://stlouisreview.com/article/2012-05-09/life-runners-stepping"
+"url": ""
 },
 {
 "year": 2012,
@@ -4388,7 +4486,7 @@
 "outlet": "St. Louis Archdiocese",
 "date": "29 Apr 2012",
 "title": "ProLife Profile in every parish bulletin (114,500 copies)",
-"url": "http://archstl.org/respectlife/page/prolife-profile"
+"url": ""
 },
 {
 "year": 2012,
@@ -4416,7 +4514,7 @@
 "outlet": "St. Louis Students for Life newsletter",
 "date": "8 Mar 2012",
 "title": "LIFE Runners",
-"url": "https://docs.google.com/file/d/0B1vG4JsQelYfSFZQcTczOFBUMzItbVEwcUJsLURiZw/edit"
+"url": ""
 },
 {
 "year": 2012,
@@ -4430,7 +4528,7 @@
 "outlet": "North Dakota Real Presence Radio",
 "date": "5 Mar 2012",
 "title": "Catholic Coach",
-"url": "http://yourcatholicradiostation.com/programming/podcasts.php?coach=1"
+"url": ""
 },
 {
 "year": 2012,
@@ -4472,7 +4570,7 @@
 "outlet": "Law of Life Summit sponsored by Ave Maria School of Law",
 "date": "21 Jan 2012",
 "title": "MC, photos, video",
-"url": "http://lawlife.org/?page_id=81"
+"url": ""
 },
 {
 "year": 2012,
@@ -4493,21 +4591,21 @@
 "outlet": "Springfield IL Diocese",
 "date": "15 Jan 2012",
 "title": "Bishop Paprocki named LIFE Runners national chaplain",
-"url": "http://digital.olivesoftware.com/Olive/ODE/catholictimes/"
+"url": ""
 },
 {
 "year": 2012,
 "outlet": "St. Louis Archdiocese",
 "date": "14 Jan 2012",
 "title": "ProLife Profile in every parish bulletin (114,500 copies)",
-"url": "http://archstl.org/files/field-file/RLA%20Nsltr%20Jan%2012%20press2.pdf"
+"url": ""
 },
 {
 "year": 2012,
 "outlet": "Ave Maria Radio in MI and FL",
 "date": "14 Jan 2012",
 "title": "The Advocate",
-"url": "http://avemariaradio.net/chooseStation.php"
+"url": ""
 },
 {
 "year": 2012,
@@ -4521,14 +4619,14 @@
 "outlet": "Baton Rouge Catholic Radio",
 "date": "5 Jan 2012",
 "title": "morning radio show",
-"url": "http://www.brcatholicradio.com/"
+"url": ""
 },
 {
 "year": 2012,
 "outlet": "Belleville (IL) Diocese Respect Life Ministry",
 "date": "3 Jan 2012",
 "title": "newsletter",
-"url": "http://home.catholicweb.com/pastoralservices/files/Jan_2012.pdf"
+"url": ""
 },
 {
 "year": 2011,
@@ -4556,21 +4654,21 @@
 "outlet": "Focus on the Family Radio",
 "date": "8 Oct 2011",
 "title": "Running to Save Lives",
-"url": "http://www.citizenlink.com/2011/10/08/weekend-running-to-save-lives/"
+"url": ""
 },
 {
 "year": 2011,
 "outlet": "Relevant Radio",
 "date": "5 Oct 2011",
 "title": "Morning Air (Hour 1, 31:30 to 46:30)",
-"url": "http://relevantradio.com/audios/morning-air-with-sean-herriott"
+"url": ""
 },
 {
 "year": 2011,
 "outlet": "Sioux Falls Diocese",
 "date": "3 Oct 2011",
 "title": "Living out your faith begins at home",
-"url": "http://www.sfcatholic.org/BishopsBulletin/ViewStory.aspx?article=657"
+"url": ""
 },
 {
 "year": 2011,
@@ -4598,7 +4696,7 @@
 "outlet": "National Review Online",
 "date": "15 Aug 2011",
 "title": "Running for LIFE",
-"url": "http://www.nationalreview.com/articles/274573/running-life-kathryn-jean-lopez?page=1"
+"url": ""
 },
 {
 "year": 2011,
@@ -4612,7 +4710,7 @@
 "outlet": "St. Cloud Diocese",
 "date": "22 Jul 2011",
 "title": "Praying, running and raising funds for pro-life",
-"url": "http://www.stcdio.org/the-visitor/995-praying-running-and-raising-funds-for-pro-life-.html"
+"url": ""
 },
 {
 "year": 2011,
@@ -4626,20 +4724,20 @@
 "outlet": "Holy Spirit Radio",
 "date": "8 Jul 2011",
 "title": "The King’s Men Program (at min 14)",
-"url": "http://www.holyspiritradio.org/Programming/KingsMen.htm"
+"url": ""
 },
 {
 "year": 2011,
 "outlet": "St. Louis Review",
 "date": "10 Jun 2011",
 "title": "Marathon runners are in it for life",
-"url": "http://stlouisreview.com/article/2011-06-10/marathon-runners-are"
+"url": ""
 },
 {
 "year": 2011,
-"outlet": "",
-"date": "2011",
-"title": "Silent No More newsletter (2 Jun 2011)",
+"outlet": "Silent No More newsletter",
+"date": "2 Jun 2011",
+"title": "",
 "url": "http://www.silentnomoreawareness.org/"
 },
 {
@@ -4647,28 +4745,28 @@
 "outlet": "Bott Radio Network",
 "date": "20 Apr to 31 May 2011",
 "title": "Kansas City Promo",
-"url": "http://run.lifegroup413.org/files/2011/04/radioad.mp3"
+"url": ""
 },
 {
 "year": 2011,
 "outlet": "Omaha Archdiocese",
 "date": "20 May 2011",
 "title": "Runners group fighting abortion",
-"url": "http://catholicvoiceomaha.com/runners-group-fighting-abortion-0"
+"url": ""
 },
 {
 "year": 2011,
 "outlet": "Holy Spirit Radio",
 "date": "13 May 2011",
 "title": "The King’s Men Program (at min 4)",
-"url": "http://www.holyspiritradio.org/Programming/KingsMen.htm"
+"url": ""
 },
 {
 "year": 2011,
 "outlet": "Kansas City Archdiocese",
 "date": "13 May 2011",
 "title": "Running for Life",
-"url": "http://www.theleaven.com/V32/v32n38runners.html"
+"url": ""
 },
 {
 "year": 2011,
@@ -4679,9 +4777,9 @@
 },
 {
 "year": 2011,
-"outlet": "",
-"date": "2011",
-"title": "Operation Outcry newsletter (6 May 2011)",
+"outlet": "Operation Outcry newsletter",
+"date": "6 May 2011",
+"title": "",
 "url": "http://www.operationoutcry.org/"
 },
 {
@@ -4696,7 +4794,7 @@
 "outlet": "Sacred Heart Radio",
 "date": "12 Apr 2011",
 "title": "Son Rise Morning Show (at min 49:30)",
-"url": "http://sacredheartradio.com/podcast/index?p=episode&name=2011-04-12_2011_podcast_archive_apr_12.mp3"
+"url": ""
 },
 {
 "year": 2011,
@@ -4710,7 +4808,7 @@
 "outlet": "Sioux City Diocese",
 "date": "31 Mar 2011",
 "title": "Running for Life: Pro-lifers fight abortion using marathon",
-"url": "http://www.catholicglobe.org/Rosemary3.31.11c.html"
+"url": ""
 }
 ]
 }

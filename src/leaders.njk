@@ -16,9 +16,9 @@ permalink: /leaders/
   <article class="person{% if p.photo %} person--photo{% endif %}" id="{{ p.name | slugify }}">
     {% if p.photo %}<img src="{{ p.photo }}" alt="{{ p.name }}" width="690" height="862" loading="lazy">{% endif %}
     <div>
-      <p class="person__role">{{ p.role }} · {{ p.state }}</p>
+      <p class="person__role">{{ p.role }} · {{ p.state }}{% if p.since %} · since {{ p.since }}{% endif %}</p>
       <h2>{{ p.name }}</h2>
-      <details{% if loop.first %} open{% endif %}><summary>Read bio</summary><p>{{ p.bio }}</p></details>
+      <details><summary>Read bio</summary>{% for para in p.bio | paras %}<p>{{ para }}</p>{% endfor %}</details>
     </div>
   </article>
   {% endfor %}
