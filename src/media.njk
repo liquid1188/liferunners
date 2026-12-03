@@ -13,22 +13,30 @@ permalink: /media/
 </header>
 
 <section class="wrap featured" aria-labelledby="featured-h">
-  <h2 class="eyebrow" id="featured-h">Featured</h2>
+  <h2 class="h2" id="featured-h">Featured</h2>
   <div class="featured__in">
     {% set v = featured.mediaVideo %}{% set vTitle = v.outlet + ": " + v.title %}
     <figure class="video">
       {% include "video.njk" %}
-      <figcaption><b>{{ v.outlet }}</b>{{ v.title }} <span class="video__date">{{ v.date }}</span></figcaption>
+      <figcaption><b>{{ v.outlet }}</b>{{ v.title }}<span class="video__when">{{ v.date }}</span></figcaption>
     </figure>
     <ol class="featured__list">
-      {% for f in featured.media %}<li><a href="{{ f.url }}" target="_blank" rel="noopener"><b>{{ f.outlet }}</b><span>{{ f.title }}</span><small>{{ f.date }}{% if f.url | ytid %} · Video{% endif %}</small></a></li>{% endfor %}
+      {% for f in featured.media %}{% set k = f.url | linkKind(f.title, f.outlet) %}<li><a href="{{ f.url }}" target="_blank" rel="noopener"><b>{{ f.outlet }}</b><span>{{ f.title }}</span><small>{{ f.date }}, {{ k.verb | lower }}</small><i class="chip chip--out" aria-hidden="true"></i></a></li>{% endfor %}
     </ol>
   </div>
+  {% if featured.mediaVideos %}
+  <ul class="featured__more">
+    {% for v in featured.mediaVideos %}{% set vTitle = v.outlet + ": " + v.title %}
+    <li><figure class="video">{% include "video.njk" %}<figcaption><b>{{ v.outlet }}</b>{{ v.title }}<span class="video__when">{{ v.date }}</span></figcaption></figure></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <p class="featured__links"><a class="arrow" href="/videos/">More videos</a></p>
 </section>
 
 <section class="wrap" id="all">
-  <h2 class="h2">{{ media.items | length }} media appearances since 2011</h2>
-  <p class="muted">Radio, TV, podcast, and press, newest first. Pick a year or search.</p>
-  {% set list = media.items %}{% set listId = "media" %}{% set one = "appearance" %}{% set many = "appearances" %}
+  <h2 class="h2">{{ wp.media | length }} media appearances since 2011</h2>
+  <p class="muted">Radio, TV, podcast, and press, newest first. Rows with a Watch, Listen, or Read button open the recording or article.</p>
+  {% set list = wp.media %}{% set one = "appearance" %}{% set many = "appearances" %}
   {% include "yearlist.njk" %}
 </section>

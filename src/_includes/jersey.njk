@@ -1,0 +1,10 @@
+{# The real jersey, front and back, with each mark keyed to its meaning. Edit the meanings in the About data. #}
+<div class="jfig" data-jersey>
+  <div class="jfig__stage"><div class="jfig__img">
+    <img src="/images/jersey-pair-1200.webp" srcset="/images/jersey-pair-1200.webp 1200w, /images/jersey-pair.webp 2474w" sizes="(max-width: 900px) 96vw, 56vw" alt="Front and back of the blue LIFE Runners jersey. The front has a white cross, the words LIFE Runners, a dove, and Jer 1:5. The back reads REMEMBER The Unborn, Jer 1:5, liferunners.org." width="2474" height="1422" loading="lazy">
+    {% for j in about.jersey %}{% if j.x %}<button type="button" class="jfig__ring" style="left:{{ j.x }}%;top:{{ j.y }}%" data-j="{{ loop.index }}" aria-label="{{ loop.index }}. {{ j.mark }}">{{ loop.index }}</button>{% endif %}{% endfor %}
+  </div></div>
+  <ol class="jfig__key">
+    {% for j in about.jersey %}<li data-j="{{ loop.index }}"><b>{{ j.mark }}</b><span>{{ j.text }}</span></li>{% endfor %}
+  </ol>
+</div>

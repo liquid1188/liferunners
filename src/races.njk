@@ -1,0 +1,23 @@
+---
+layout: base.njk
+title: Races
+description: "LIFE Runners national race weekends since 2012."
+permalink: /races/
+---
+<header class="pagehead pagehead--tight">
+  <div class="wrap">
+    <p class="eyebrow">Events</p>
+    <h1>Races</h1>
+    <p class="lede">National race weekends with the team, newest first.</p>
+  </div>
+</header>
+<section class="wrap racegrid">
+  {% for r in races.items %}
+  <a class="racecard" href="/race/{{ r.slug }}/">
+    <span class="racecard__img"><img src="/images/race-{{ r.slug }}.webp" alt="" width="960" height="720" loading="lazy"></span>
+    <span class="racecard__year">{{ r.year }}</span>
+    <b>{{ r.title | replace(r.year + " ", "") }}</b>
+    <i class="chip" aria-hidden="true"></i>
+  </a>
+  {% endfor %}
+</section>

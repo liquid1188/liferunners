@@ -1,0 +1,4 @@
+{# Small shared pieces. Import with: {% from "ui.njk" import source %} #}
+
+{# A source that stays folded until the reader asks for it. label = who says so, url = where to read it. #}
+{% macro source(label, url, light=false, inline=false, word="Source") %}<details class="src{% if light %} src--light{% endif %}{% if inline %} src--inline{% endif %}"><summary>{{ word }}</summary><p class="src__body">{{ label }}{% if url %} <a href="{{ url }}" target="_blank" rel="noopener">Read it ↗</a>{% endif %}</p></details>{% endmacro %}

@@ -1,0 +1,15 @@
+---
+layout: base.njk
+title: "Lives Saved"
+description: "Examples of the ways lives are saved through witness, outreach, and teamwork."
+permalink: /lives-saved/
+---
+{# The words on this page are read from the same page in WordPress. Edit it there and it changes here. #}
+<header class="pagehead">
+  <div class="wrap">
+    <h1>{{ title }}</h1>
+  </div>
+</header>
+<article class="wrap wpc wpc--page">
+{{ wp.page["saves"].html | tidyheads | safe }}
+</article>

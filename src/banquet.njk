@@ -4,25 +4,29 @@ title: Banquet
 description: "The annual All In Christ for Pro-Life Banquet in Omaha benefits the LIFE Runners messaging ministry."
 permalink: /banquet/
 ---
-{% set b = banquet %}
+{# Date, place, schedule, and details are read from the Banquet page in WordPress (see _data/live.js). #}
+{% set b = live.banquet %}
 <header class="pagehead pagehead--navy">
   <div class="wrap">
     <p class="eyebrow eyebrow--light">{{ b.year }} Banquet</p>
     <h1>{{ b.title }}</h1>
     <p class="lede">{{ b.date }}. {{ b.venue }}.</p>
-    <div class="hero__cta">{% if b.registerUrl %}<a class="btn btn--white" href="{{ b.registerUrl }}">Register</a>{% else %}<span class="pill">{{ b.registration }}</span>{% endif %}</div>
+    <div class="hero__cta">{% if b.registerUrl %}<a class="btn btn--white" href="{{ b.registerUrl }}">{{ b.registration or "Register" }}</a>{% elif b.registration %}<span class="pill">{{ b.registration }}</span>{% endif %}</div>
   </div>
 </header>
-<section class="wrap twocol twocol--top">
-  <dl class="facts">
-    <div><dt>Speaker</dt><dd>{{ b.speaker }}</dd></div>
-    <div><dt>Prayers</dt><dd>{{ b.prayers }}</dd></div>
-    <div><dt>Menu</dt><dd>{{ b.menu }}</dd></div>
-    <div><dt>Attire</dt><dd>{{ b.attire }}</dd></div>
-  </dl>
+<section class="wrap twocol twocol--top banquet">
   <div>
-    <ol class="schedule">{% for s in b.schedule %}<li><b>{{ s.time }}</b> {{ s.item }}</li>{% endfor %}</ol>
-    <p>{{ b.auction }}</p>
-    <p class="muted">{{ b.benefits }}</p>
+    {% if b.schedule | length %}<ol class="schedule">{% for s in b.schedule %}<li><b>{{ s.time }}</b> {{ s.item }}</li>{% endfor %}</ol>{% endif %}
+    <dl class="facts">
+      {% for f in b.facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.html | safe }}</dd></div>{% endfor %}
+    </dl>
   </div>
+  {% if b.flyer %}
+  <figure class="flyer"><a href="{{ b.flyer.full }}" target="_blank" rel="noopener"><img src="{{ b.flyer.src }}" alt="{{ b.year }} Banquet flyer: {{ b.date }}, {{ b.venue }}" loading="lazy"></a><figcaption class="muted">The flyer. Select it to open it full size.</figcaption></figure>
+  {% endif %}
 </section>
+{% if b.more %}
+<section class="band band--paper"><div class="wrap wpc wpc--page banquet__more">
+{{ b.more | safe }}
+</div></section>
+{% endif %}

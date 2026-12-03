@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "board",
+    "why": "Empty page. The board is on the Leaders page."
+  },
+  {
+    "slug": "filter-example-page",
+    "why": "Test page with no content."
+  },
+  {
+    "slug": "upcoming-races",
+    "why": "Placeholder text and a list last updated in 2016. The race history is on the Races page."
+  },
+  {
+    "slug": "philly-race-events",
+    "why": "RSVP for a 2016 event. No content left."
+  },
+  {
+    "slug": "register",
+    "why": "Old banquet registration page. No content left."
+  },
+  {
+    "slug": "unplanned",
+    "why": "A 2019 movie night. No content left."
+  },
+  {
+    "slug": "movie",
+    "why": "A 2019 movie night. No content left."
+  },
+  {
+    "slug": "mflschedule",
+    "why": "Schedule for the 2022 March for Life."
+  },
+  {
+    "slug": "christmas-fundraiser-student-jerseys",
+    "why": "A 2018 campaign that ended Dec 20th, 2018."
+  },
+  {
+    "slug": "youthbootcamp",
+    "why": "A flyer for a June 3rd, 2023 event."
+  },
+  {
+    "slug": "guest-author-form",
+    "why": "Only a heading is left on this page. There is no form on it."
+  }
+]

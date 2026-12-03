@@ -1,7 +1,7 @@
 ---
 title: "Facts of Life"
 description: "Insights to encourage life, the reality of abortion, and presentations to share."
-layout: page.njk
+layout: facts.njk
 permalink: /facts/
 ---
 

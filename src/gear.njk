@@ -1,0 +1,42 @@
+---
+layout: base.njk
+title: Gear
+description: "REMEMBER The Unborn jerseys, jackets, signs, and gear from the LIFE Runners store."
+permalink: /gear/
+---
+<header class="pagehead pagehead--blue pagehead--tight">
+  <div class="wrap pagehead__in">
+    <div>
+      <h1>Gear</h1>
+      <p class="lede">Order “REMEMBER The Unborn” jersey, and wear it to save lives! Shirts, jackets, and much more.</p>
+      <div class="hero__cta"><a class="btn btn--white" href="{{ gear.store }}" target="_blank" rel="noopener">Open the gear store<span class="chip chip--out" aria-hidden="true"></span></a><a class="btn btn--line" href="/about/#jersey">What the jersey means</a></div>
+    </div>
+    <figure><img src="/images/ministry-gear-pack-1280.webp" alt="LIFE Runners ministry gear: wristbands, prayer card, stickers, keychains, and a pregnancy help card" width="1280" height="795"></figure>
+  </div>
+</header>
+
+{% if gear.products | length %}
+<section class="wrap shop" data-shop>
+  <div class="shop__tools">
+    <div class="shop__cats" role="group" aria-label="Kind of gear">
+      <button type="button" class="is-on" data-cat="" aria-pressed="true">All <small>{{ gear.products | length }}</small></button>
+      {% for c in gear.categories %}<button type="button" data-cat="{{ c.name }}" aria-pressed="false">{{ c.name }} <small>{{ c.count }}</small></button>{% endfor %}
+    </div>
+    <label class="ylist__q shop__q"><span class="sr">Search gear</span><input type="search" data-q placeholder="Search gear" autocomplete="off"></label>
+  </div>
+  <p class="ylist__count" data-count aria-live="polite"></p>
+  <ul class="shop__grid">
+    {% for p in gear.products %}
+    <li data-cats="{{ p.cats | join('|') }}"><a href="{{ p.url }}" target="_blank" rel="noopener">
+      <span class="shop__img"><img src="{{ p.image }}" alt="" width="500" height="500" loading="lazy"></span>
+      <b>{{ p.name }}</b>
+      <span class="shop__row"><span class="shop__price">{% if p.sale %}<s>${{ p.price }}</s> ${{ p.sale }}{% else %}${{ p.price }}{% endif %}</span><span class="shop__go">Order<i class="chip chip--out" aria-hidden="true"></i></span></span>
+    </a></li>
+    {% endfor %}
+  </ul>
+  <p class="ylist__none" data-none hidden>No gear matches. Try a shorter word, or pick All.</p>
+  <p class="muted shop__note">Prices and products come straight from the LIFE Runners gear store. Ordering and checkout happen there.</p>
+</section>
+{% else %}
+<section class="wrap"><p class="big">The gear list could not be loaded just now. <a href="{{ gear.store }}" target="_blank" rel="noopener">Open the gear store</a></p></section>
+{% endif %}

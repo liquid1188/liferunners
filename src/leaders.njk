@@ -6,19 +6,26 @@ permalink: /leaders/
 ---
 <header class="pagehead">
   <div class="wrap">
-    <p class="eyebrow">Leaders</p>
+    <p class="eyebrow">About</p>
     <h1>Board, staff, and chaplain</h1>
   </div>
 </header>
 
 <section class="wrap people">
   {% for p in leaders.people %}
-  <article class="person{% if p.photo %} person--photo{% endif %}" id="{{ p.name | slugify }}">
-    {% if p.photo %}<img src="{{ p.photo }}" alt="{{ p.name }}" width="690" height="862" loading="lazy">{% endif %}
-    <div>
-      <p class="person__role">{{ p.role }} · {{ p.state }}{% if p.since %} · since {{ p.since }}{% endif %}</p>
+  <article class="person{% if loop.first %} person--lead{% endif %}" id="{{ p.name | slugify }}">
+    {% if p.photo %}<figure class="person__photo"><img src="{{ p.photo }}" alt="{{ p.name }}" width="800" height="1000" {% if not loop.first %}loading="lazy"{% endif %}></figure>{% endif %}
+    <div class="person__body">
+      <p class="person__role">{{ p.role }}, {{ p.state }}{% if p.since %}, since {{ p.since }}{% endif %}</p>
       <h2>{{ p.name }}</h2>
-      <details><summary>Read bio</summary>{% for para in p.bio | paras %}<p>{{ para }}</p>{% endfor %}</details>
+      {% set bio = p.bio | paras %}
+      {% if loop.first %}
+      <p>{{ bio[0] }}</p>
+      {% if bio | length > 1 %}<details><summary>Read the full bio</summary>{% for para in bio %}{% if not loop.first %}<p>{{ para }}</p>{% endif %}{% endfor %}</details>{% endif %}
+      <p class="person__cta"><a class="arrow" href="/dr-pat/">Invite Dr. Pat to speak</a></p>
+      {% else %}
+      <details><summary>Read bio</summary>{% for para in bio %}<p>{{ para }}</p>{% endfor %}</details>
+      {% endif %}
     </div>
   </article>
   {% endfor %}
@@ -26,11 +33,21 @@ permalink: /leaders/
 
 <section id="bishops" class="band band--navy">
   <div class="wrap">
-    <p class="eyebrow eyebrow--light">LIFE Runner bishops</p>
-    <h2 class="h2">{{ leaders.bishopsCount }} bishops have a “REMEMBER The Unborn” jacket.</h2>
-    <p class="bishoplist">{{ leaders.bishopsList }}</p>
+    <div class="bishops">
+      <figure><img src="{{ leaders.bishopsPhoto }}" alt="{{ leaders.bishopsPhotoAlt }}" width="1536" height="1920" loading="lazy"></figure>
+      <div>
+        <p class="eyebrow eyebrow--light">LIFE Runner bishops</p>
+        <h2 class="h2">{{ live.bishops.count }} bishops have a “REMEMBER The Unborn” jacket.</h2>
+        {% set first = live.bishops.quotes[0] %}
+        <blockquote class="bishops__quote"><p>“{{ first.quote }}”</p><footer>{{ first.name }}</footer></blockquote>
+        {% if live.bishops.video %}<p><a class="arrow arrow--light" href="{{ live.bishops.video }}" target="_blank" rel="noopener">Watch the meeting</a></p>{% endif %}
+      </div>
+    </div>
+    <ul class="roll" aria-label="Bishops with the jacket">
+      {% for b in live.bishops.list %}<li{% if b.photo %} class="has-photo"{% endif %}>{% if b.photo %}<img src="{{ b.photo }}" alt="" width="96" height="96" loading="lazy">{% endif %}<b>{{ b.name }}</b><span>{{ b.place }}</span></li>{% endfor %}
+    </ul>
     <div class="bquotes">
-      {% for q in leaders.bishopQuotes %}<blockquote data-reveal><p>“{{ q.quote }}”</p><footer>{{ q.name }}</footer></blockquote>{% endfor %}
+      {% for q in live.bishops.quotes %}{% if not loop.first %}<blockquote><p>“{{ q.quote }}”</p><footer>{{ q.name }}</footer></blockquote>{% endif %}{% endfor %}
     </div>
   </div>
 </section>

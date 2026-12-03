@@ -1,0 +1,32 @@
+---
+pagination:
+  data: wp.posts
+  size: 1
+  alias: post
+permalink: "{{ post.path }}"
+layout: base.njk
+bodyClass: postpage
+eleventyComputed:
+  title: "{{ post.title | safe }}"
+  description: "{{ post.excerpt | cut(155) | safe }}"
+---
+{# Every post in WordPress gets a page here at the same address it has always had. #}
+{% set home = { update: ["Team updates", "/updates/"], podcast: ["Team updates", "/updates/"], other: ["Team updates", "/updates/"], devotion: ["Devotions", "/devotions/"] }[post.kind] %}
+<article class="post">
+  <header class="pagehead pagehead--tight">
+    <div class="wrap wrap--read">
+      {% if home %}<p class="eyebrow"><a href="{{ home[1] }}">{{ home[0] }}</a></p>{% endif %}
+      <h1 class="post__h">{{ post.title }}</h1>
+      <p class="post__meta"><time datetime="{{ post.date }}">{{ post.date | longDate }}</time></p>
+    </div>
+  </header>
+  <div class="wrap wrap--read wpc">
+{{ post.html | safe }}
+  </div>
+  {% if post.newer or post.older %}
+  <nav class="wrap wrap--read postnav" aria-label="Newer and older">
+    {% if post.older %}<a class="postnav__older" href="{{ post.older.path }}"><small>Older</small><b>{{ post.older.title }}</b></a>{% else %}<span></span>{% endif %}
+    {% if post.newer %}<a class="postnav__newer" href="{{ post.newer.path }}"><small>Newer</small><b>{{ post.newer.title }}</b></a>{% endif %}
+  </nav>
+  {% endif %}
+</article>

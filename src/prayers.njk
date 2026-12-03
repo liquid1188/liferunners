@@ -1,0 +1,37 @@
+---
+layout: base.njk
+title: Prayer Wall
+description: "LIFE Runners prayer requests. Read them and add your own."
+permalink: /prayers/
+---
+<header class="pagehead pagehead--navy pagehead--tight">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--light">Faith</p>
+    <h1>Prayer Wall</h1>
+    <div class="lede wpc wpc--lede">{{ wp.page.prayers.html | safe }}</div>
+  </div>
+</header>
+
+<section class="wrap wall">
+  <ol class="wall__list">
+    {% for p in wp.prayers %}
+    <li class="wall__item">
+      <div class="wpc">{{ p.html | safe }}</div>
+      <p class="wall__who"><b>{{ p.name }}</b><time datetime="{{ p.date }}">{{ p.date | longDate }}</time></p>
+    </li>
+    {% endfor %}
+  </ol>
+
+  <form class="form wall__form" id="add" action="{{ site.wpBase }}/wp-comments-post.php" method="post" data-draft>
+    <h2>Add a prayer request</h2>
+    <label>Your prayer<textarea name="comment" rows="5" required></textarea></label>
+    <div class="form__row">
+      <label>Name<input name="author" required autocomplete="name"></label>
+      <label>Email (not shown on the wall)<input type="email" name="email" required autocomplete="email"></label>
+    </div>
+    <input type="hidden" name="comment_post_ID" value="57938">
+    <input type="hidden" name="comment_parent" value="0">
+    <button class="btn btn--blue" type="submit" disabled>Add my prayer</button>
+    <p class="muted">This draft does not send prayers yet. When the new site goes live, this form posts to the same Prayer Wall in WordPress, and new prayers appear here on their own. Until then, <a href="{{ site.wpBase }}/prayers/" target="_blank" rel="noopener">add a prayer on the current site</a>.</p>
+  </form>
+</section>

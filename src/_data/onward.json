@@ -1,62 +1,308 @@
 {
   "/about/": [
-    { "group": "About", "label": "Leaders and bishops", "url": "/leaders/" },
-    { "group": "About", "label": "Lives saved", "url": "/lives-saved/" },
-    { "group": "Team", "label": "Join the Team", "url": "/join/" }
+    {
+      "group": "About",
+      "label": "Leaders and bishops",
+      "url": "/leaders/"
+    },
+    {
+      "group": "About",
+      "label": "Lives saved",
+      "url": "/lives-saved/"
+    },
+    {
+      "group": "Team",
+      "label": "Join the Team",
+      "url": "/join/"
+    }
   ],
   "/leaders/": [
-    { "group": "Dr. Pat", "label": "Invite Dr. Pat to speak", "url": "/dr-pat/" },
-    { "group": "About", "label": "History and impact", "url": "/about/#history" },
-    { "group": "About", "label": "Media", "url": "/media/" }
+    {
+      "group": "Dr. Pat",
+      "label": "Invite Dr. Pat to speak",
+      "url": "/dr-pat/"
+    },
+    {
+      "group": "About",
+      "label": "History and impact",
+      "url": "/about/#history"
+    },
+    {
+      "group": "About",
+      "label": "Media",
+      "url": "/media/"
+    }
   ],
   "/lives-saved/": [
-    { "group": "About", "label": "Facts of Life", "url": "/facts/" },
-    { "group": "Help", "label": "Help and Healing", "url": "/help/" },
-    { "group": "Team", "label": "Join the Team", "url": "/join/" }
+    {
+      "group": "About",
+      "label": "Facts of Life",
+      "url": "/facts/"
+    },
+    {
+      "group": "Help",
+      "label": "Help and Healing",
+      "url": "/help/"
+    },
+    {
+      "group": "Team",
+      "label": "Join the Team",
+      "url": "/join/"
+    }
   ],
   "/facts/": [
-    { "group": "About", "label": "Lives saved", "url": "/lives-saved/" },
-    { "group": "Help", "label": "Help and Healing", "url": "/help/" },
-    { "group": "Chapters", "label": "Represent: tips and code", "url": "/chapters/#represent" }
+    {
+      "group": "About",
+      "label": "Lives saved",
+      "url": "/lives-saved/"
+    },
+    {
+      "group": "Help",
+      "label": "Help and Healing",
+      "url": "/help/"
+    },
+    {
+      "group": "Chapters",
+      "label": "Represent: tips and code",
+      "url": "/chapters/#represent"
+    }
   ],
   "/media/": [
-    { "group": "Dr. Pat", "label": "Talks and events", "url": "/dr-pat/#talks" },
-    { "group": "About", "label": "Leaders and bishops", "url": "/leaders/" },
-    { "group": "Team", "label": "Contact", "url": "/contact/" }
+    {
+      "group": "Dr. Pat",
+      "label": "Talks and events",
+      "url": "/dr-pat/#talks"
+    },
+    {
+      "group": "About",
+      "label": "Leaders and bishops",
+      "url": "/leaders/"
+    },
+    {
+      "group": "Team",
+      "label": "Contact",
+      "url": "/contact/"
+    }
   ],
   "/chapters/": [
-    { "group": "Team", "label": "Join the Team", "url": "/join/" },
-    { "group": "Chapters", "label": "Training", "url": "/training/" },
-    { "group": "Events", "label": "A-Cross America Relay", "url": "/relay/" }
+    {
+      "group": "Team",
+      "label": "Join the Team",
+      "url": "/join/"
+    },
+    {
+      "group": "Chapters",
+      "label": "Training",
+      "url": "/training/"
+    },
+    {
+      "group": "Events",
+      "label": "A-Cross America Relay",
+      "url": "/relay/"
+    }
   ],
   "/training/": [
-    { "group": "Chapters", "label": "Start a chapter", "url": "/chapters/" },
-    { "group": "Events", "label": "A-Cross America Relay", "url": "/relay/" },
-    { "group": "Team", "label": "Gear store", "site": "storeUrl" }
+    {
+      "group": "Chapters",
+      "label": "Start a chapter",
+      "url": "/chapters/"
+    },
+    {
+      "group": "Events",
+      "label": "A-Cross America Relay",
+      "url": "/relay/"
+    },
+    {
+      "group": "Team",
+      "label": "Gear store",
+      "url": "/gear/"
+    }
   ],
   "/relay/": [
-    { "group": "Chapters", "label": "Start a chapter", "url": "/chapters/" },
-    { "group": "Events", "label": "Banquet", "url": "/banquet/" },
-    { "group": "Team", "label": "Give", "url": "/give/" }
+    {
+      "group": "Chapters",
+      "label": "Start a chapter",
+      "url": "/chapters/"
+    },
+    {
+      "group": "Events",
+      "label": "Banquet",
+      "url": "/banquet/"
+    },
+    {
+      "group": "Team",
+      "label": "Give",
+      "url": "/give/"
+    }
   ],
   "/banquet/": [
-    { "group": "Events", "label": "A-Cross America Relay", "url": "/relay/" },
-    { "group": "Team", "label": "Give", "url": "/give/" },
-    { "group": "Team", "label": "Contact", "url": "/contact/" }
+    {
+      "group": "Events",
+      "label": "A-Cross America Relay",
+      "url": "/relay/"
+    },
+    {
+      "group": "Team",
+      "label": "Give",
+      "url": "/give/"
+    },
+    {
+      "group": "Team",
+      "label": "Contact",
+      "url": "/contact/"
+    }
   ],
   "/dr-pat/": [
-    { "group": "About", "label": "Media", "url": "/media/" },
-    { "group": "About", "label": "Leaders and bishops", "url": "/leaders/" },
-    { "group": "Events", "label": "Banquet", "url": "/banquet/" }
+    {
+      "group": "About",
+      "label": "Media",
+      "url": "/media/"
+    },
+    {
+      "group": "About",
+      "label": "Leaders and bishops",
+      "url": "/leaders/"
+    },
+    {
+      "group": "Events",
+      "label": "Banquet",
+      "url": "/banquet/"
+    }
   ],
   "/join/": [
-    { "group": "Chapters", "label": "Start a chapter", "url": "/chapters/" },
-    { "group": "Faith", "label": "LIFE Runners Creed", "url": "/creed/" },
-    { "group": "Events", "label": "A-Cross America Relay", "url": "/relay/" }
+    {
+      "group": "Chapters",
+      "label": "Start a chapter",
+      "url": "/chapters/"
+    },
+    {
+      "group": "Faith",
+      "label": "LIFE Runners Creed",
+      "url": "/creed/"
+    },
+    {
+      "group": "Events",
+      "label": "A-Cross America Relay",
+      "url": "/relay/"
+    }
   ],
   "/give/": [
-    { "group": "Events", "label": "Banquet", "url": "/banquet/" },
-    { "group": "About", "label": "Lives saved", "url": "/lives-saved/" },
-    { "group": "About", "label": "Leaders and bishops", "url": "/leaders/" }
+    {
+      "group": "Events",
+      "label": "Banquet",
+      "url": "/banquet/"
+    },
+    {
+      "group": "About",
+      "label": "Lives saved",
+      "url": "/lives-saved/"
+    },
+    {
+      "group": "About",
+      "label": "Leaders and bishops",
+      "url": "/leaders/"
+    }
+  ],
+  "/updates/": [
+    {
+      "group": "About",
+      "label": "Media",
+      "url": "/media/"
+    },
+    {
+      "group": "Faith",
+      "label": "Devotions",
+      "url": "/devotions/"
+    },
+    {
+      "group": "Team",
+      "label": "Join the Team",
+      "url": "/join/"
+    }
+  ],
+  "/devotions/": [
+    {
+      "group": "Faith",
+      "label": "LIFE Runners Creed",
+      "url": "/creed/"
+    },
+    {
+      "group": "Faith",
+      "label": "Prayer Wall",
+      "url": "/prayers/"
+    },
+    {
+      "group": "Faith",
+      "label": "Devotion authors",
+      "url": "/devotions/authors/"
+    }
+  ],
+  "/prayers/": [
+    {
+      "group": "Faith",
+      "label": "LIFE Runners Creed",
+      "url": "/creed/"
+    },
+    {
+      "group": "Faith",
+      "label": "Devotions",
+      "url": "/devotions/"
+    },
+    {
+      "group": "Help",
+      "label": "Help and Healing",
+      "url": "/help/"
+    }
+  ],
+  "/heroes/": [
+    {
+      "group": "About",
+      "label": "Lives saved",
+      "url": "/lives-saved/"
+    },
+    {
+      "group": "About",
+      "label": "Leaders and bishops",
+      "url": "/leaders/"
+    },
+    {
+      "group": "Team",
+      "label": "Join the Team",
+      "url": "/join/"
+    }
+  ],
+  "/gear/": [
+    {
+      "group": "Team",
+      "label": "Join the Team",
+      "url": "/join/"
+    },
+    {
+      "group": "About",
+      "label": "Mission and jersey",
+      "url": "/about/#jersey"
+    },
+    {
+      "group": "Team",
+      "label": "Give",
+      "url": "/give/"
+    }
+  ],
+  "/races/": [
+    {
+      "group": "Events",
+      "label": "A-Cross America Relay",
+      "url": "/relay/"
+    },
+    {
+      "group": "Chapters",
+      "label": "Training",
+      "url": "/training/"
+    },
+    {
+      "group": "Chapters",
+      "label": "Elite chapter",
+      "url": "/chapters/elite/"
+    }
   ]
 }

@@ -1,36 +1,34 @@
-{# One list, newest first, grouped by year. Needs: list, listId, one, many #}
+{# One list, newest first, grouped by year.
+   Needs: list, one, many (short words for the count, such as "talk" and "talks").
+   mode = "posts" lists pages of this site (updates, devotions). Otherwise rows are outside links, and rows without a link stay plain. #}
 {% set groups = list | byYear %}
-<div class="ylist" data-ylist="{{ listId }}" data-one="{{ one }}" data-many="{{ many }}">
-  <div class="yrail" role="group" aria-label="Show one year" style="--n:{{ groups | length }}">
-    <button type="button" class="yrail__all is-on" data-y="" aria-pressed="true"><span>All</span><small>{{ list | length }}</small></button>
-    {% for g in groups | reverse %}<button type="button" data-y="{{ g.year }}" aria-pressed="false" style="--h:{{ g.pct }}"><small data-n>{{ g.items | length }}</small><i></i><span>{{ g.year }}</span></button>{% endfor %}
+<div class="ylist" data-ylist data-one="{{ one }}" data-many="{{ many }}">
+  <div class="ylist__tools">
+    <label class="ylist__q"><span class="sr">Search</span><input type="search" data-q placeholder="{{ placeholder or 'Search by keyword, outlet, place, or topic' }}" autocomplete="off"></label>
+    <label class="ylist__year"><span class="sr">Year</span><select data-year><option value="">All years</option>{% for g in groups %}<option value="{{ g.year }}">{{ g.year }}, {{ g.n | count(one, many) }}</option>{% endfor %}</select></label>
+    {% if mode != "posts" %}<label class="ylist__linked"><input type="checkbox" data-linked><span>Only ones with a link</span></label>{% endif %}
   </div>
-  <div class="filter">
-    <label class="filter__year"><span class="sr">Year</span><select data-year><option value="">All years</option>{% for g in groups %}<option value="{{ g.year }}">{{ g.year }} ({{ g.items | length }})</option>{% endfor %}</select></label>
-    <label class="filter__q"><span class="sr">Search</span><input type="search" data-q placeholder="Search by outlet, place, or topic"></label>
-    <p class="filter__count" data-count aria-live="polite"></p>
+  <div class="yrail" role="group" aria-label="Pick a year" style="--n:{{ groups | length }}">
+    <button type="button" class="yrail__all is-on" data-y="" aria-pressed="true"><span>All years</span><small><b data-n>{{ list | held | length }}</b> {{ many }}</small></button>
+    {% for g in groups | reverse %}<button type="button" data-y="{{ g.year }}" aria-pressed="false" aria-label="{{ g.year }}, {{ g.n | count(one, many) }}" title="{{ g.year }}, {{ g.n | count(one, many) }}" style="--h:{{ g.pct }};--o:{{ loop.index0 }}"><small data-n>{{ g.n }}</small><i></i><span>{{ g.year }}</span></button>{% endfor %}
   </div>
+  <p class="ylist__count" data-count aria-live="polite"></p>
   {% for g in groups %}
   <section class="ygroup" data-y="{{ g.year }}">
-    <h3 class="ygroup__h"><span>{{ g.year }}</span><small data-n>{{ g.items | length }}</small></h3>
-    <ol class="flist">
-      {% for i in g.items %}<li>{% if i.url %}<a href="{{ i.url }}" target="_blank" rel="noopener">{% endif %}<span class="flist__date">{{ i.date }}</span><b>{{ i.outlet or i.title }}</b><span>{% if i.outlet %}{{ i.title }}{% endif %}{% if i.url | ytid %} <em class="flist__tag">Video</em>{% endif %}</span>{% if i.url %}</a>{% endif %}</li>{% endfor %}
+    <h3 class="ygroup__h"><span>{{ g.year }}</span><small><b data-n>{{ g.n }}</b> <span data-w>{% if g.n == 1 %}{{ one }}{% else %}{{ many }}{% endif %}</span></small></h3>
+    {% if mode == "posts" %}
+    <ol class="flist flist--posts">
+      {% for i in g.items %}<li data-k="page"><a href="{{ i.path }}"><span class="flist__date">{{ i.date | dmy }}</span><b>{{ i.title }}</b><span class="flist__t">{{ i.excerpt | cut(120) }}</span><span class="flist__go flist__go--read"><i aria-hidden="true"></i>Read</span></a></li>
+      {% endfor %}
     </ol>
+    {% else %}
+    <ol class="flist">
+      {% for i in g.items %}{% set k = i.url | linkKind(i.title, i.outlet) %}<li{% if i.url %} data-k="{{ k.kind }}"{% endif %}{% if i.cancelled %} data-x{% endif %}>{% if i.url %}<a href="{{ i.url }}" target="_blank" rel="noopener">{% else %}<div>{% endif %}<span class="flist__date">{{ i.date }}</span><b>{{ i.outlet or i.title }}</b><span class="flist__t">{% if i.outlet %}{{ i.title }}{% endif %}</span>{% if i.url %}<span class="flist__go flist__go--{{ k.kind }}"><i aria-hidden="true"></i>{{ k.verb }}</span></a>{% else %}{% if i.cancelled %}<span class="flist__x">Cancelled{% if "COVID" in i.cancelled %} (COVID){% endif %}</span>{% endif %}</div>{% endif %}{% if i.more and i.more | length %}<p class="flist__more-links">Also {% for l in i.more %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.text or (l.url | host) }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}</li>
+      {% endfor %}
+    </ol>
+    {% endif %}
   </section>
   {% endfor %}
-  <p class="ylist__none" data-none hidden>Nothing matches that search.</p>
+  <p class="ylist__none" data-none hidden>Nothing matches. Try a shorter word, or pick All years.</p>
   <button type="button" class="btn btn--ghost flist__more" data-more hidden>Show more</button>
 </div>
-<script>
-(function(){var w=document.querySelector('[data-ylist="{{ listId }}"]'),gs=[].slice.call(w.querySelectorAll('.ygroup')),rail=[].slice.call(w.querySelectorAll('.yrail button')),ys=w.querySelector('[data-year]'),q=w.querySelector('[data-q]'),c=w.querySelector('[data-count]'),more=w.querySelector('[data-more]'),none=w.querySelector('[data-none]'),year='',limit=40;
-gs.forEach(function(g){g._li=[].slice.call(g.querySelectorAll('li'));g._li.forEach(function(li){li._t=li.textContent.toLowerCase()})});
-function run(){var t=q.value.trim().toLowerCase(),n=0,shown=0,per={},cap=year?1e9:limit;
-gs.forEach(function(g){var y=g.dataset.y,m=0,vis=0,on=!year||y===year;
-g._li.forEach(function(li){var ok=!t||li._t.indexOf(t)>-1;if(ok)m++;if(ok&&on){n++;var v=shown<cap;li.hidden=!v;if(v){shown++;vis++}}else li.hidden=true});
-per[y]=m;g.hidden=!vis;g.querySelector('[data-n]').textContent=on?m:0});
-rail.forEach(function(b){var y=b.dataset.y,on=y===year;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',String(on));if(y){b.querySelector('[data-n]').textContent=per[y];b.classList.toggle('is-empty',!per[y])}});
-ys.value=year;c.textContent=n+' '+(n===1?w.dataset.one:w.dataset.many)+(year?' in '+year:'');none.hidden=n>0;more.hidden=n<=shown}
-function pick(y){year=y;limit=40;run()}
-rail.forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.y===year?'':b.dataset.y)})});
-ys.addEventListener('change',function(){pick(ys.value)});q.addEventListener('input',function(){limit=40;run()});more.addEventListener('click',function(){limit+=80;run()});run()})();
-</script>

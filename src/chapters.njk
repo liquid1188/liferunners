@@ -13,19 +13,36 @@ permalink: /chapters/
 </header>
 
 <section class="wrap chaptertypes">
-  {% for c in [chapters.city, chapters.school] %}
+  {# Counts and wording are read from the Chapters page in WordPress #}
   <article data-reveal>
-    <p class="chaptertypes__count">{{ c.count }}</p>
-    <h2>{{ c.title }}</h2>
-    <p>{{ c.text }}</p>
+    <p class="chaptertypes__count">{{ live.chapters.city }}</p>
+    <h2>{{ chapters.city.title }}</h2>
+    <p>{{ live.chapters.cityHtml | safe }}</p>
   </article>
-  {% endfor %}
+  <article data-reveal>
+    <p class="chaptertypes__count">{{ live.chapters.school }}</p>
+    <h2>{{ chapters.school.title }}</h2>
+    <p>{{ live.chapters.schoolHtml | safe }}</p>
+  </article>
   <aside class="chaptertypes__start" data-reveal>
     <h2>Start a chapter</h2>
     <p>Send the names of five registered teammates and your designated leader.</p>
     <a class="btn btn--blue" href="mailto:{{ site.email }}?subject=New%20LIFE%20Runners%20chapter">Email {{ site.email }}</a>
     <a class="arrow" href="/join/">Each teammate registers here first</a>
   </aside>
+</section>
+
+{% set groups = forms.chapters | chapterGroups %}
+<section class="wrap finder" id="find" data-finder>
+  <div class="finder__head">
+    <h2 class="h2">Find a chapter</h2>
+    <label class="ylist__q finder__q"><span class="sr">Search chapters</span><input type="search" data-q placeholder="Search by state, city, or nation" autocomplete="off"></label>
+  </div>
+  <p class="muted">These are the chapters on the Join form. Pick yours when you sign up. <a href="/join/">Join the Team</a>, or <a href="/chapters/elite/">read about the Elite chapter</a>.</p>
+  <ul class="finder__list">
+    {% for g in groups %}<li data-place="{{ g.place }}"{% if g.place | length > 3 %} class="is-wide"{% endif %}><b>{{ g.place }}</b><span>{% for c in g.items %}<i>{{ c }}</i>{% endfor %}</span></li>{% endfor %}
+  </ul>
+  <p class="ylist__none" data-none hidden>No chapter matches yet. Five teammates and a leader can start one.</p>
 </section>
 
 <section class="band band--blue">
@@ -38,16 +55,17 @@ permalink: /chapters/
 
 <section class="wrap champs">
   {% macro champs(title, list) %}<h3>{{ title }}</h3>
-    <ul>{% for c in list %}<li><span>{{ c.name }}</span><span class="champs__yr">{{ c.since }}</span></li>{% endfor %}</ul>{% endmacro %}
-  <div>{{ champs("Champion cities", chapters.champions.cities) }}</div>
-  <div>{{ champs("Champion schools", chapters.champions.schools) }}
-    {{ champs("Champion international", chapters.champions.international) }}</div>
+    <ul>{% for c in list %}<li><span>{{ c.name }}{% if c.fb %} <a class="champs__fb" href="{{ c.fb }}" target="_blank" rel="noopener" aria-label="{{ c.name }} on Facebook">Facebook</a>{% endif %}</span><span class="champs__yr">{{ c.since }}</span></li>{% endfor %}</ul>{% endmacro %}
+  <div>{{ champs("Champion cities", live.chapters.champions.cities) }}</div>
+  <div>{{ champs("Champion schools", live.chapters.champions.schools) }}
+    {{ champs("Champion international", live.chapters.champions.international) }}</div>
 </section>
 
 <section id="represent" class="band band--paper">
   <div class="wrap">
     <p class="eyebrow">Represent</p>
     <h2 class="h2">Run and walk tips for chapters</h2>
+    {% if live.represent | length %}<ul class="repcards">{% for c in live.represent %}<li><h3>{{ c.title }}</h3><p>{{ c.html | safe }}</p>{% if c.link %}<a class="arrow" href="{{ c.link.href }}">{{ c.link.text }}</a>{% endif %}</li>{% endfor %}</ul>{% endif %}
     <div class="tips">{% for t in chapters.runTips %}<div data-reveal><h3>{{ t.title }}</h3><p>{{ t.text }}</p></div>{% endfor %}</div>
 
     <div class="twocol twocol--top">

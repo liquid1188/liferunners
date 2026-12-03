@@ -5,6 +5,8 @@
   "heroVerse": "Jer 1:5",
   "heroText": "Witness with “REMEMBER The Unborn” jerseys, impacting hearts and minds for saving lives.",
   "heroRule": "Running optional. Jersey required.",
+  "filmCaption": "Teammates at an A-Cross America Relay finish.",
+  "filmAlt": "Teammates in blue REMEMBER The Unborn jerseys greet each other at a relay finish",
   "heroImage": "/images/relay-finish-hill.webp",
   "heroImageAlt": "Students in blue LIFE Runners shirts run up a hill at the A-Cross America Relay finish at Benedictine College",
   "statNumber": "60%",
@@ -16,21 +18,27 @@
       "title": "We Witness",
       "text": "Wear your witness. The “REMEMBER The Unborn” jersey goes to school, church, work, the grocery store, and races.",
       "link": "/join/",
-      "linkText": "Join the team"
+      "linkText": "Join the team",
+      "image": "/images/race-banner.webp",
+      "imageAlt": "A REMEMBER The Unborn banner held above the start of a city race"
     },
     {
       "word": "Relay",
       "title": "We Relay",
       "text": "Walk or run 5K legs of the A-Cross America Relay on the course or from anywhere in the world.",
       "link": "/relay/",
-      "linkText": "Relay with us"
+      "linkText": "Relay with us",
+      "image": "/images/relay-finish-hill.webp",
+      "imageAlt": "Students in blue LIFE Runners shirts run up a hill at the A-Cross America Relay finish at Benedictine College"
     },
     {
       "word": "Pray",
       "title": "We Pray",
       "text": "Pray the LIFE Runners Creed on your own and with teammates at events, to end abortion and heal wounds.",
       "link": "/creed/",
-      "linkText": "Pray the Creed"
+      "linkText": "Pray the Creed",
+      "image": "/images/start-line-prayer.webp",
+      "imageAlt": "Teammates in REMEMBER The Unborn jerseys pray together at a race start line"
     }
   ],
   "popeQuote": "This is very good.",

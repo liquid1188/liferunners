@@ -1,0 +1,112 @@
+{
+  "title": "2027 A-Cross America Relay",
+  "dates": "Sep 2nd to Oct 24th, 2027",
+  "miles": "5,124",
+  "intro": "Join the largest spanning Pro-Life event, covering 5,124 miles. Wear a \"REMEMBER The Unborn\" shirt while you walk or run 5K legs on the Relay course or from anywhere in the world from Sep 2nd to Oct 24th, 2027.",
+  "course": "Launches from New York City, San Francisco, Fargo, and Austin, and converges at Benedictine College in Kansas, forming a Cross over America. The Relay pauses for prayer at abortion facilities.",
+  "map": "/images/relay-map-2026.webp",
+  "mapAlt": "Map of the A-Cross America Relay: four routes from San Francisco, New York City, Fargo, and Austin meet in Kansas to form a cross",
+  "registerUrl": "",
+  "registerNote": "Registration for 5K legs opens Spring 2027. Free with promo code LIFER.",
+  "faqUrl": "http://relay.liferunners.org/faqs",
+  "photosUrl": "/photos/",
+  "steps": [
+    {
+      "title": "Join the team",
+      "text": "Get updates and a \"REMEMBER The Unborn\" jersey, and wear it to save lives on your Relay legs."
+    },
+    {
+      "title": "Register for 5K legs",
+      "text": "Opens Spring 2027. Complete legs on course as scheduled, on course at a different date or time, or off course anywhere. Free registration with promo code LIFER."
+    },
+    {
+      "title": "Pray the LIFE Runners Creed",
+      "text": "Pray it before each Relay leg."
+    },
+    {
+      "title": "Share photos",
+      "text": "Send them in and post on social media with #RememberTheUnborn."
+    },
+    {
+      "title": "Order the 2027 finisher medal",
+      "text": "And the limited 2027 Relay Tour Shirt."
+    }
+  ],
+  "kickoffs": [
+    {
+      "leg": "West",
+      "when": "10am, Thurs, Sep 2nd",
+      "where": "San Francisco",
+      "text": "Pray at Star of the Sea church, then join Stella Maris Academy and Nativity HS students for a 2.6 mile walk with the \"REMEMBER The Unborn\" banner to the Planned Parenthood abortion facility (1522 Bush St)."
+    },
+    {
+      "leg": "East",
+      "when": "11am, Sat, Sep 4th",
+      "where": "New York City",
+      "text": "Pray at the Parkmed NYC abortion facility (800 2nd Ave), then walk 1.0 mile with the banner to the Fr. Duffy Statue in Times Square."
+    },
+    {
+      "leg": "South",
+      "when": "11:30am, Sat, Sep 11th",
+      "where": "Austin",
+      "text": "Pray at the University of Texas at Austin Tower, then walk with the banner across campus."
+    },
+    {
+      "leg": "North",
+      "when": "9am, Sat, Sep 18th",
+      "where": "Fargo",
+      "text": "Pray in front of Fargo Cathedral of St. Mary, then walk 2.7 miles with the banner to the Moorhead Red River Women's Facility (abortion facility)."
+    },
+    {
+      "leg": "Finish",
+      "when": "12pm, Sun, Oct 24th",
+      "where": "Atchison, KS",
+      "text": "Benedictine College. Meet in the parking lot at 5th St and Kansas Ave to walk or run the final mile to St. Benedict's Abbey (1020 N. 2nd St)."
+    }
+  ],
+  "press": [
+    {
+      "outlet": "EWTN Pro-Life Weekly",
+      "date": "11 Nov 2026",
+      "title": "Thousands take part in Pro-Life Relay",
+      "url": "https://www.youtube.com/watch?v=Mca81xizbtY"
+    },
+    {
+      "outlet": "LifeSiteNews",
+      "date": "29 Oct 2026",
+      "title": "A-Cross America Relay allows thousands to offer pro-life witness",
+      "url": "https://www.lifesitenews.com/news/a-cross-america-relay-allows-thousands-to-offer-pro-life-witness"
+    },
+    {
+      "outlet": "Benedictine College, Atchison KS",
+      "date": "25 Oct 2026",
+      "title": "A-Cross America Relay last mile",
+      "url": "https://youtu.be/qdAj_HRDBqw"
+    }
+  ],
+  "quotes": [
+    {
+      "quote": "As the LIFE Runners team chaplain, I offer my encouragement, support, and prayers for all those participating in the A-Cross America Relay for Pro-Life. May God bless you and make your legs swift and strong!",
+      "name": "Bishop Paprocki (IL)"
+    },
+    {
+      "quote": "I highly encourage everyone to participate in and enjoy another incredible A-Cross America Relay. I will be running some of the legs and look forward to seeing you out there celebrating Life and remembering the unborn.",
+      "name": "Bishop Joe Coffey (PA)"
+    }
+  ],
+  "sponsorsLabel": "2026 Sponsors",
+  "sponsors": [
+    "Avera Health",
+    "Cemcast",
+    "Drury Development",
+    "EWTN",
+    "Jeff Gross",
+    "LifeSite",
+    "Midwest Advertising",
+    "Midwest Renewable Energy",
+    "Veronica's Journey"
+  ],
+  "inspiration": "Jeff Grabosky wrote Running With God Across America. Jeff met Pat Castle along that faith journey in 2011, and the annual LIFE Runners A-Cross America Relay for Pro-Life launched in 2013.",
+  "medalUrl": "https://stores.inksoft.com/liferunners/shop/product-detail/1001067",
+  "finishVideo": "https://www.liferunners.org/wp-content/uploads/2019/09/Relay-Finish-1-min.mp4"
+}

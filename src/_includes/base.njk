@@ -4,17 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if title and page.url != "/" %}{{ title }} · {% endif %}{{ site.name }}{% if page.url == "/" %} · {{ site.tagline }}{% endif %}</title>
-<meta name="description" content="{{ description or site.description }}">
+<meta name="description" content="{{ description or live.description }}">
 {% if site.setupMode %}<meta name="robots" content="noindex, nofollow">{% endif %}
 <meta property="og:title" content="{{ title or site.name }}">
-<meta property="og:description" content="{{ description or site.description }}">
+<meta property="og:description" content="{{ description or live.description }}">
 <meta property="og:image" content="/images/relay-finish-hill-1280.webp">
+<meta name="theme-color" content="#0C44DE">
 <link rel="icon" href="/images/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=Barlow:wght@400;500;600&family=Literata:ital,opsz,wght@1,7..72,400;1,7..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Literata:ital,opsz,wght@1,7..72,400;1,7..72,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css?v={{ buildId }}">
+<script src="/js/site.js?v={{ buildId }}" defer></script>
 </head>
 <body class="{{ bodyClass }}">
 <a class="skip" href="#main">Skip to content</a>
@@ -22,13 +24,14 @@
 {% if site.proposal %}<div class="proposal" role="note">{{ site.proposalText }}</div>{% endif %}
 <aside class="helpbar" aria-label="24 hour help">
   <div class="helpbar__in">
-    <p><a class="helpbar__label" href="/help/">24 hour Help</a>{% for h in help.hotlines | head(2) %}<a class="helpbar__num" href="tel:{{ h.tel }}">{{ h.number }}</a>{% endfor %}</p>
+    <p><a class="helpbar__label" href="/help/"><i class="helpbar__dot" aria-hidden="true"></i>24 hour Help</a>{% for h in help.hotlines | head(2) %}<a class="helpbar__num" href="tel:{{ h.tel }}">{{ h.number }}</a>{% endfor %}</p>
     <a class="helpbar__more" href="/help/">{{ help.title }}</a>
   </div>
 </aside>
 <header class="masthead">
   <div class="masthead__in">
     <a class="brand" href="/" aria-label="LIFE Runners home"><img src="/images/logo-navy.png" alt="LIFE Runners" width="650" height="381"></a>
+    <a class="btn btn--blue masthead__join" href="/join/">Join</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav"><span></span><span class="sr">Menu</span></button>
     <nav id="nav" class="nav" aria-label="Main">
       <ul>
@@ -51,6 +54,7 @@
       </div>
     </nav>
   </div>
+  <i class="masthead__bar" aria-hidden="true"></i>
 </header>
 
 <main id="main">
@@ -59,12 +63,12 @@
 
 {% set on = onward[page.url] %}
 {% if on %}
-<nav class="onward" aria-label="Keep going">
+<nav class="onward" aria-labelledby="onward-h">
   <div class="wrap">
-    <p class="eyebrow">Keep going</p>
+    <h2 class="onward__h" id="onward-h">Keep going</h2>
     <ul>
       {% for o in on %}{% if not (o.url == "/banquet/" and not banquet.show) %}
-      <li><a href="{{ o.url or site[o.site] }}"{% if not o.url %} target="_blank" rel="noopener"{% endif %}><small>{{ o.group }}</small><b>{{ o.label }}</b></a></li>
+      <li><a href="{{ o.url or site[o.site] }}"{% if not o.url %} target="_blank" rel="noopener"{% endif %}><small>{{ o.group }}</small><b>{{ o.label }}</b><span class="chip{% if not o.url %} chip--out{% endif %}" aria-hidden="true"></span></a></li>
       {% endif %}{% endfor %}
     </ul>
   </div>
@@ -73,12 +77,10 @@
 
 <footer class="foot">
   <div class="foot__band">
-    <div class="wrap foot__band-in">
-      <p class="foot__cheer">{{ site.cheer }}</p>
-      <div class="foot__band-cta"><a class="btn btn--white" href="/join/">Join the Team</a><a class="btn btn--line" href="/give/">Give</a></div>
-    </div>
+    <p class="foot__cheer">{{ site.cheer }}</p>
+    <div class="foot__band-cta"><a class="btn btn--white" href="/join/">Join the Team<span class="chip" aria-hidden="true"></span></a><a class="btn btn--line" href="/give/">Give</a></div>
   </div>
-  <div class="wrap foot__help">
+  <div class="foot__help">
     <div>
       <h2><a href="/help/">{{ help.title }}</a></h2>
       <p>{{ help.lede }}</p>
@@ -87,7 +89,7 @@
       {% for h in help.hotlines %}<li><a href="tel:{{ h.tel }}"><span>{{ h.label }}</span><b>{{ h.number }}</b></a></li>{% endfor %}
     </ul>
   </div>
-  <div class="wrap foot__grid">
+  <div class="foot__grid">
     <div>
       <h2>Team</h2>
       <ul>{% for t in nav.team %}<li>{{ link(t, t.url or site[t.site]) }}</li>{% endfor %}</ul>
@@ -99,28 +101,19 @@
     </div>
     {% endif %}{% endfor %}
   </div>
-  <div class="wrap foot__brand">
-    <img src="/images/logo-white.png" alt="LIFE Runners" width="650" height="383">
+  <div class="foot__brand">
+    <img src="/images/logo-white.png" alt="LIFE Runners" width="650" height="383" loading="lazy">
     <div>
       <p class="foot__slogan">{{ site.slogan }}</p>
       <p class="foot__addr">LIFE Runners, {{ site.mailing }} · <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
     </div>
     <ul class="foot__social">{% for s in site.social %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.label }}</a></li>{% endfor %}</ul>
   </div>
-  <div class="wrap foot__base">
+  <div class="foot__base">
     <p>© {{ "now" | year }} LIFE Runners. Gifts are tax-deductible. {% for t in site.trust %}<a href="{{ t.url }}" target="_blank" rel="noopener">{{ t.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
     <p class="credit"><a href="https://lickitysplitweb.com" target="_blank" rel="noopener">Site by Lickity Split Web Design</a></p>
   </div>
 </footer>
-<script>
-(function(){var d=document,b=d.querySelector('.menu-btn'),n=d.getElementById('nav'),m=d.querySelector('.masthead');
-function mast(){d.documentElement.style.setProperty('--mast',m.offsetHeight+'px')}mast();addEventListener('resize',mast);
-function menu(o){n.style.setProperty('--top',m.getBoundingClientRect().bottom+'px');b.setAttribute('aria-expanded',String(o));d.body.classList.toggle('nav-open',o)}
-b.addEventListener('click',function(){menu(b.getAttribute('aria-expanded')!=='true')});
-n.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
-d.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.body.classList.contains('nav-open')){menu(false);b.focus()}});
-if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});d.querySelectorAll('[data-reveal]').forEach(function(el){el.classList.add('pre');io.observe(el)})}})();
-</script>
 <!-- View desktop version toggle (Lickity Split) -->
 <script>(function(){var K='lsw-desktop',m=document.querySelector('meta[name="viewport"]');if(!m)return;var orig=m.getAttribute('content')||'width=device-width, initial-scale=1',on=sessionStorage.getItem(K)==='1',mobile=window.matchMedia('(max-width: 900px)').matches;if(!mobile&&!on)return;function apply(){m.setAttribute('content',on?'width=1200':orig)}apply();var a=document.createElement('a');a.href='#';a.className='view-desktop';a.textContent=on?'View mobile version':'View desktop version';a.addEventListener('click',function(e){e.preventDefault();on=!on;sessionStorage.setItem(K,on?'1':'0');apply();a.textContent=on?'View mobile version':'View desktop version';window.scrollTo(0,0)});var f=document.querySelector('.foot__base');(f||document.body).appendChild(a)})();</script>
 {% block scripts %}{% endblock %}

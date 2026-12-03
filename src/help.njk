@@ -104,6 +104,7 @@ bodyClass: helppage
           <ol class="numbered">{% for s in hp.outreach.steps %}<li>{{ s }}</li>{% endfor %}</ol>
         </div>
       </div>
+      {% if live.outreachPic %}<figure class="outreach__pic"><a href="{{ live.outreachPic.full }}" target="_blank" rel="noopener"><img src="{{ live.outreachPic.src }}" alt="Most effective ways to reach mothers considering abortion, in six steps: pray, greet, active listening, everything is OK, healthy environment, resources and follow up" loading="lazy"></a><figcaption class="muted">Most effective ways to reach mothers considering abortion. Select the picture to open it full size.</figcaption></figure>{% endif %}
       <p class="outreach__more"><a class="arrow" href="/chapters/#represent">Represent: tips and code</a><a class="arrow" href="/training/">Training</a><a class="arrow" href="/facts/">Facts of Life</a></p>
     </div>
   </div>
@@ -112,7 +113,3 @@ bodyClass: helppage
 <div class="callbar" id="callbar" role="group" aria-label="Call now">
   {% for h in hp.hotlines | head(2) %}<a href="tel:{{ h.tel }}">{{ phone | safe }}{{ h.number }}</a>{% endfor %}
 </div>
-<script>
-(function(){var bar=document.getElementById('callbar'),calls=document.getElementById('calls');if(!bar||!calls||!('IntersectionObserver' in window))return;
-new IntersectionObserver(function(es){var e=es[0];bar.classList.toggle('is-on',!e.isIntersecting&&e.boundingClientRect.top<0)}).observe(calls)})();
-</script>

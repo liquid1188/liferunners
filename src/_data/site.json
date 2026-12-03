@@ -15,24 +15,56 @@
   "giveUrl": "https://www.liferunners.org/giveform/",
   "storeUrl": "https://stores.inksoft.com/liferunners/shop/home",
   "devotionalUrl": "https://stores.inksoft.com/liferunners/shop/product-detail/1002991",
-  "devotionsUrl": "https://www.liferunners.org/category/devotions/",
-  "updatesUrl": "https://www.liferunners.org/category/updates/",
+  "devotionsUrl": "/devotions/",
+  "updatesUrl": "/updates/",
   "photosUrl": "https://www.liferunners.org/photos/",
-  "prayerWallUrl": "https://www.liferunners.org/prayers/",
+  "prayerWallUrl": "/prayers/",
   "social": [
-    { "label": "Facebook", "url": "https://www.facebook.com/liferunners413/" },
-    { "label": "Instagram", "url": "https://www.instagram.com/liferunners413/" },
-    { "label": "YouTube", "url": "https://www.youtube.com/@liferunners4871/videos" }
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/liferunners413/"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/liferunners413/"
+    },
+    {
+      "label": "YouTube",
+      "url": "https://www.youtube.com/@liferunners4871/videos"
+    }
   ],
   "stats": [
-    { "number": "26,447", "label": "Teammates" },
-    { "number": "53", "label": "Nations" },
-    { "number": "4,061", "label": "Cities" },
-    { "number": "389", "label": "Chapters" }
+    {
+      "number": "26,447",
+      "label": "Teammates"
+    },
+    {
+      "number": "53",
+      "label": "Nations"
+    },
+    {
+      "number": "4,061",
+      "label": "Cities"
+    },
+    {
+      "number": "389",
+      "label": "Chapters"
+    }
   ],
   "trust": [
-    { "label": "GuideStar Platinum Seal of Transparency", "url": "https://www.guidestar.org/profile/61-1672563" },
-    { "label": "Four-star Charity Navigator rating", "url": "https://www.charitynavigator.org/ein/611672563" }
+    {
+      "label": "GuideStar Platinum Seal of Transparency",
+      "url": "https://www.guidestar.org/profile/61-1672563"
+    },
+    {
+      "label": "Four-star Charity Navigator rating",
+      "url": "https://www.charitynavigator.org/ein/611672563"
+    }
   ],
-  "web3formsKey": ""
+  "web3formsKey": "",
+  "gearUrl": "/gear/",
+  "wpBase": "https://www.liferunners.org",
+  "formsLive": false,
+  "giveLive": false,
+  "giveFormUrl": "https://www.iatspayments.com/AURA/AURA.aspx?PID=PA0D014AA97E1A2FA7"
 }

@@ -10,22 +10,42 @@ permalink: /give/
       <p class="eyebrow eyebrow--light">Give</p>
       <h1>Thank you for your holy teamwork.</h1>
       <p class="lede">{{ give.intro }}</p>
-      <div class="hero__cta"><a class="btn btn--white" href="{{ site.giveUrl }}">Give online</a></div>
+      <div class="hero__cta"><a class="btn btn--white" href="#give-online">Give online<span class="chip" aria-hidden="true"></span></a><a class="btn btn--line" href="#monthly">Monthly giving</a></div>
       <p class="givehead__trust">{% for t in site.trust %}<a href="{{ t.url }}" target="_blank" rel="noopener">{{ t.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
     </div>
   </div>
 </header>
 
+<section class="wrap giveform" id="give-online">
+  <div class="giveform__box">
+    <h2 class="h2">Give online</h2>
+    <p class="lede">{{ give.onlineNote }}</p>
+    {% if site.giveLive %}
+    <div class="giveform__frame"><iframe src="{{ site.giveFormUrl }}" title="Secure giving form" loading="lazy"></iframe></div>
+    {% else %}
+    <div class="giveform__hold">
+      <p><b>The secure giving form goes here.</b> It is the same card and bank form LIFE Runners uses today, shown on this page, so no one leaves the site to give. It is switched off on this draft.</p>
+      <a class="btn btn--blue" href="{{ site.giveUrl }}" target="_blank" rel="noopener">Give on the current site<span class="chip chip--out" aria-hidden="true"></span></a>
+    </div>
+    {% endif %}
+  </div>
+  <aside class="giveform__side">
+    <p class="giveform__trust">{% for t in site.trust %}<a href="{{ t.url }}" target="_blank" rel="noopener">{{ t.label }}</a>{% endfor %}</p>
+    <p class="muted">Mail a check to LIFE Runners, {{ site.mailing }}. Gifts are tax-deductible.</p>
+  </aside>
+</section>
+
 <section class="wrap twocol">
   <div class="prose">
     <h2>Why give</h2>
     <p>{{ give.why }}</p>
-    <p><a href="/about/#impact">See the impact report</a></p>
+    <p><a class="arrow" href="/about/#impact">Impact Report</a> LIFE Runners prevent abortion with life-saving messages.</p>
+    <p><a class="arrow" href="/give/supporters/">Supporters: why donate and funding needs</a></p>
   </div>
   <figure class="framed"><img src="/images/march-signs.webp" alt="Students at a march hold REMEMBER The Unborn signs" width="1324" height="1120" loading="lazy"></figure>
 </section>
 
-<section class="band band--paper">
+<section class="band band--paper" id="monthly">
   <div class="wrap">
     <p class="eyebrow">Monthly giving</p>
     <h2 class="h2">Monthly giving levels and gifts</h2>
@@ -33,12 +53,14 @@ permalink: /give/
     <ol class="levels">
       {% for l in give.levels %}<li data-reveal><span class="levels__amt">{{ l.amount }}<small>/month</small></span><h3>{{ l.name }}</h3><p>{{ l.gifts }}</p></li>{% endfor %}
     </ol>
-    <a class="btn btn--blue" href="{{ site.giveUrl }}">Set up monthly giving</a>
+    <a class="btn btn--blue" href="#give-online">Set up monthly giving<span class="chip" aria-hidden="true"></span></a>
   </div>
 </section>
 
+{% include "messaging.njk" %}
+
 <section class="wrap">
   <h2 class="h2">More ways to give</h2>
-  <ul class="ways-list">{% for w in give.otherWays %}<li><a href="{{ w.url }}">{{ w.label }}</a></li>{% endfor %}</ul>
+  <ul class="ways-list">{% for w in give.otherWays %}<li><a href="{{ w.url }}"{% if "http" in w.url %} target="_blank" rel="noopener"{% endif %}>{{ w.label }}</a></li>{% endfor %}</ul>
   <p class="muted">Mail a check to LIFE Runners, {{ site.mailing }}.</p>
 </section>

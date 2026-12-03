@@ -3,23 +3,33 @@
   "jersey": [
     {
       "mark": "Cross",
-      "text": "The Trinity is represented on the front. The Cross reminds us that we are All In Christ."
+      "text": "The Trinity is represented on the front. The Cross reminds us that we are All In Christ.",
+      "x": 23,
+      "y": 50
     },
     {
       "mark": "Dove",
-      "text": "A symbol of the Holy Spirit bringing confidence, healing, and peace for our mission."
+      "text": "A symbol of the Holy Spirit bringing confidence, healing, and peace for our mission.",
+      "x": 42,
+      "y": 27.5
     },
     {
       "mark": "Jer 1:5",
-      "text": "God the Father declaring, \"Before I formed you in the womb, I knew you.\""
+      "text": "God the Father declaring, \"Before I formed you in the womb, I knew you.\"",
+      "x": 12.8,
+      "y": 33.5
     },
     {
       "mark": "Back",
-      "text": "\"REMEMBER The Unborn\", the message we carry to encourage our culture to choose life."
+      "text": "\"REMEMBER The Unborn\", the message we carry to encourage our culture to choose life.",
+      "x": 55,
+      "y": 19.5
     },
     {
       "mark": "Blue",
-      "text": "Mary's complete yes to God the giver of eternal life."
+      "text": "Mary's complete yes to God the giver of eternal life.",
+      "x": 27.5,
+      "y": 73
     }
   ],
   "history": [
@@ -111,5 +121,36 @@
     "RAGBRAI team biked across Iowa.",
     "Sponsored the Nebraska personhood amendment, ChooseLifeNow.net.",
     "Dr. Pat was a sponsored speaker for the Rome Life Forum."
-  ]
+  ],
+  "messaging": {
+    "title": "Messaging",
+    "groups": [
+      {
+        "name": "Chapters",
+        "items": [
+          "Schools",
+          "Cities",
+          "International"
+        ]
+      },
+      {
+        "name": "Education",
+        "items": [
+          "Schools",
+          "Churches",
+          "Conferences",
+          "Banquets"
+        ]
+      },
+      {
+        "name": "Events",
+        "items": [
+          "1st Wednesdays",
+          "Relay",
+          "Races",
+          "Marches"
+        ]
+      }
+    ]
+  }
 }

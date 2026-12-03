@@ -1,0 +1,13 @@
+---
+layout: base.njk
+---
+<header class="pagehead pagehead--navy pagehead--tight">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--light">About</p>
+    <h1>{{ title }}</h1>
+    {% if description %}<p class="lede">{{ description }}</p>{% endif %}
+  </div>
+</header>
+<article class="wrap factspage">
+{{ content | factwall | safe }}
+</article>

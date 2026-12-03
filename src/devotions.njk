@@ -1,0 +1,25 @@
+---
+layout: base.njk
+title: Devotions
+description: "LIFE Runners devotions, delivered to thousands of readers since 2008."
+permalink: /devotions/
+---
+<header class="pagehead pagehead--tight">
+  <div class="wrap pagehead__in">
+    <div>
+      <p class="eyebrow">Faith</p>
+      <h1>Devotions</h1>
+      <p class="lede">LIFE Runners Devotions (over 2,000) have been delivered to thousands of readers since 2008 and are broadcasted daily as a Pro-Life Minute.</p>
+    </div>
+    <div class="sidecards">
+      <a class="sidecard" href="{{ site.devotionalUrl }}" target="_blank" rel="noopener"><b>LIFE Runners Daily Devotions book</b><span>366 one-minute devotions</span><i class="chip chip--out" aria-hidden="true"></i></a>
+      <a class="sidecard" href="/devotions/authors/"><b>Devotion authors</b><span>Thanks to the authors</span><i class="chip" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</header>
+
+<section class="wrap" id="all">
+  <h2 class="h2">{{ wp.devotions | length }} devotions to read</h2>
+  {% set list = wp.devotions %}{% set one = "devotion" %}{% set many = "devotions" %}{% set mode = "posts" %}{% set placeholder = "Search by keyword, verse, or author" %}
+  {% include "yearlist.njk" %}
+</section>

@@ -1,0 +1,25 @@
+---
+pagination:
+  data: wp.pages
+  size: 1
+  alias: wpage
+permalink: "{{ wpage.path }}"
+layout: base.njk
+bodyClass: wppage
+eleventyComputed:
+  title: "{{ wpage.title | safe }}"
+---
+{# Pages carried over from WordPress as written. Edit them in WordPress and they change here. #}
+<header class="pagehead pagehead--tight">
+  <div class="wrap">
+    {% if wpage.group %}<p class="eyebrow">{{ wpage.group }}</p>{% endif %}
+    <h1>{{ wpage.title }}</h1>
+  </div>
+</header>
+<article class="wrap wpc wpc--page">
+{{ wpage.html | safe }}
+{% if wpage.slug == "elitechapter" and wp.page.guidelines %}
+<h2 id="guidelines">{{ wp.page.guidelines.title }}</h2>
+{{ wp.page.guidelines.html | safe }}
+{% endif %}
+</article>

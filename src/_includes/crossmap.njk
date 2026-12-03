@@ -1,0 +1,20 @@
+{# The A-Cross America course as a simple drawing: four arms meet in Kansas. Places and dates come from the Relay data. #}
+{% set m = crossmap %}{% set fin = m.pts.finish %}
+<figure class="xmap" data-xmap>
+  <div class="xmap__box">
+    <svg viewBox="0 0 {{ m.w }} {{ m.h }}" role="img" aria-label="{{ relay.mapAlt }}">
+      <path class="xmap__land" d="{{ m.land }}"/>
+      <path class="xmap__borders" d="{{ m.borders }}"/>
+      {% for k in relay.kickoffs %}{% if k.leg != "Finish" %}{% set p = m.pts[k.leg | lower] %}
+      <line class="xmap__arm" style="--i:{{ loop.index0 }}" x1="{{ p[0] }}" y1="{{ p[1] }}" x2="{{ fin[0] }}" y2="{{ fin[1] }}" pathLength="1"/>
+      {% endif %}{% endfor %}
+      {% for k in relay.kickoffs %}{% if k.leg != "Finish" %}{% set p = m.pts[k.leg | lower] %}
+      <circle class="xmap__dot" style="--i:{{ loop.index0 }}" cx="{{ p[0] }}" cy="{{ p[1] }}" r="8"/>
+      {% endif %}{% endfor %}
+      <g transform="translate({{ fin[0] }} {{ fin[1] }})"><g class="xmap__finish"><circle r="17"/><path d="M0-9v18M-7-2.5h14"/></g></g>
+    </svg>
+    {% for k in relay.kickoffs %}{% set p = m.pts[k.leg | lower] %}
+    <p class="xmap__label xmap__label--{{ k.leg | lower }}" style="left:{{ (p[0] / m.w * 100) | round(2) }}%;top:{{ (p[1] / m.h * 100) | round(2) }}%;--i:{{ loop.index0 }}"><b>{{ k.where }}</b><span>{{ k.when | lastPart }}</span></p>
+    {% endfor %}
+  </div>
+</figure>

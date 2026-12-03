@@ -1,41 +1,154 @@
 {
   "main": [
-    { "label": "About", "url": "/about/", "children": [
-      { "label": "Mission and jersey", "url": "/about/" },
-      { "label": "History and impact", "url": "/about/#history" },
-      { "label": "Leaders and bishops", "url": "/leaders/" },
-      { "label": "Lives saved", "url": "/lives-saved/" },
-      { "label": "Facts of Life", "url": "/facts/" },
-      { "label": "Media", "url": "/media/" },
-      { "label": "Team updates", "site": "updatesUrl" }
-    ]},
-    { "label": "Chapters", "url": "/chapters/", "children": [
-      { "label": "City and school chapters", "url": "/chapters/" },
-      { "label": "Represent: tips and code", "url": "/chapters/#represent" },
-      { "label": "Training", "url": "/training/" }
-    ]},
-    { "label": "Events", "url": "/relay/", "children": [
-      { "label": "A-Cross America Relay", "url": "/relay/", "note": "relay" },
-      { "label": "Banquet", "url": "/banquet/", "note": "banquet" }
-    ]},
-    { "label": "Faith", "url": "/creed/", "children": [
-      { "label": "LIFE Runners Creed", "url": "/creed/" },
-      { "label": "Patron St. Padre Pio", "url": "/creed/#patron" },
-      { "label": "Daily Devotions", "site": "devotionsUrl" },
-      { "label": "Prayer Wall", "site": "prayerWallUrl" }
-    ]},
-    { "label": "Dr. Pat", "url": "/dr-pat/", "children": [
-      { "label": "Invite Dr. Pat to speak", "url": "/dr-pat/" },
-      { "label": "Watch Dr. Pat speak", "url": "/dr-pat/#watch" },
-      { "label": "Talks and events", "url": "/dr-pat/#talks" }
-    ]},
-    { "label": "Gear", "site": "storeUrl" },
-    { "label": "Help", "url": "/help/" }
+    {
+      "label": "About",
+      "url": "/about/",
+      "children": [
+        {
+          "label": "Mission and jersey",
+          "url": "/about/"
+        },
+        {
+          "label": "History and impact",
+          "url": "/about/#history"
+        },
+        {
+          "label": "Leaders and bishops",
+          "url": "/leaders/"
+        },
+        {
+          "label": "Lives saved",
+          "url": "/lives-saved/"
+        },
+        {
+          "label": "Pro-Life Heroes",
+          "url": "/heroes/"
+        },
+        {
+          "label": "Facts of Life",
+          "url": "/facts/"
+        },
+        {
+          "label": "Media",
+          "url": "/media/"
+        },
+        {
+          "label": "Team updates",
+          "url": "/updates/"
+        }
+      ]
+    },
+    {
+      "label": "Chapters",
+      "url": "/chapters/",
+      "children": [
+        {
+          "label": "City and school chapters",
+          "url": "/chapters/"
+        },
+        {
+          "label": "Elite chapter",
+          "url": "/chapters/elite/"
+        },
+        {
+          "label": "Represent: tips and code",
+          "url": "/chapters/#represent"
+        },
+        {
+          "label": "Training",
+          "url": "/training/"
+        }
+      ]
+    },
+    {
+      "label": "Events",
+      "url": "/relay/",
+      "children": [
+        {
+          "label": "A-Cross America Relay",
+          "url": "/relay/",
+          "note": "relay"
+        },
+        {
+          "label": "Relay history",
+          "url": "/relay/history/"
+        },
+        {
+          "label": "Races",
+          "url": "/races/"
+        },
+        {
+          "label": "Banquet",
+          "url": "/banquet/",
+          "note": "banquet"
+        }
+      ]
+    },
+    {
+      "label": "Faith",
+      "url": "/creed/",
+      "children": [
+        {
+          "label": "LIFE Runners Creed",
+          "url": "/creed/"
+        },
+        {
+          "label": "Patron St. Padre Pio",
+          "url": "/stpio/"
+        },
+        {
+          "label": "Devotions",
+          "url": "/devotions/"
+        },
+        {
+          "label": "Prayer Wall",
+          "url": "/prayers/"
+        }
+      ]
+    },
+    {
+      "label": "Dr. Pat",
+      "url": "/dr-pat/",
+      "children": [
+        {
+          "label": "Invite Dr. Pat to speak",
+          "url": "/dr-pat/"
+        },
+        {
+          "label": "Watch Dr. Pat speak",
+          "url": "/dr-pat/#watch"
+        },
+        {
+          "label": "Talks and events",
+          "url": "/dr-pat/#talks"
+        }
+      ]
+    },
+    {
+      "label": "Gear",
+      "url": "/gear/"
+    },
+    {
+      "label": "Help",
+      "url": "/help/"
+    }
   ],
   "team": [
-    { "label": "Join the Team", "url": "/join/" },
-    { "label": "Gear store", "site": "storeUrl" },
-    { "label": "Give", "url": "/give/" },
-    { "label": "Contact", "url": "/contact/" }
+    {
+      "label": "Join the Team",
+      "url": "/join/"
+    },
+    {
+      "label": "Gear store",
+      "url": "/gear/"
+    },
+    {
+      "label": "Give",
+      "url": "/give/"
+    },
+    {
+      "label": "Contact",
+      "url": "/contact/"
+    }
   ]
 }

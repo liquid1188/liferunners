@@ -1,0 +1,21 @@
+---
+layout: base.njk
+title: Videos
+description: "LIFE Runners videos."
+permalink: /videos/
+---
+<header class="pagehead pagehead--tight">
+  <div class="wrap">
+    <p class="eyebrow">Media</p>
+    <h1>Videos</h1>
+    <p class="lede">More on <a href="{% for s in site.social %}{% if s.label == 'YouTube' %}{{ s.url }}{% endif %}{% endfor %}" target="_blank" rel="noopener">YouTube</a>, and every interview and news clip is on the <a href="/media/">Media page</a>.</p>
+  </div>
+</header>
+<section class="wrap vidlist">
+  {% for p in wp.pages %}{% if "wpvideo" in p.html or "video__frame" in p.html %}
+  <article class="vidlist__item" id="{{ p.slug }}">
+    <h2><a href="{{ p.path }}">{{ p.title }}</a></h2>
+    <div class="wpc">{{ p.html | safe }}</div>
+  </article>
+  {% endif %}{% endfor %}
+</section>

@@ -1,0 +1,19 @@
+---
+pagination:
+  data: races.items
+  size: 1
+  alias: race
+permalink: "/race/{{ race.slug }}/"
+layout: base.njk
+eleventyComputed:
+  title: "{{ race.title | safe }}"
+---
+<header class="pagehead pagehead--tight">
+  <div class="wrap">
+    <p class="eyebrow"><a href="/races/">Races</a></p>
+    <h1>{{ race.title }}</h1>
+  </div>
+</header>
+<article class="wrap wpc wpc--page">
+{{ race.body | safe }}
+</article>

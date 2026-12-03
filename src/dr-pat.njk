@@ -25,14 +25,14 @@ permalink: /dr-pat/
       <div>
         <p class="eyebrow eyebrow--light">Watch Dr. Pat speak</p>
         <h2 class="h2">{{ v.title }}</h2>
-        <p class="watch__meta">{{ v.where }} · <span class="nb">{{ v.date }}</span></p>
+        <p class="watch__meta">{{ v.where }}, <span class="nb">{{ v.date }}</span></p>
         <p>{{ speaking.booking }}</p>
         <a class="btn btn--white" href="mailto:{{ site.email }}?subject=Speaking%20invitation%20for%20Dr.%20Pat">Book Dr. Pat</a>
       </div>
     </div>
     <ul class="watch__more">
       {% for v in featured.speaking %}{% if not loop.first %}{% set vTitle = "Dr. Pat Castle: " + v.title %}
-      <li><figure class="video">{% include "video.njk" %}<figcaption><b>{{ v.title }}</b>{{ v.where }}<span class="video__when">{{ v.date }}</span></figcaption></figure></li>
+      <li><figure class="video">{% include "video.njk" %}<figcaption>{% if v.by %}<span class="video__src">{{ v.by }}</span>{% endif %}<b>{{ v.title }}</b>{{ v.where }}<span class="video__when">{{ v.date }}</span></figcaption></figure></li>
       {% endif %}{% endfor %}
     </ul>
     <p class="watch__links"><a class="arrow arrow--light" href="{{ speaking.video }}">Dr. Pat speaking (video)</a>{% for s in site.social %}{% if s.label == "YouTube" %}<a class="arrow arrow--light" href="{{ s.url }}" target="_blank" rel="noopener">More on YouTube</a>{% endif %}{% endfor %}</p>
@@ -41,8 +41,8 @@ permalink: /dr-pat/
 
 <section class="wrap twocol twocol--top">
   <div>
-    <p class="eyebrow">Banquet, conference, school, church</p>
     <h2 class="h2">Talks</h2>
+    <p class="muted">Banquet, conference, school, church.</p>
     <ol class="talks">{% for t in speaking.topics %}<li>{{ t }}</li>{% endfor %}</ol>
     <blockquote class="pull"><p>“{{ speaking.quote }}”</p></blockquote>
   </div>
@@ -55,9 +55,9 @@ permalink: /dr-pat/
 
 <section id="talks" class="band band--paper">
   <div class="wrap">
-    <h2 class="h2">{{ appearances.items | length }} talks and events since 2011</h2>
-    <p class="muted">Banquets, conferences, school assemblies, marches, and retreats, newest first. Pick a year or search. Radio, TV, and press are on the <a href="/media/">Media page</a>.</p>
-    {% set list = appearances.items %}{% set listId = "talks" %}{% set one = "talk or event" %}{% set many = "talks and events" %}
+    <h2 class="h2">{{ wp.talks | held | length }} talks and events since 2011</h2>
+    <p class="muted">Banquets, conferences, school assemblies, marches, and retreats, newest first. Rows with a Watch, Listen, or Read button open a recording or article. Radio, TV, and press are on the <a href="/media/">Media page</a>.</p>
+    {% set list = wp.talks %}{% set one = "talk" %}{% set many = "talks" %}
     {% include "yearlist.njk" %}
   </div>
 </section>

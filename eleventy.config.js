@@ -1,14 +1,18 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
+import { parse } from "node-html-parser";
 
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
   eleventyConfig.ignores.add("src/admin/**");
-  eleventyConfig.addPassthroughCopy({ "src/css": "css", "src/images": "images", "src/admin": "admin" });
+  eleventyConfig.addPassthroughCopy({ "src/css": "css", "src/js": "js", "src/images": "images", "src/film": "film", "src/admin": "admin" });
 
   eleventyConfig.addFilter("head", (a, n) => (a || []).slice(0, n));
   eleventyConfig.addFilter("year", (v) => (v === "now" ? new Date() : new Date(v)).getFullYear());
   eleventyConfig.addFilter("longDate", (iso) =>
     new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }));
+  eleventyConfig.addFilter("dmy", (iso) =>
+    new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }));
+  eleventyConfig.addFilter("cut", (t, n) => { t = String(t || ""); if (t.length <= n) return t; const c = t.slice(0, n); return c.slice(0, Math.max(c.lastIndexOf(" "), n - 30)).replace(/[\s,;:.]+$/, "") + "…"; });
   eleventyConfig.addFilter("years", (items) => [...new Set((items || []).map((i) => i.year))].sort((a, b) => b - a));
   eleventyConfig.addFilter("paras", (s) => (s || "").split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean));
   // Menu: is this page inside this top-level item?
@@ -23,17 +27,100 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("host", (u) => {
     try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; }
   });
+  // What a link opens, so list rows can say Watch, Listen, or Read.
+  eleventyConfig.addFilter("linkKind", (url, title, outlet) => {
+    const u = (url || "").toLowerCase(), t = ((title || "") + " " + (outlet || "")).toLowerCase();
+    if (!u) return { kind: "", verb: "" };
+    const video = /youtu\.?be|vimeo\.com|rumble\.com|\.(mp4|mov|m4v)(\?|$)|facebook\.com\/.*(videos|watch)|fb\.watch|\/episodes\//.test(u);
+    const audio = /soundcloud|spreaker|podbean|omny\.fm|podcasts\.apple|spotify\.com|anchor\.fm|iheart|blogtalkradio|relevantradio|saintjosephradio|realpresenceradio|bottradionetwork|haroldhendrick|ondemand\.ewtn|teleseminar|\.(mp3|m4a)(\?|$)/.test(u);
+    if (video) return { kind: "video", verb: "Watch" };
+    if (audio || (/podcast/.test(t) && !/video/.test(t))) return { kind: "audio", verb: "Listen" };
+    if (/\.pdf(\?|$)|digitaleditions|evergreeneditions|axmag/.test(u)) return { kind: "read", verb: "Read" };
+    if (/drive\.google|facebook\.com|liferunners\.org/.test(u)) return { kind: "open", verb: "Open" };
+    return { kind: "read", verb: "Read" };
+  });
+  eleventyConfig.addFilter("count", (n, one, many) => `${n} ${n === 1 ? one : many}`);
+  // "10am, Thurs, Sep 2nd" -> "Sep 2nd"
+  eleventyConfig.addFilter("lastPart", (t) => (t || "").split(",").pop().trim());
+  // "Running optional. Jersey required." -> ["Running optional.", "Jersey required."]
+  eleventyConfig.addFilter("sentences", (t) => (t || "").match(/[^.!?]+[.!?]+/g)?.map((x) => x.trim()) || [t]);
+  // Which menu group a page sits in, for the small trail above a page title.
+  eleventyConfig.addFilter("trail", (url, nav) => {
+    for (const g of nav || []) for (const c of g.children || []) if ((c.url || "").split("#")[0] === url) return g.label;
+    return "";
+  });
+  // Facts of Life: each bullet becomes a card. Its leading number is set large, and its outside links fold into a Source note.
+  eleventyConfig.addFilter("factwall", (html) => {
+    const root = parse(String(html || ""));
+    const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return "the source"; } };
+    const ytid = (u) => (/(?:youtu\.be\/|[?&]v=|\/embed\/|\/live\/)([\w-]{11})/.exec(u || "") || [])[1];
+    // A paragraph of video links becomes a row of video cards
+    for (const p of root.querySelectorAll("p")) {
+      const lines = p.innerHTML.split(/<br\s*\/?>/i).map((l) => parse(l));
+      const vids = lines.map((l) => ({ a: l.querySelector("a"), l })).filter((x) => x.a && ytid(x.a.getAttribute("href")));
+      if (vids.length < 2 || vids.length !== lines.filter((l) => l.text.trim()).length) continue;
+      p.replaceWith(`<ul class="talkcards">${vids.map(({ a, l }) => { const rest = l.text.replace(a.text, "").replace(/^[\s:]+/, "").replace(/\.$/, ""); return `<li><a href="${esc(a.getAttribute("href"))}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${ytid(a.getAttribute("href"))}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><b>${a.innerHTML}</b><span>${rest.charAt(0).toUpperCase() + rest.slice(1)}</span></a></li>`; }).join("")}</ul>`);
+    }
+    for (const ul of root.querySelectorAll("ul")) {
+      if (ul.classNames.includes("talkcards")) continue;
+      ul.setAttribute("class", "factwall");
+      for (const li of ul.querySelectorAll("li")) {
+        const out = li.querySelectorAll("a").filter((a) => /^https?:/i.test(a.getAttribute("href") || ""));
+        const srcs = out.map((a) => a.getAttribute("href"));
+        out.forEach((a) => a.replaceWith(a.innerHTML));
+        const fresh = parse(li.innerHTML);
+        let inner = fresh.innerHTML.trim();
+        const m = fresh.text.trim().match(/^((?:Up to|Over|Only|About)\s+)?(~?\d[\d.,]*(?:\s?(?:million|billion))?\+?%?)(?=[\s+,.]|$)/i);
+        let num = "";
+        if (m) {
+          const at = inner.indexOf(m[2]);
+          const lead = m[1] ? inner.toLowerCase().indexOf(m[1].trim().toLowerCase()) : -1;
+          const from = lead > -1 && lead < at ? lead : at;
+          inner = (inner.slice(0, from) + inner.slice(at + m[2].length)).replace(/<(em|strong)>\s*<\/\1>/g, "").trim();
+          num = `<p class="fact__n">${m[1] ? `<small>${m[1].trim()}</small>` : ""}${m[2]}</p>`;
+        }
+        const uniq = [...new Set(srcs)];
+        const note = uniq.length ? `<details class="src"><summary>${uniq.length > 1 ? "Sources" : "Source"}</summary><p class="src__body">${uniq.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener">${host(u)} ↗</a>`).join(", ")}</p></details>` : "";
+        li.setAttribute("class", num ? "fact" : "fact fact--text");
+        li.set_content(`${num}<p class="fact__t">${inner}</p>${note}`);
+      }
+    }
+    return root.toString();
+  });
+  // Chapters from the Join form's list, grouped by state or nation. Placeholder choices are left out.
+  eleventyConfig.addFilter("chapterGroups", (list) => {
+    const groups = new Map();
+    for (const c of list || []) {
+      if (/^\*|no chaps/i.test(c)) continue;
+      const [place, ...rest] = c.split(" - ");
+      const key = rest.length ? place.trim() : "More nations";
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(rest.length ? rest.join(" - ").trim() : place.trim());
+    }
+    const us = [...groups].filter(([k]) => /^[A-Z]{2}$/.test(k)), world = [...groups].filter(([k]) => !/^[A-Z]{2}$/.test(k));
+    return [...us, ...world].map(([place, items]) => ({ place, items }));
+  });
+  eleventyConfig.addFilter("num", (n) => Number(n).toLocaleString("en-US"));
   // Keep the last clause of a sentence on one line: "…you need, <24 hours every day.>"
   eleventyConfig.addFilter("lastClause", (t) => (t || "").replace(/,\s*([^,]+)$/, ", <no-break>$1</no-break>"));
   // Media and talks lists grouped by year, newest year first. pct is the bar height in the year rail.
   eleventyConfig.addFilter("byYear", (items) => {
     const m = new Map();
     for (const i of items || []) { if (!m.has(i.year)) m.set(i.year, []); m.get(i.year).push(i); }
-    const groups = [...m.entries()].sort((a, b) => b[0] - a[0]).map(([year, list]) => ({ year, items: list }));
-    const max = Math.max(1, ...groups.map((g) => g.items.length));
-    groups.forEach((g) => { g.pct = Math.round((g.items.length / max) * 100); });
+    // n leaves out events marked as cancelled: they stay on the list but are not counted as talks
+    const groups = [...m.entries()].sort((a, b) => b[0] - a[0]).map(([year, list]) => ({ year, items: list, n: list.filter((i) => !i.cancelled).length }));
+    const max = Math.max(1, ...groups.map((g) => g.n));
+    groups.forEach((g) => { g.pct = Math.round((g.n / max) * 100); });
     return groups;
   });
+  eleventyConfig.addFilter("tidyheads", (html) => {
+    const calm = (t) => { const x = t.replace(/&amp;/g, "&").replace(/:\s*$/, "").trim(); if (/[a-z]/.test(x)) return x; const s = x.toLowerCase().replace(/^./, (m) => m.toUpperCase()); return s.replace(/life runners/g, "LIFE Runners").replace(/pro-life/g, "Pro-Life").replace(/\b5k\b/g, "5K"); };
+    // A paragraph that opens with a label in capitals on its own line: the label becomes a heading. Run twice, since one paragraph can open with two.
+    const label = (h) => h.replace(/<p><strong>([A-Z0-9][A-Z0-9 ,&;'’\/().-]{2,60}):?\s*((?:<br>\s*)*)<\/strong>:?\s*((?:<br>\s*)*)/g, (all, t, a, b) => (a || b ? `<h3>${calm(t)}</h3>\n<p>` : all));
+    return label(label(String(html || "").replace(/<(h[2-4])>\s*(?:<strong>)+([^<]+)(?:<\/strong>)+\s*<\/\1>/g, (_, h, t) => `<${h}>${calm(t)}</${h}>`))).replace(/<p>\s*<\/p>/g, "");
+  });
+  eleventyConfig.addFilter("held", (items) => (items || []).filter((i) => !i.cancelled));
   // Never break "Pro-Life", "life-saving" or "A-Cross" across two lines. Text only; tags, scripts and attributes are left alone.
   eleventyConfig.addTransform("keepTogether", function (content) {
     if (!(this.page.outputPath || "").endsWith(".html")) return content;

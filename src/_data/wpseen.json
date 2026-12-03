@@ -1,0 +1,57 @@
+{
+ "note": "A fingerprint of each hand-rebuilt page as it stood in WordPress the last time the new site was brought level with it. The build opens a note in the project when Pat changes the words of one of these pages. To reset after bringing a page level: node scripts/wp_watch.mjs --baseline",
+ "pages": {
+  "jersey": {
+   "changed": "2026-11-30",
+   "print": "82123c1a2c6a"
+  },
+  "facts": {
+   "changed": "2026-11-14",
+   "print": "dc7e3c274b31"
+  },
+  "help": {
+   "changed": "2025-11-14",
+   "print": "b6d0b2a4c305"
+  },
+  "photos": {
+   "changed": "2025-03-04",
+   "print": "8371cd7e3274"
+  },
+  "represent": {
+   "changed": "2025-07-16",
+   "print": "3cd256c1b91b"
+  },
+  "donate": {
+   "changed": "2026-11-17",
+   "print": "09ae17324f5e"
+  },
+  "leaders": {
+   "changed": "2026-10-19",
+   "print": "14ff8b4d6144"
+  },
+  "join-now-2": {
+   "changed": "2026-10-24",
+   "print": "de30876263e2"
+  },
+  "chapters-2": {
+   "changed": "2026-11-17",
+   "print": "4302cbad1ed8"
+  },
+  "creed": {
+   "changed": "2026-11-16",
+   "print": "e9dee40bb89e"
+  },
+  "about": {
+   "changed": "2026-11-17",
+   "print": "5514751a5513"
+  },
+  "home-2": {
+   "changed": "2026-12-02",
+   "print": "94b5b449cd67"
+  },
+  "contact": {
+   "changed": "2024-04-26",
+   "print": "955d6690ca98"
+  }
+ }
+}

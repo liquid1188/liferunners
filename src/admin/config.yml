@@ -1,5 +1,13 @@
 # LIFE Runners site editor (Sveltia CMS).
 # Sign in with GitHub. Every save publishes to the site within about two minutes.
+#
+# What is edited where:
+#   WordPress      team updates, devotions, the Prayer Wall, the Media and Dr. Pat lists, team numbers, chapter counts
+#                  and champion chapters, bishops and their quotes, the history and impact lists, the Banquet, Lives Saved,
+#                  Training, the Relay's seasonal details, the Join form's questions and chapter list, and the pages carried
+#                  over as written (Heroes, Africa, St. Padre Pio, Supporters, Elite chapter, Relay history, and so on).
+#   The gear store products and prices on the Gear page.
+#   This editor    everything else. Where a field has a short list of choices, it is a preset, so the page layout stays right.
 backend:
   name: github
   repo: liquid1188/liferunners
@@ -25,6 +33,7 @@ collections:
       - name: site
         label: "Team numbers, links, and contact"
         file: src/_data/site.json
+        description: "The four team numbers are read from the counters on the WordPress home page. Change them there. The rest of this entry is edited here."
         fields:
           - { name: stats, label: "Team numbers (race bibs on the homepage)", widget: list, hint: "Change a number here and it updates everywhere on the site.", fields: [{ name: number, label: Number }, { name: label, label: Label }] }
           - { name: mission, label: Mission }
@@ -35,15 +44,16 @@ collections:
           - { name: joinUrl, label: "Join form link" }
           - { name: giveUrl, label: "Give online link" }
           - { name: storeUrl, label: "Gear store link" }
-          - { name: devotionsUrl, label: "Daily devotions link" }
-          - { name: updatesUrl, label: "Team updates link" }
-          - { name: prayerWallUrl, label: "Prayer Wall link" }
           - { name: social, label: Social links, widget: list, fields: [{ name: label, label: Name }, { name: url, label: Link }] }
           - { name: trust, label: Charity ratings, widget: list, fields: [{ name: label, label: Label }, { name: url, label: Link }] }
           - { name: proposal, label: "Show the draft notice at the top", widget: boolean }
           - { name: proposalText, label: Draft notice text }
           - { name: setupMode, label: "Hide from search engines (turn off at launch)", widget: boolean }
           - { name: web3formsKey, label: "Contact form key (Web3Forms)", required: false }
+          - { name: wpBase, label: "WordPress address (where updates, devotions, and forms come from)" }
+          - { name: formsLive, label: "Join and photo forms send to WordPress (turn on at launch)", widget: boolean, required: false }
+          - { name: giveLive, label: "Show the secure giving form on the Give page (turn on at launch)", widget: boolean, required: false }
+          - { name: giveFormUrl, label: "Secure giving form address", required: false }
           - { name: name, label: Site name }
           - { name: tagline, label: Tagline }
           - { name: description, label: "Search description", widget: text }
@@ -58,14 +68,16 @@ collections:
           - { name: heroVerse, label: "Verse" }
           - { name: heroText, label: "Hero sentence", widget: text }
           - { name: heroRule, label: "Bold line under the hero sentence" }
-          - { name: heroImage, label: "Hero photo", widget: image, hint: "A wide photo, at least 2000 pixels across." }
-          - { name: heroImageAlt, label: "What the hero photo shows" }
+          - { name: filmCaption, label: "Line under the film" }
+          - { name: filmAlt, label: "What the film shows, for readers who cannot see it" }
+          - { name: heroImage, label: "Photo used when the page is shared", widget: image, hint: "A wide photo, at least 2000 pixels across." }
+          - { name: heroImageAlt, label: "What that photo shows" }
           - { name: statNumber, label: "Big number" }
           - { name: statText, label: "Big number sentence", widget: text }
           - { name: statSource, label: "Source for the number (study and year)" }
           - { name: statSourceUrl, label: "Link to the source" }
           - { name: statNote, label: "Note under it", widget: text }
-          - { name: ways, label: "Three ways", widget: list, max: 3, fields: [{ name: title, label: Title }, { name: text, label: Text, widget: text }, { name: link, label: Link }, { name: linkText, label: Link words }] }
+          - { name: ways, label: "Three ways", widget: list, max: 3, fields: [{ name: word, label: Word, widget: select, options: [Witness, Relay, Pray] }, { name: title, label: Title }, { name: text, label: Text, widget: text }, { name: link, label: Link }, { name: linkText, label: Link words }, { name: image, label: Photo, widget: image, required: false }, { name: imageAlt, label: "What the photo shows", required: false }] }
           - { name: popeQuote, label: "Featured quote" }
           - { name: popeCredit, label: "Quote credit", widget: text }
           - { name: popeImage, label: "Quote photo", widget: image }
@@ -73,7 +85,8 @@ collections:
           - { name: testimonials, label: Teammate quotes, widget: list, fields: [{ name: quote, label: Quote, widget: text }, { name: name, label: Name }, { name: role, label: Role }] }
       - name: relay
         label: A-Cross America Relay
-        file: src/_data/relay.json
+        file: src/_data/relaybase.json
+        description: "The title, dates, miles, opening lines, kickoffs, steps, news links, sponsors, and course map are read from the Relay page in WordPress. Change them there. What is typed here is used when that page cannot be read."
         fields:
           - { name: title, label: Title }
           - { name: dates, label: Dates }
@@ -85,7 +98,7 @@ collections:
           - { name: registerUrl, label: "Registration link (leave empty until it opens)", required: false }
           - { name: registerNote, label: "Registration note" }
           - { name: steps, label: Steps, widget: list, fields: [{ name: title, label: Title }, { name: text, label: Text, widget: text }] }
-          - { name: kickoffs, label: "Kickoffs and finish", widget: list, summary: "{{fields.leg}} · {{fields.where}}", fields: [{ name: leg, label: "Leg (West, East, South, North, Finish)" }, { name: where, label: City }, { name: when, label: "Time and date" }, { name: text, label: Details, widget: text }] }
+          - { name: kickoffs, label: "Kickoffs and finish", widget: list, summary: "{{fields.leg}} · {{fields.where}}", fields: [{ name: leg, label: Leg, widget: select, options: [West, East, South, North, Finish] }, { name: where, label: City }, { name: when, label: "Time and date" }, { name: text, label: Details, widget: text }] }
           - { name: press, label: "In the news", widget: list, fields: [{ name: outlet, label: Outlet }, { name: date, label: Date }, { name: title, label: Headline }, { name: url, label: Link }] }
           - { name: quotes, label: Quotes, widget: list, fields: [{ name: quote, label: Quote, widget: text }, { name: name, label: Name }] }
           - { name: sponsorsLabel, label: "Sponsors heading" }
@@ -93,9 +106,12 @@ collections:
           - { name: inspiration, label: Inspiration, widget: text }
           - { name: faqUrl, label: FAQ link }
           - { name: photosUrl, label: Photo submission link }
+          - { name: medalUrl, label: "Finisher medal in the gear store", required: false }
+          - { name: finishVideo, label: "Last mile video file", required: false }
       - name: banquet
         label: Banquet
         file: src/_data/banquet.json
+        description: "The date, place, schedule, details, and flyer are read from the Banquet page in WordPress. Change them there. What is typed here is used only when that page cannot be read."
         fields:
           - { name: show, label: Show banquet page, widget: boolean }
           - { name: title, label: Title }
@@ -114,6 +130,7 @@ collections:
       - name: chapters
         label: Chapters
         file: src/_data/chapters.json
+        description: "The two chapter counts, the city and school chapter wording, and the champion chapters are read from the Chapters page in WordPress. Change them there. The rest of this entry is edited here."
         fields:
           - { name: intro, label: Intro, widget: text }
           - { name: city, label: City chapters, widget: object, fields: [{ name: count, label: Count }, { name: title, label: Title }, { name: text, label: Text, widget: text }] }
@@ -133,19 +150,30 @@ collections:
       - name: about
         label: About, history, impact
         file: src/_data/about.json
+        description: "The year-by-year history and the impact list are read from the History and Impact pages in WordPress. Change them there. The rest of this entry is edited here."
         fields:
           - { name: why, label: "Why LIFE Runners", widget: text }
-          - { name: jersey, label: "Jersey meaning", widget: list, fields: [{ name: mark, label: Mark }, { name: text, label: Meaning, widget: text }] }
+          - { name: jersey, label: "Jersey meaning", widget: list, fields: [{ name: mark, label: Mark }, { name: text, label: Meaning, widget: text }, { name: x, label: "Where its number sits on the jersey picture: percent from the left", widget: number, value_type: float, min: 0, max: 100 }, { name: y, label: "Percent from the top", widget: number, value_type: float, min: 0, max: 100 }] }
           - { name: history, label: History, widget: list, summary: "{{fields.year}}", fields: [{ name: year, label: Year }, { name: text, label: Text }] }
           - { name: impactYear, label: Impact year }
           - { name: impact, label: Impact list, widget: list }
       - name: leaders
         label: Leaders and bishops
         file: src/_data/leaders.json
+        description: "The bishops and their quotes are read from the Bishops page in WordPress. Change them there. Board and staff, and a photo for each bishop, are edited here."
         fields:
-          - { name: people, label: Board and staff, widget: list, summary: "{{fields.name}} · {{fields.role}}", fields: [{ name: name, label: Name }, { name: state, label: State }, { name: role, label: Role }, { name: since, label: "Serving since (year)", required: false }, { name: photo, label: Photo, widget: image, required: false }, { name: bio, label: Bio, widget: text, hint: "Leave a blank line between paragraphs." }] }
+          - { name: people, label: Board and staff, widget: list, summary: "{{fields.name}} · {{fields.role}}", fields: [{ name: name, label: Name }, { name: state, label: State, widget: select, options: [AL, AK, AZ, AR, CA, CO, CT, DE, DC, FL, GA, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VT, VA, WA, WV, WI, WY] }, { name: role, label: Role, widget: select, options: ["President & Founder", "Vice Chairman", "Treasurer", "Secretary", "Operations Director", "Healing Coordinator", "Team Chaplain", "Board Member", "Staff"] }, { name: since, label: "Serving since (year)", required: false }, { name: photo, label: Photo, widget: image, required: false }, { name: bio, label: Bio, widget: text, hint: "Leave a blank line between paragraphs." }] }
           - { name: bishopsCount, label: Number of bishops }
-          - { name: bishopsList, label: Bishops list, widget: text }
+          - label: Bishops with the jacket
+            name: bishops
+            widget: list
+            summary: "{{name}} ({{place}})"
+            fields:
+              - { name: name, label: "Name as listed, such as Abp Aquila", widget: string }
+              - { name: place, label: "State or country code, such as CO", widget: string }
+              - { name: photo, label: "Portrait (optional, square works best)", widget: image, required: false }
+          - { name: bishopsPhoto, label: Photo beside the bishops heading, widget: image }
+          - { name: bishopsPhotoAlt, label: Describe that photo for readers who cannot see it, widget: string }
           - { name: bishopQuotes, label: Bishop statements, widget: list, summary: "{{fields.name}}", fields: [{ name: quote, label: Quote, widget: text }, { name: name, label: Name }] }
       - name: creed
         label: Creed and patron
@@ -166,6 +194,7 @@ collections:
         fields:
           - { name: intro, label: Intro, widget: text }
           - { name: why, label: Why give, widget: text }
+          - { name: onlineNote, label: "Line above the giving form" }
           - { name: monthlyNote, label: Monthly note, widget: text }
           - { name: levels, label: Monthly levels, widget: list, fields: [{ name: name, label: Name }, { name: amount, label: Amount }, { name: gifts, label: Gifts of thanks }] }
           - { name: otherWays, label: More ways to give, widget: list, fields: [{ name: label, label: Label }, { name: url, label: Link }] }
@@ -185,7 +214,7 @@ collections:
         fields:
           - { name: title, label: Title }
           - { name: lede, label: "Line under the title", widget: text }
-          - { name: hotlines, label: "Call now numbers", hint: "These show at the top of the Help page, in the bar at the top of every page, and in the footer. The first two also show on the homepage.", widget: list, summary: "{{fields.label}} · {{fields.number}}", fields: [{ name: label, label: Label }, { name: number, label: "Number as shown" }, { name: digits, label: "Digits only, shown small under a number with letters", required: false }, { name: tel, label: "Number to dial (e.g. +18442894673)" }] }
+          - { name: hotlines, label: "Call now numbers", hint: "These show at the top of the Help page, in the bar at the top of every page, and in the footer. The first two also show on the homepage.", widget: list, summary: "{{fields.label}} · {{fields.number}}", fields: [{ name: label, label: Label, widget: select, options: ["24 hours every day", "Abortion Pill Reversal", "Healing after abortion", "Pregnancy help"] }, { name: number, label: "Number as shown" }, { name: digits, label: "Digits only, shown small under a number with letters", required: false }, { name: tel, label: "Number to dial (e.g. +18442894673)" }] }
           - name: pregnancy
             label: "1. National Pregnancy Resources"
             widget: object
@@ -231,7 +260,8 @@ collections:
         label: "Featured videos and stories"
         file: src/_data/featured.json
         fields:
-          - { name: speaking, label: "Dr. Pat page videos", hint: "The first one shows large. Paste any YouTube link.", widget: list, summary: "{{fields.title}} · {{fields.date}}", fields: [{ name: url, label: "YouTube link" }, { name: title, label: Title }, { name: where, label: Where }, { name: date, label: Date }] }
+          - { name: speaking, label: "Dr. Pat page videos", hint: "The first one shows large. Paste any YouTube link.", widget: list, summary: "{{fields.title}} · {{fields.date}}", fields: [{ name: url, label: "YouTube link" }, { name: title, label: Title }, { name: where, label: Where }, { name: date, label: Date }, { name: by, label: "Produced by (shows as a small tag)", widget: select, required: false, options: ["EWTN", "LSNTV", "Diocese of Colorado Springs", "WCAT TV", "Relevant Radio", "Vatican Media"] }] }
+          - { name: mediaVideos, label: "Media page: more featured videos", widget: list, required: false, summary: "{{fields.outlet}} · {{fields.title}}", fields: [{ name: url, label: "YouTube link" }, { name: outlet, label: Outlet }, { name: title, label: Title }, { name: date, label: Date }] }
           - name: mediaVideo
             label: "Media page featured video"
             widget: object
@@ -244,36 +274,33 @@ collections:
 
   - name: lists
     label: Media and talks lists
-    description: "Add a new item at the top of the list. Newest first."
+    description: "Newest first. A line added to the Media or Dr. Pat page in WordPress is added here on its own. Use this editor to fix or remove an item."
     files:
-      - name: media
-        label: "Media: articles, radio, TV"
-        file: src/_data/media.json
+      - name: listrules
+        label: "Media and Dr. Pat lists: tidying"
+        file: src/_data/listrules.json
+        description: "Both lists are read from the Media page and the Dr. Pat page in WordPress. Add, change, or remove a line there and it changes here. A line that is on both pages shows on the Media list only. This entry holds the few exceptions."
         fields:
           - { name: note, label: Note, widget: hidden }
-          - { name: items, label: Stories, widget: list, summary: "{{fields.date}} · {{fields.outlet}} · {{fields.title}}", fields: [{ name: year, label: Year, widget: number }, { name: date, label: "Date, as written (e.g. 1 Dec 2026)" }, { name: outlet, label: Outlet }, { name: title, label: Headline }, { name: url, label: Link, required: false }] }
-      - name: appearances
-        label: "Dr. Pat: talks and events"
-        file: src/_data/appearances.json
+          - { name: toMedia, label: "Dr. Pat page lines that are radio, TV, or press (show them on the Media list)", widget: list, summary: "{{fields.date}} · {{fields.outlet}}", fields: [{ name: date, label: "Date, exactly as written in the line" }, { name: outlet, label: "Outlet, exactly as written before the date" }] }
+          - { name: sameAsMedia, label: "Dr. Pat page lines that repeat a Media page line under another name (do not show twice)", widget: list, summary: "{{fields.date}} · {{fields.outlet}}", fields: [{ name: date, label: "Date, exactly as written in the line" }, { name: outlet, label: "Outlet, exactly as written before the date" }] }
+          - { name: deadLinks, label: "Links that no longer load (the line stays, the link is left off)", widget: list, field: { name: url, label: Link } }
+      - name: races
+        label: "Races"
+        file: src/_data/races.json
         fields:
           - { name: note, label: Note, widget: hidden }
-          - { name: items, label: "Talks and events", widget: list, summary: "{{fields.date}} · {{fields.outlet}}", fields: [{ name: year, label: Year, widget: number }, { name: date, label: Date }, { name: outlet, label: "Host and place" }, { name: title, label: Topic }, { name: url, label: Link, required: false }] }
-      - name: updates
-        label: "Homepage: latest team updates"
-        file: src/_data/updates.json
-        fields:
-          - { name: items, label: Updates, widget: list, root: true, fields: [{ name: title, label: Title }, { name: date, label: Date, widget: datetime, time_format: false, format: "YYYY-MM-DD" }, { name: url, label: Link }, { name: excerpt, label: Short summary, widget: text }] }
+          - { name: items, label: Race weekends, widget: list, summary: "{{fields.year}} · {{fields.title}}", fields: [{ name: title, label: Title }, { name: year, label: Year, widget: number }, { name: slug, label: "Address ending (letters, numbers, dashes)" }, { name: image, label: "Cover picture link" }, { name: body, label: "Page text (HTML)", widget: text }] }
 
   - name: pages
-    label: Text pages
-    description: "Facts of Life, Lives Saved, Training. Help and Healing has its own entry under Site settings and pages."
+    label: Facts of Life
+    description: "The Facts of Life page. Each bullet becomes a card, and a link at the end of a bullet becomes its Source note. Lives Saved and Training are read from WordPress."
     folder: src/pages
-    create: true
+    create: false
     slug: "{{slug}}"
     fields:
       - { name: title, label: Title }
       - { name: description, label: "One-line summary", widget: text }
-      - { name: layout, label: Layout, widget: hidden, default: page.njk }
-      - { name: permalink, label: "Web address (e.g. /facts/)" }
-      - { name: hotlines, label: "Phone numbers shown large at the top", widget: list, required: false, fields: [{ name: label, label: Label }, { name: number, label: "Number as shown" }, { name: tel, label: "Number to dial (e.g. +18442894673)" }] }
+      - { name: layout, label: Layout, widget: hidden, default: facts.njk }
+      - { name: permalink, label: "Web address", widget: hidden }
       - { name: body, label: Page text, widget: markdown }

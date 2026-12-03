@@ -1,0 +1,28 @@
+---
+layout: base.njk
+title: Team updates
+description: "Monthly LIFE Runners team updates."
+permalink: /updates/
+---
+{% set latest = wp.updates[0] %}
+<header class="pagehead pagehead--tight">
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h1>Team updates</h1>
+  </div>
+</header>
+
+<section class="wrap latest" aria-labelledby="latest-h">
+  <a class="latest__card" href="{{ latest.path }}">
+    <span class="latest__when">Latest, <time datetime="{{ latest.date }}">{{ latest.date | longDate }}</time></span>
+    <h2 id="latest-h">{{ latest.title }}</h2>
+    <p>{{ latest.excerpt }}</p>
+    <span class="btn btn--white">Read the update<span class="chip" aria-hidden="true"></span></span>
+  </a>
+</section>
+
+<section class="wrap" id="all">
+  <h2 class="h2">{{ wp.updates | length }} updates since {{ (wp.updates | last).year }}</h2>
+  {% set list = wp.updates %}{% set one = "update" %}{% set many = "updates" %}{% set mode = "posts" %}{% set placeholder = "Search updates by keyword" %}
+  {% include "yearlist.njk" %}
+</section>

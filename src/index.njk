@@ -3,153 +3,171 @@ layout: base.njk
 title: LIFE Runners
 bodyClass: home
 ---
+{% from "ui.njk" import source %}
 {% set h = home %}
 <section class="hero">
-  <figure class="hero__photo">
-    <img src="{{ h.heroImage }}" srcset="{{ h.heroImage | replace('.webp','-1280.webp') }} 1280w, {{ h.heroImage }} 2560w" sizes="(max-width: 900px) 100vw, 58vw" alt="{{ h.heroImageAlt }}" width="2560" height="1610" fetchpriority="high">
-  </figure>
-  <div class="hero__words">
-    <p class="eyebrow eyebrow--light">{{ h.heroEyebrow }}</p>
-    <h1 class="jersey"><span class="jersey__big">{{ h.heroLine1 }}</span><span class="jersey__mid">{{ h.heroLine2 }}</span><span class="jersey__verse">{{ h.heroVerse }}</span></h1>
-    <p class="hero__text">{{ h.heroText }}</p>
-    <p class="hero__rule">{{ h.heroRule }}</p>
-    <div class="hero__cta"><a class="btn btn--white" href="/join/">Join the Team</a></div>
-  </div>
-</section>
-
-<nav class="start" aria-label="Start here">
-  <ol class="start__list">
-    <li><a href="/join/"><b>Join the Team</b><span>Wear your witness!</span></a></li>
-    <li><a href="{{ site.storeUrl }}" target="_blank" rel="noopener"><b>Get the jersey</b><span>Shirts, jackets, signs, and gear.</span></a></li>
-    <li><a href="/chapters/"><b>Start a chapter</b><span>Huddle with teammates.</span></a></li>
-    <li><a href="/relay/"><b>Relay with us</b><span>{{ relay.dates }}</span></a></li>
-    <li><a href="/give/"><b>Give</b><span>Support our life-saving team.</span></a></li>
-  </ol>
-</nav>
-
-<section class="one">
-  <div class="wrap one__in" data-reveal>
-    <p class="one__num">{{ h.statNumber }}</p>
-    <div>
-      <p class="one__text">{{ h.statText }}</p>
-      {% if h.statSource %}<p class="one__source">Source: <a href="{{ h.statSourceUrl }}" target="_blank" rel="noopener">{{ h.statSource }}</a></p>{% endif %}
-      <p class="one__note">{{ h.statNote }}</p>
+  <div class="hero__in">
+    <h1 class="lockup"><span class="lockup__1">{{ h.heroLine1 }}</span><span class="lockup__2">{{ h.heroLine2 }}</span><span class="lockup__3">{{ h.heroVerse }}</span></h1>
+    <div class="hero__words">
+      <p class="hero__tag">{{ h.heroEyebrow }}</p>
+      <p class="hero__text">{{ h.heroText }}</p>
+      <p class="hero__rule">{% for s in h.heroRule | sentences %}<span>{{ s }}</span> {% endfor %}</p>
+      <div class="hero__cta"><a class="btn btn--white" href="/join/">Join the Team<span class="chip" aria-hidden="true"></span></a></div>
     </div>
-    <div class="one__help">
-      <p><a href="/help/">{{ help.title }}</a><span>{{ help.lede | lastClause | safe }}</span></p>
-      <div class="one__tels">{% for t in help.hotlines | head(2) %}<a class="tel" href="tel:{{ t.tel }}">{% include "phone.njk" %}{{ t.number }}</a>{% endfor %}</div>
+  </div>
+  <div class="stage" data-film>
+    <div class="stage__clip">
+      <video class="stage__film" muted loop playsinline preload="none" poster="/images/hero-poster.webp" width="1920" height="1080" aria-label="{{ h.filmAlt }}">
+        <source media="(max-width: 700px)" src="/film/hero-480.mp4" type="video/mp4">
+        <source media="(max-width: 1500px)" src="/film/hero-720.mp4" type="video/mp4">
+        <source src="/film/hero-1080.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="stage__cap">
+      <p>{{ h.filmCaption }}</p>
+      <button type="button" class="stage__toggle" data-film-toggle hidden><i aria-hidden="true"></i><span>Pause film</span></button>
     </div>
   </div>
 </section>
 
-<section class="ways">
+<section class="team" aria-labelledby="mission-h">
   <div class="wrap">
-    <p class="eyebrow">Three ways to run with us</p>
-    <h2 class="h2">Running optional. Prayer required.</h2>
-    <ol class="course">
-      {% for w in h.ways %}
-      <li class="course__leg" data-reveal>
-        <span class="course__marker" aria-hidden="true"></span>
-        <h3>{{ w.title }}</h3>
-        <p>{{ w.text }}</p>
-        <a class="arrow" href="{{ w.link }}">{{ w.linkText }}</a>
-      </li>
-      {% endfor %}
-    </ol>
-  </div>
-</section>
-
-<section class="bibs" aria-label="Mission and team roster">
-  <div class="wrap">
-    <p class="eyebrow">Mission</p>
-    <h2 class="h2 bibs__mission">{{ site.mission }}</h2>
+    <div class="team__head">
+      <p class="eyebrow">Mission</p>
+      <h2 class="h2" id="mission-h">{{ site.mission }}</h2>
+    </div>
     <ul class="bibs__row">
-      {% for s in site.stats %}
+      {% for s in live.stats %}
       <li class="bib" data-reveal><span class="bib__label">{{ s.label }}</span><span class="bib__num">{{ s.number }}</span><span class="bib__foot">LIFE Runners</span></li>
       {% endfor %}
     </ul>
-    <p class="bibs__note">Teammates ages .1 to 101, from 12 in 2008. <a href="/about/#history">See the history</a>.</p>
+    <p class="team__note">Teammates ages .1 to 101, from 12 in 2008. <a href="/about/#history">See the history</a></p>
   </div>
 </section>
 
-<section class="relay-feature">
-  <div class="wrap relay-feature__in">
-    <div class="relay-feature__words" data-reveal>
-      <p class="eyebrow">{{ relay.dates }}</p>
-      <h2 class="h2">{{ relay.title }}</h2>
-      <p>{{ relay.intro }}</p>
-      <ul class="kickoffs">
-        {% for k in relay.kickoffs %}<li><b>{{ k.leg }}</b><span>{{ k.where }}</span><span>{{ k.when }}</span></li>{% endfor %}
-      </ul>
-      <a class="btn btn--blue" href="/relay/">See the course and steps</a>
-    </div>
-    <figure class="relay-feature__map" data-reveal>
-      <img src="{{ relay.map | replace('.webp','-1280.webp') }}" srcset="{{ relay.map | replace('.webp','-1280.webp') }} 1280w, {{ relay.map }} 2560w" sizes="(max-width: 900px) 100vw, 50vw" alt="{{ relay.mapAlt }}" width="2560" height="1192" loading="lazy">
-      <figcaption>{{ relay.miles }} miles, four routes, one cross.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="pope">
-  <div class="wrap pope__in">
-    <figure class="pope__photo" data-reveal><img src="{{ h.popeImage }}" alt="{{ h.popeImageAlt }}" width="1445" height="1280" loading="lazy"></figure>
-    <blockquote class="pope__quote" data-reveal>
-      <p>“{{ h.popeQuote }}”</p>
-      <footer>{{ h.popeCredit }}</footer>
-      <a class="arrow arrow--light" href="/leaders/#bishops">{{ leaders.bishopsCount }} bishops have the jacket</a>
-    </blockquote>
-  </div>
-</section>
-
-<section class="jersey-explained">
-  <div class="wrap jersey-explained__in">
-    <div data-reveal>
-      <p class="eyebrow">The jersey</p>
-      <h2 class="h2">The Trinity on the front, the message on the back.</h2>
-      <dl class="marks">
-        {% for j in about.jersey %}<div><dt>{{ j.mark }}</dt><dd>{{ j.text }}</dd></div>{% endfor %}
-      </dl>
-      <a class="arrow" href="{{ site.storeUrl }}" target="_blank" rel="noopener">Order shirts, jackets, and more</a>
-    </div>
-    <figure class="jersey-explained__img" data-reveal>{% include "jerseyback.njk" %}</figure>
-  </div>
-</section>
-
-<section class="chapters-teaser">
+<nav class="lanes" id="start" aria-labelledby="lanes-h">
   <div class="wrap">
-    <p class="eyebrow">Chapters</p>
-    <h2 class="h2">Huddle with teammates.</h2>
-    <div class="split">
-      <article class="split__card" data-reveal>
-        <img src="/images/school-chapter-flag-1280.webp" alt="Students in LIFE Runners shirts run behind a school flag" width="1280" height="998" loading="lazy">
-        <div><p class="split__count">{{ chapters.school.count }}</p><h3>{{ chapters.school.title }}</h3><p>On the 1st Wednesday of each month, students wear the shirt at school and huddle to pray the Creed.</p></div>
-      </article>
-      <article class="split__card" data-reveal>
-        <img src="/images/relay-legs.webp" alt="A LIFE Runners chapter running together through a park in blue shirts" width="1200" height="675" loading="lazy">
-        <div><p class="split__count">{{ chapters.city.count }}</p><h3>{{ chapters.city.title }}</h3><p>Five teammates and a leader make a chapter. Huddle at least six times a year in jerseys: a run or walk, prayer at an abortion facility, a race, a restaurant, an event.</p></div>
-      </article>
+    <h2 class="h2" id="lanes-h">Start here</h2>
+    <ol class="lanes__list">
+      <li><a href="/join/"><b>Join the Team</b><span>Wear your witness!</span><i class="chip" aria-hidden="true"></i></a></li>
+      <li><a href="/gear/"><b>Get the jersey</b><span>Shirts, jackets, signs, and gear.</span><i class="chip" aria-hidden="true"></i></a></li>
+      <li><a href="/chapters/"><b>Start a chapter</b><span>Huddle with teammates.</span><i class="chip" aria-hidden="true"></i></a></li>
+      <li><a href="/relay/"><b>Relay with us</b><span>{{ relay.dates }}</span><i class="chip" aria-hidden="true"></i></a></li>
+      <li><a href="/give/"><b>Give</b><span>Support our life-saving team.</span><i class="chip" aria-hidden="true"></i></a></li>
+    </ol>
+  </div>
+</nav>
+
+<section class="message" aria-label="Why we wear the message">
+  <div class="message__sheet">
+    <div class="message__in">
+      <p class="message__num">{{ h.statNumber }}</p>
+      <div class="message__body">
+        <p class="message__text">{{ h.statText }}</p>
+        {% if h.statSource %}{{ source(h.statSource, h.statSourceUrl, true) }}{% endif %}
+        <p class="message__note">{{ h.statNote }}</p>
+      </div>
     </div>
-    <a class="btn btn--blue" href="/chapters/">Start or join a chapter</a>
+    <div class="message__help">
+      <div>
+        <h3><a href="/help/">{{ help.title }}<i class="chip" aria-hidden="true"></i></a></h3>
+        <p>{{ help.lede | lastClause | safe }}</p>
+      </div>
+      <div class="message__tels">{% for t in help.hotlines | head(2) %}<a class="tel" href="tel:{{ t.tel }}">{% include "phone.njk" %}{{ t.number }}</a>{% endfor %}</div>
+    </div>
   </div>
 </section>
 
-<section class="voices">
+{% set w = h.ways %}
+<section class="scene scene--witness" aria-labelledby="witness-h">
   <div class="wrap">
-    <p class="eyebrow">Testimonials</p>
-    <ul class="voices__list">
-      {% for t in h.testimonials %}<li data-reveal><blockquote><p>“{{ t.quote }}”</p><footer><b>{{ t.name }}</b> {{ t.role }}</footer></blockquote></li>{% endfor %}
+    <header class="scene__head">
+      <h2 class="scene__h" id="witness-h">{{ w[0].title }}</h2>
+      <p class="scene__p">{{ w[0].text }}</p>
+    </header>
+    {% include "jersey.njk" %}
+    <div class="scene__cta"><a class="btn btn--blue" href="{{ w[0].link }}">{{ w[0].linkText }}<span class="chip" aria-hidden="true"></span></a><a class="arrow" href="/gear/">Order shirts, jackets, and more</a></div>
+  </div>
+</section>
+
+<section class="scene scene--relay" aria-labelledby="relay-h">
+  <div class="scene__sheet">
+    <div class="relaygrid">
+      <header class="relaygrid__head">
+        <h2 class="scene__h" id="relay-h">{{ w[1].title }}</h2>
+        <p class="scene__p">{{ w[1].text }}</p>
+      </header>
+      <div class="relaygrid__map">
+        {% include "crossmap.njk" %}
+        <p class="scene__cap"><b>{{ relay.miles }} miles, four routes, one cross.</b> A simple drawing of the course. <a href="/relay/">See the course map</a></p>
+      </div>
+      <div class="relaygrid__body">
+        <p class="scene__when"><b>{{ relay.title }}</b>{{ relay.dates }}</p>
+        <ol class="kick" data-kick>
+          {% for k in relay.kickoffs %}<li style="--i:{{ loop.index0 }}"><b>{{ k.leg }}</b><span>{{ k.where }}</span><span>{{ k.when }}</span></li>{% endfor %}
+        </ol>
+        <div class="scene__cta"><a class="btn btn--white" href="{{ w[1].link }}">{{ w[1].linkText }}<span class="chip" aria-hidden="true"></span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene scene--pray" aria-labelledby="pray-h">
+  <div class="wrap">
+    <div class="scene__cols scene__cols--photo">
+      <figure class="scene__photo"><img src="{{ w[2].image }}" alt="{{ w[2].imageAlt }}" width="1440" height="958" loading="lazy"></figure>
+      <div>
+        <h2 class="scene__h" id="pray-h">{{ w[2].title }}</h2>
+        <p class="scene__p">{{ w[2].text }}</p>
+        <blockquote class="scene__creed"><p>{{ creed.opening }}</p><footer>LIFE Runners Creed</footer></blockquote>
+        <div class="scene__cta"><a class="btn btn--blue" href="{{ w[2].link }}">{{ w[2].linkText }}<span class="chip" aria-hidden="true"></span></a></div>
+      </div>
+    </div>
+    <div class="huddle">
+      <h3 class="huddle__h">Huddle with teammates</h3>
+      <div class="huddle__cards">
+        <a class="huddle__card" href="/chapters/">
+          <img src="/images/school-chapter-flag-1280.webp" alt="Students in LIFE Runners shirts run behind a school flag" width="1280" height="998" loading="lazy">
+          <span class="huddle__count">{{ live.chapters.school }}</span>
+          <b>{{ chapters.school.title }}</b>
+          <span>On the 1st Wednesday of each month, students wear the shirt at school and huddle to pray the Creed.</span>
+        </a>
+        <a class="huddle__card" href="/chapters/">
+          <img src="/images/relay-legs.webp" alt="A LIFE Runners chapter running together through a park in blue shirts" width="1200" height="675" loading="lazy">
+          <span class="huddle__count">{{ live.chapters.city }}</span>
+          <b>{{ chapters.city.title }}</b>
+          <span>Five teammates and a leader make a chapter. Huddle at least six times a year in jerseys.</span>
+        </a>
+      </div>
+      <a class="arrow" href="/chapters/">Start or join a chapter</a>
+    </div>
+  </div>
+</section>
+
+<section class="said" aria-label="What people say">
+  <div class="wrap">
+    <div class="said__pope">
+      <figure><img src="{{ h.popeImage }}" alt="{{ h.popeImageAlt }}" width="1445" height="1280" loading="lazy"></figure>
+      <blockquote>
+        <p>“{{ h.popeQuote }}”</p>
+        <footer>{{ h.popeCredit }}</footer>
+        <a class="arrow" href="/leaders/#bishops">{{ live.bishops.count }} bishops have the jacket</a>
+      </blockquote>
+    </div>
+    <ul class="said__list">
+      {% for t in h.testimonials %}<li><blockquote><p>“{{ t.quote }}”</p><footer><b>{{ t.name }}</b>{{ t.role }}</footer></blockquote></li>{% endfor %}
     </ul>
   </div>
 </section>
 
-<section class="news">
+<section class="news" aria-labelledby="news-h">
   <div class="wrap">
-    <div class="news__head"><h2 class="h2">Team updates</h2><a class="arrow" href="{{ site.updatesUrl }}">All updates</a></div>
+    <div class="news__head"><h2 class="h2" id="news-h">Team updates</h2><a class="arrow" href="/updates/">All updates</a></div>
     <ul class="news__list">
-      {% for u in updates | head(3) %}
-      <li data-reveal><time datetime="{{ u.date }}">{{ u.date | longDate }}</time><h3><a href="{{ u.url }}">{{ u.title }}</a></h3><p>{{ u.excerpt }}</p></li>
+      {% for u in wp.updates | head(3) %}
+      <li><a href="{{ u.path }}"><time datetime="{{ u.date }}">{{ u.date | longDate }}</time><h3>{{ u.title }}</h3><p>{{ u.excerpt | cut(170) }}</p><i class="chip" aria-hidden="true"></i></a></li>
       {% endfor %}
     </ul>
-    <div class="news__dev"><p><b>Devotions.</b> Read LIFE Runners devotions online, or get the LIFE Runners Daily Devotions book.</p><a class="arrow" href="{{ site.devotionsUrl }}">Read devotions</a></div>
+    <div class="news__dev"><p><b>Devotions.</b> Read LIFE Runners devotions online, or get the LIFE Runners Daily Devotions book.</p><a class="arrow" href="/devotions/">Read devotions</a></div>
   </div>
 </section>

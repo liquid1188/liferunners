@@ -4,6 +4,7 @@ title: About
 description: "World's largest Pro-Life team, founded with prayers, devotions, and teamwork."
 permalink: /about/
 ---
+{% from "ui.njk" import source %}
 <header class="pagehead">
   <div class="wrap">
     <p class="eyebrow">About LIFE Runners</p>
@@ -24,44 +25,64 @@ permalink: /about/
 <section class="wrap twocol">
   <div class="prose">
     <h2>Why LIFE Runners?</h2>
-    <p class="big">{{ home.statNumber }} {{ home.statText }} <a class="srcnote" href="{{ home.statSourceUrl }}" target="_blank" rel="noopener">Source</a></p>
+    <p class="big">{{ home.statNumber }} {{ home.statText }}</p>
+    {{ source(home.statSource, home.statSourceUrl) }}
     <p>{{ about.why }}</p>
     <p>We unite for local <a href="/chapters/">chapter huddles</a> and the international <a href="/relay/">A-Cross America Relay for Pro-Life</a>.</p>
   </div>
   <figure class="framed"><img src="/images/students-relay-collage-1280.webp" alt="Students in blue LIFE Runners shirts running and wearing Relay medals" width="1280" height="1272" loading="lazy"></figure>
 </section>
 
-<section id="jersey" class="band band--blue">
-  <div class="wrap twocol twocol--flip">
-    <figure class="jersey-explained__img" data-reveal>{% include "jerseyback.njk" %}</figure>
-    <div>
-      <p class="eyebrow eyebrow--light">The jersey</p>
+{% include "messaging.njk" %}
+
+<section id="jersey" class="band band--paper">
+  <div class="wrap">
+    <header class="scene__head">
       <h2 class="h2">The Trinity on the front, the message on the back.</h2>
-      <dl class="marks marks--light">{% for j in about.jersey %}<div><dt>{{ j.mark }}</dt><dd>{{ j.text }}</dd></div>{% endfor %}</dl>
-      <a class="btn btn--white" href="{{ site.storeUrl }}" target="_blank" rel="noopener">Order here</a>
-    </div>
+      <div class="scene__cta scene__cta--tight"><a class="btn btn--blue" href="/gear/">Order here<span class="chip" aria-hidden="true"></span></a></div>
+    </header>
+    {% include "jersey.njk" %}
   </div>
 </section>
 
 <section id="history" class="wrap">
   <p class="eyebrow">History</p>
-  <h2 class="h2">From 12 teammates to {{ site.stats[0].number }}.</h2>
+  <h2 class="h2">From 12 teammates to {{ live.stats[0].number }}.</h2>
   <ol class="timeline">
-    {% for y in about.history %}<li data-reveal><span class="timeline__year">{{ y.year }}</span><p>{{ y.text }}</p></li>{% endfor %}
+    {% for y in live.history %}<li data-reveal><span class="timeline__year">{{ y.year }}</span><p>{{ y.html | safe }}</p></li>{% endfor %}
   </ol>
+  {% if live.historyPics | length %}
+  <div class="histpics">
+    <h3>The story in pictures</h3>
+    <ul>{% for p in live.historyPics %}<li><a href="{{ p.full }}" target="_blank" rel="noopener"><img src="{{ p.src }}" alt="LIFE Runners history in pictures, part {{ loop.index }} of {{ live.historyPics | length }}" loading="lazy"></a></li>{% endfor %}</ul>
+    <p class="muted">Milestones from 2006 to today. Select a picture to open it full size.</p>
+  </div>
+  {% endif %}
 </section>
 
 <section id="impact" class="band band--paper">
   <div class="wrap">
     <p class="eyebrow">Impact</p>
-    <h2 class="h2">{{ about.impactYear }}: millions of life-saving messages.</h2>
-    <ol class="impact">{% for i in about.impact %}<li>{{ i }}</li>{% endfor %}</ol>
+    <h2 class="h2">{{ live.impact.lead }}</h2>
+    <ol class="impact">{% for i in live.impact.items %}<li>{{ i | safe }}</li>{% endfor %}</ol>
+    <p class="about__more"><a class="arrow" href="/lives-saved/">Lives saved</a><a class="arrow" href="/heroes/">Pro-Life Heroes</a><a class="arrow" href="/africa/">2021 Africa Climb for Pro-Life</a><a class="arrow" href="/races/">Races</a></p>
   </div>
 </section>
 
+{% if live.patron.html %}
+<section id="patron" class="wrap twocol patronblock">
+  <div class="prose">
+    <p class="eyebrow">Patron</p>
+    <p>{{ live.patron.html | safe }}</p>
+    <p><a class="arrow" href="/stpio/">More about St. Padre Pio</a></p>
+  </div>
+  {% if live.patron.pic %}<figure class="smallpic"><a href="{{ live.patron.pic.full }}" target="_blank" rel="noopener"><img src="{{ live.patron.pic.src }}" alt="A runner at the finish of a mountain race sits on the rocks in fog, held up by two helpers" width="600" height="376" loading="lazy"></a></figure>{% endif %}
+</section>
+{% endif %}
+
 <section class="wrap roster">
   <p class="eyebrow">Roster</p>
-  <h2 class="h2">All 50 states and {{ site.stats[1].number }} nations.</h2>
-  <div class="roster__in"><p class="roster__list">{{ chapters.nations }}</p>
+  <h2 class="h2">All 50 states and {{ live.stats[1].number }} nations.</h2>
+  <div class="roster__in"><p class="roster__list">{{ live.nations }}</p>
   <figure class="framed"><img src="/images/liberia-chapter.webp" alt="LIFE Runners chapter in Monrovia, Liberia, waving in blue shirts" width="960" height="540" loading="lazy"><figcaption class="muted">Monrovia, Liberia, a champion chapter since 2018.</figcaption></figure></div>
 </section>
