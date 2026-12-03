@@ -1,4 +1,5 @@
-// One-time import of the race pages (2012 to 2024) from the current site.
+// One-time import of the race pages from the current site: the 12 on his Races page (2012 to 2024),
+// then five older pages that his Races page does not list (2008 to 2011 and the St. Pio Relay in Italy).
 // These pages are not in WordPress's feed, so they are copied once and then edited in the site editor.
 // Reads saved copies of the pages from a folder:  node scripts/import_races.mjs /path/to/saved/pages
 import fs from "node:fs";
@@ -17,7 +18,7 @@ for (const r of list) {
   const slug = r.href.replace(/\/$/, "").split("/").pop();
   const root = parse(fs.readFileSync(`${dir}/${slug}.html`, "utf8"));
   const title = plain(r.title);
-  out.push({ slug, title, year: Number((title.match(/\b(20\d\d)\b/) || [])[1]), image: r.img, body: clean(root.querySelector(".portfolio_single_text_holder").innerHTML) });
+  out.push({ slug, title, year: Number((title.match(/\b(20\d\d)\b/) || [])[1]) || 0, image: r.img, body: clean(root.querySelector(".portfolio_single_text_holder").innerHTML) });
 }
-fs.writeFileSync("src/_data/races.json", JSON.stringify({ note: "National race weekends, newest first. Copied once from the current site. Edit them in the site editor.", items: out }, null, 1) + "\n");
+fs.writeFileSync("src/_data/races.json", JSON.stringify({ note: "National race weekends, newest first. Copied once from the current site. Edit them in the site editor. A race with no cover picture is listed under the grid.", items: out }, null, 1) + "\n");
 console.log(out.map((o) => `${o.year} ${o.slug} ${o.body.length}`).join("\n"));

@@ -97,6 +97,7 @@ for path, name, box, maxw in photos:
 # 5. Race covers for the Races page (from the race pages on the current site)
 import json
 for r in json.load(open("src/_data/races.json"))["items"]:
+    if not r["image"]: continue          # the older race pages have no cover picture
     src = fetch(r["image"].split("/wp-content/uploads/")[1])
     im = Image.open(src).convert("RGB")
     w, h = im.size

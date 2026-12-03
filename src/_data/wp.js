@@ -33,17 +33,17 @@ async function build() {
   const idToSlug = Object.fromEntries(raw.pages.map((p) => [p.id, p.slug]));
 
   // Where each carried page lives
-  const carried = raw.pages.filter((p) => !skip.has(p.slug) && !REBUILT.has(p.slug) && PLACE[p.slug] !== null);
+  const carried = raw.pages.filter((p) => !skip.has(p.slug) && !REBUILT.has(p.slug) && PLACE[p.slug] !== null && !p.content.protected);
   const pathOf = (p) => PLACE[p.slug] || (p.parent && idToSlug[p.parent] ? `/${idToSlug[p.parent]}/${p.slug}/` : `/${p.slug}/`);
   const races = read("./races.json").items.map((r) => `/race/${r.slug}/`);
   const taken = new Set([...ROUTES, ...races, ...Object.keys(moved), ...Object.values(moved).map((v) => v.split("#")[0]), ...carried.map(pathOf)]);
   const postPath = {};
   for (const p of raw.posts) { const plainPath = `/${p.slug}/`; postPath[p.id] = taken.has(plainPath) ? `/${p.slug}-update/` : plainPath; }
   const known = new Set([...taken, ...Object.values(postPath)].map((s) => s.toLowerCase()));
-  const { clean } = makeCleaner({ moved, known });
+  const { clean, mapHref } = makeCleaner({ moved, known });
 
-  // Posts
-  const posts = raw.posts.map((p) => {
+  // Posts. A post that is password-protected in WordPress (board minutes, for one) stays there: the feed gives only its title, and it is not public.
+  const posts = raw.posts.filter((p) => !p.content.protected).map((p) => {
     const cats = p.categories.map((id) => catOf[id]);
     const kind = cats.includes("devotions") ? "devotion" : cats.includes("updates") ? "update" : cats.includes("podcast") ? "podcast" : cats.includes("admin") ? "admin" : "other";
     const title = plain(p.title.rendered);
@@ -69,6 +69,9 @@ async function build() {
   // Media and talks, read from the two long lists Pat keeps in WordPress (see lib/lists.js)
   const html = (slug) => (raw.pages.find((p) => p.slug === slug) || {}).content?.rendered || "";
   const { media, talks } = buildLists({ speakingHtml: html("speaking"), mediaHtml: html("media"), rules: read("./listrules.json") });
+  // A line that links to one of his own posts or pages opens that page on the new site
+  const here = (u) => { const m = u && mapHref(u); return m ? m.href : u; };
+  for (const i of [...media, ...talks]) { i.url = here(i.url); for (const l of i.more) l.url = here(l.url); }
 
   // Relay: dates and kickoffs as written on the Relay page in WordPress. Used only when every part is found.
   let relay = null;
@@ -120,6 +123,6 @@ async function build() {
   // Old addresses that now point somewhere else
   const stubs = Object.entries(moved).filter(([from]) => !ROUTES.includes(from)).map(([from, to]) => ({ from, to }));
 
-  return { fetched: raw.fetched, relay, posts, updates: of("update"), devotions: of("devotion"), podcasts: of("podcast"), pages, page, prayers, media, talks, stubs,
+  return { fetched: raw.fetched, relay, posts, updates: posts.filter((p) => p.kind === "update" || p.kind === "podcast"), devotions: of("devotion"), podcasts: of("podcast"), pages, page, prayers, media, talks, stubs,
     counts: { posts: posts.length, pages: pages.length, media: media.length, talks: talks.length } };
 }

@@ -12,12 +12,16 @@ permalink: /races/
   </div>
 </header>
 <section class="wrap racegrid">
-  {% for r in races.items %}
+  {% for r in races.items %}{% if r.image %}
   <a class="racecard" href="/race/{{ r.slug }}/">
     <span class="racecard__img"><img src="/images/race-{{ r.slug }}.webp" alt="" width="960" height="720" loading="lazy"></span>
     <span class="racecard__year">{{ r.year }}</span>
     <b>{{ r.title | replace(r.year + " ", "") }}</b>
     <i class="chip" aria-hidden="true"></i>
   </a>
-  {% endfor %}
+  {% endif %}{% endfor %}
+</section>
+<section class="wrap earlier">
+  <h2 class="h2">Earlier races and the Italy relay</h2>
+  <ul class="ways-list">{% for r in races.items %}{% if not r.image %}<li><a href="/race/{{ r.slug }}/">{{ r.title }}</a></li>{% endif %}{% endfor %}</ul>
 </section>

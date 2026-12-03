@@ -5,9 +5,33 @@
    "changed": "2026-11-30",
    "print": "82123c1a2c6a"
   },
+  "youthbootcamp": {
+   "changed": "2023-05-17",
+   "print": "da39a3ee5e6b"
+  },
+  "mflschedule": {
+   "changed": "2022-01-09",
+   "print": "109b13f9a4ba"
+  },
   "facts": {
    "changed": "2026-11-14",
    "print": "dc7e3c274b31"
+  },
+  "movie": {
+   "changed": "2019-07-16",
+   "print": "da39a3ee5e6b"
+  },
+  "unplanned": {
+   "changed": "2019-02-21",
+   "print": "da39a3ee5e6b"
+  },
+  "register": {
+   "changed": "2025-11-06",
+   "print": "da39a3ee5e6b"
+  },
+  "christmas-fundraiser-student-jerseys": {
+   "changed": "2018-12-20",
+   "print": "fd12c930233f"
   },
   "help": {
    "changed": "2025-11-14",
@@ -16,6 +40,14 @@
   "photos": {
    "changed": "2025-03-04",
    "print": "8371cd7e3274"
+  },
+  "philly-race-events": {
+   "changed": "2016-07-27",
+   "print": "da39a3ee5e6b"
+  },
+  "guest-author-form": {
+   "changed": "2016-08-01",
+   "print": "e66321ff4228"
   },
   "represent": {
    "changed": "2025-07-16",
@@ -32,6 +64,10 @@
   "join-now-2": {
    "changed": "2026-10-24",
    "print": "de30876263e2"
+  },
+  "upcoming-races": {
+   "changed": "2021-09-10",
+   "print": "c9b2f3a42161"
   },
   "chapters-2": {
    "changed": "2026-11-17",

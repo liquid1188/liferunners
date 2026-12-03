@@ -46,5 +46,15 @@
  "/cross-country-relay/": "/relay/",
  "/elite/": "/chapters/elite/",
  "/chapter/": "/chapters/",
- "/healing/": "/help/"
+ "/healing/": "/help/",
+ "/category/email/": "/updates/",
+ "/race/": "/races/",
+ "/st-pio-italy/": "/race/st-pio-italy/",
+ "/chicago/": "/race/2008-chicago-marathon/",
+ "/lasvegas/": "/race/2015-las-vegas-5k10khalffull-marathon/",
+ "/airforce/": "/race/2014-air-force-marathon-and-free-lr-5k/",
+ "/crazyhorse/": "/race/2013-crazy-horse-1k5khalffull-marathon/",
+ "/kansascity/": "/race/2011-kansas-city-1mi5khalffull-marathon-15-oct/",
+ "/siouxfalls/": "/race/2010-sioux-falls-halffull-marathon/",
+ "/twincities/": "/race/2009-twin-cities-marathon/"
 }

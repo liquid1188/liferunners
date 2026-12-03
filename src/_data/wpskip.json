@@ -1,46 +1,46 @@
 [
-  {
-    "slug": "board",
-    "why": "Empty page. The board is on the Leaders page."
-  },
-  {
-    "slug": "filter-example-page",
-    "why": "Test page with no content."
-  },
-  {
-    "slug": "upcoming-races",
-    "why": "Placeholder text and a list last updated in 2016. The race history is on the Races page."
-  },
-  {
-    "slug": "philly-race-events",
-    "why": "RSVP for a 2016 event. No content left."
-  },
-  {
-    "slug": "register",
-    "why": "Old banquet registration page. No content left."
-  },
-  {
-    "slug": "unplanned",
-    "why": "A 2019 movie night. No content left."
-  },
-  {
-    "slug": "movie",
-    "why": "A 2019 movie night. No content left."
-  },
-  {
-    "slug": "mflschedule",
-    "why": "Schedule for the 2022 March for Life."
-  },
-  {
-    "slug": "christmas-fundraiser-student-jerseys",
-    "why": "A 2018 campaign that ended Dec 20th, 2018."
-  },
-  {
-    "slug": "youthbootcamp",
-    "why": "A flyer for a June 3rd, 2023 event."
-  },
-  {
-    "slug": "guest-author-form",
-    "why": "Only a heading is left on this page. There is no form on it."
-  }
+ {
+  "slug": "board",
+  "why": "Password-protected in WordPress, so its contents are not public. It stays in WordPress."
+ },
+ {
+  "slug": "filter-example-page",
+  "why": "Password-protected in WordPress, so its contents are not public. It stays in WordPress."
+ },
+ {
+  "slug": "upcoming-races",
+  "why": "Filler text and a race list last updated for 2016 to 2019. Nothing links to it. The Races page has the history."
+ },
+ {
+  "slug": "philly-race-events",
+  "why": "RSVP page for a 2016 event. Nothing is left on it but its title."
+ },
+ {
+  "slug": "register",
+  "why": "The banquet sign-up page. Empty between banquets (last changed Nov 2025). It is not copied while it is empty; links to it go to WordPress, and the build raises a note when Pat fills it again."
+ },
+ {
+  "slug": "unplanned",
+  "why": "A March 2019 movie night. Nothing is left on it but its title."
+ },
+ {
+  "slug": "movie",
+  "why": "An August 2019 movie night. Nothing is left on it but its title."
+ },
+ {
+  "slug": "mflschedule",
+  "why": "The schedule for the March for Life on Jan 20 and 21, 2022. Nothing links to it."
+ },
+ {
+  "slug": "christmas-fundraiser-student-jerseys",
+  "why": "A matching-gift appeal that ended Dec 20th, 2018. Showing it now would read as a current offer."
+ },
+ {
+  "slug": "youthbootcamp",
+  "why": "A flyer for a June 3rd, 2023 event, with no text."
+ },
+ {
+  "slug": "guest-author-form",
+  "why": "Only its heading is left. There is no form on it. Author guidance is on the Devotion authors page."
+ }
 ]

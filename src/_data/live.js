@@ -109,6 +109,7 @@ async function build() {
       let more = html.slice(end + 5).trim(), flyer = null;
       const pic = more.match(/<p>\s*<a href="([^"]+)"[^>]*>\s*<img src="([^"]+)"[^>]*>\s*<\/a>\s*<\/p>/);
       if (pic) { flyer = { full: pic[1], src: pic[2] }; more = more.replace(pic[0], "").trim(); }
+      more = more.replace(/<p><strong>WHY (?:<em>)?LIFE RUNNERS(?:<\/em>)?\?[\s\S]*?<\/p>/i, "").trim();
       if (date && venue && labeled.length >= 3) {
         banquet = { title: b.title, year: (date.match(/\b20\d\d\b/) || [b.year])[0], date, venue,
           registration: reg ? strip(reg).replace(/\s+/g, " ").split(" ").map((w, i) => (/^[A-Z]{2,}$/.test(w) ? (i === 0 || /^(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|SEPT|OCT|NOV|DEC)/.test(w) ? w[0] + w.slice(1).toLowerCase() : w.toLowerCase()) : w)).join(" ") : "", registerUrl: reg ? ((reg.match(/href="([^"]+)"/) || [])[1] || "") : "",

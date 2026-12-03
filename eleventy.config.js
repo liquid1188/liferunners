@@ -31,6 +31,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("linkKind", (url, title, outlet) => {
     const u = (url || "").toLowerCase(), t = ((title || "") + " " + (outlet || "")).toLowerCase();
     if (!u) return { kind: "", verb: "" };
+    if (u.startsWith("/")) return { kind: "open", verb: "Open" };          // a page of this site
     const video = /youtu\.?be|vimeo\.com|rumble\.com|\.(mp4|mov|m4v)(\?|$)|facebook\.com\/.*(videos|watch)|fb\.watch|\/episodes\//.test(u);
     const audio = /soundcloud|spreaker|podbean|omny\.fm|podcasts\.apple|spotify\.com|anchor\.fm|iheart|blogtalkradio|relevantradio|saintjosephradio|realpresenceradio|bottradionetwork|haroldhendrick|ondemand\.ewtn|teleseminar|\.(mp3|m4a)(\?|$)/.test(u);
     if (video) return { kind: "video", verb: "Watch" };
