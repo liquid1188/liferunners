@@ -1,0 +1,27 @@
+{
+  "note": "Old liferunners.org page addresses and where they go on the new site. null = the old page is retired (stale event, empty page, or an old WordPress form); the link's words stay, the link goes. Audio files behind old attachment pages point to the file itself, which lives in R2.",
+  "map": {
+    "/fundraising/": "/give/",
+    "/donate/": "/give/",
+    "/donate-2/": "/give/",
+    "/giveform/": "/give/",
+    "/join-now-2/": "/join/",
+    "/register/": "/banquet/",
+    "/crazy-horse-race/": "/crazy-horse-races-cost-increase-june-1st-top-10/",
+    "/2023crazyhorse/": "/race/2023crazyhorse/",
+    "/st-pio-relay-for-pro-life-italy-june-16-20-2/": "/schedule-st-pio-relay/",
+    "/unplanned-promo-lr-intro/": "/videos/unplanned-promo-lr-intro/",
+    "/pat-castle-movie-scene-unplanned/": "/videos/pat-castle-movie-scene-unplanned/",
+    "/banquet-with-abby-johnson-benefit-for-schools-life-runners-chapters-22-feb-2019/": "/videos/banquet-with-abby-johnson-benefit-for-schools-life-runners-chapters-22-feb-2019/",
+    "/vote-for-christ-devotion/": "https://www.liferunners.org/wp-content/uploads/2022/10/Vote-for-Christ-devotion.m4a",
+    "/life-runners-usafa-talk-copy/": "https://www.liferunners.org/wp-content/uploads/2024/02/LIFE-Runners-USAFA-Talk-copy.m4a",
+    "/jacks-for-life-15-nov-2018/": "https://www.liferunners.org/wp-content/uploads/2018/11/Jacks-for-Life-15-Nov-2018.mp3",
+    "/difference-makers-life-runners/": "https://www.liferunners.org/wp-content/uploads/2021/05/Difference-Makers-Life-Runners.wav",
+    "/60-dr-pat-castle/": "https://www.liferunners.org/wp-content/uploads/2026/08/60-Dr-Pat-Castle.wav",
+    "/philly-race-events/": null,
+    "/movie/": null,
+    "/christmas-fundraiser-student-jerseys/": null,
+    "/index.php": null,
+    "/wp-admin/admin.php": null
+  }
+}

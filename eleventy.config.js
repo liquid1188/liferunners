@@ -230,14 +230,34 @@ export default function (eleventyConfig) {
       .replace(/<a\b[^>]*\bhref="(https?:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (all, h, inner) => (deadSet.has(unesc(h)) ? inner : all))
       .replace(/<img\b[^>]*\bsrc="(https?:\/\/[^"]+)"[^>]*>/g, (all, h) => (deadSet.has(unesc(h)) ? "" : all));
   });
-  // Pat's audio and video live in Cloudflare R2 (bucket liferunners-media), under the same paths they had on WordPress.
+  // Old liferunners.org page addresses (data/oldlinks.json): send each to its page on this site, or to the file itself.
+  // Runs before the media rewrite below, so a file target is then pointed at R2.
+  const oldPath = new URL("./data/oldlinks.json", import.meta.url);
+  const OLD = fs.existsSync(oldPath) ? JSON.parse(fs.readFileSync(oldPath, "utf8")).map : {};
+  const PFX = (process.env.PATH_PREFIX || "/").replace(/\/$/, "");
+  eleventyConfig.addTransform("oldLinks", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    // The relay registration system is its own app at relay.liferunners.org, not the old site. It stays; use its secure address.
+    content = content.replace(/https?:\/\/(?:www\.)?relay\.liferunners\.org\/registration\.php/g, "https://relay.liferunners.org/");
+    content = content.replace(/http:\/\/(?:www\.)?relay\.liferunners\.org/g, "https://relay.liferunners.org");
+    return content.replace(/<a\b([^>]*?)\bhref="https?:\/\/(?:www\.)?liferunners\.org(\/[^"?#]*)[^"]*"([^>]*)>([\s\S]*?)<\/a>/g, (all, pre, path, post, inner) => {
+      const p = path.endsWith("/") || /\.[a-z0-9]{2,5}$/i.test(path) ? path : path + "/";
+      if (!(p in OLD)) return all;
+      const to = OLD[p];
+      if (to === null) return inner;
+      const href = /^https?:/.test(to) ? to : PFX + to;
+      const attrs = (pre + post).replace(/\s*target="_blank"/, "").replace(/\s*rel="noopener"/, "");
+      return `<a${/^https?:/.test(to) ? pre + post : attrs} href="${href}">${inner}</a>`;
+    });
+  });
+  // Pat's photos, audio and video live in Cloudflare R2 (bucket liferunners-media), under the same paths they had on WordPress.
   // MEDIA_BASE is the bucket's test address until launch; then media.liferunners.org.
   const MEDIA_BASE = (process.env.MEDIA_BASE || "https://pub-1ee165a0f9bd41e89369715285f86a12.r2.dev").replace(/\/$/, "");
   const mediaPath = new URL("./data/r2media.json", import.meta.url);
   const inR2 = new Set(fs.existsSync(mediaPath) ? JSON.parse(fs.readFileSync(mediaPath, "utf8")) : []);
   eleventyConfig.addTransform("r2Media", function (content) {
     if (!(this.page.outputPath || "").endsWith(".html") || !inR2.size) return content;
-    return content.replace(/https?:\/\/(?:www\.)?liferunners\.org\/([^"'\s<>?#]+\.(?:mp4|mov|mp3|m4a))/gi, (all, path) => {
+    return content.replace(/https?:\/\/(?:www\.)?liferunners\.org\/([^"'\s<>?#]+\.(?:jpe?g|png|gif|webp|svg|mp4|mov|mp3|m4a|wav|pdf))/gi, (all, path) => {
       let key = path; try { key = decodeURIComponent(path); } catch {}
       return inR2.has(key) ? `${MEDIA_BASE}/${path}` : all;
     });
