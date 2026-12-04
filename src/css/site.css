@@ -1535,7 +1535,7 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
 .elitegear__pic{margin:0}.elitegear__pic img{width:100%;height:auto;display:block;border-radius:var(--r);box-shadow:var(--shadow);background:#fff}
 @media (max-width:860px){.elitegear{grid-template-columns:1fr}}
 .elitefoot{margin:clamp(2.5rem,5vw,4rem) auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:center;max-width:52rem}
-.elitefoot__pics{display:flex;gap:.9rem;align-items:flex-end}
+.elitefoot__pics{display:flex;gap:1.4rem;align-items:flex-end}
 .elitefoot__pics figure{margin:0}
 .elitefoot__pics img{display:block;height:min(300px,55vw);width:auto;border-radius:var(--r);box-shadow:var(--shadow)}
 @media (max-width:640px){.elitefoot{grid-template-columns:1fr}}
@@ -1561,7 +1561,7 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
 .venmo-btn{display:inline-flex;align-items:center;gap:.5rem;background:#008CFF;color:#fff;border-radius:var(--pill);padding:.7rem 1.2rem;font-weight:700;text-decoration:none;transition:background .15s}
 .venmo-btn:hover{background:#0074D4;color:#fff}
 .venmo-mark{width:68px;height:14px;flex:none;margin-top:2px}
-.giveform__hold{border:0;background:var(--paper)}
+.giveform__hold{border:0;background:none;padding:0}
 .impactline{line-height:1.6}
 /* Give: more ways, in even rows */
 .ways-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
@@ -1589,3 +1589,39 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
 .gf .gf__switch{display:flex;flex-direction:row;align-items:center;width:auto}
 .gf .gf__switch>span{display:inline-block;margin:0}
 .gf .gf__switch>span:last-child{font-size:1rem}
+.elitegear__pics{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.elitegear__pics figure{margin:0;background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:1rem}
+.elitegear__pics img{display:block;width:100%;max-width:400px;height:auto;margin:0 auto}
+.elitegear__pics figcaption{text-align:center;margin-top:.5rem;font-size:.9rem;color:var(--slate)}
+/* Header variety */
+/* Prayer Wall: the photo sits behind the words, darkened so the text reads */
+.pagehead--cover{position:relative;overflow:hidden;isolation:isolate}
+.pagehead--cover .pagehead__pic{position:absolute;inset:0;margin:0;z-index:-1}
+.pagehead--cover .pagehead__pic img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block}
+.pagehead--cover::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,22,58,.94) 0%,rgba(11,22,58,.86) 45%,rgba(11,22,58,.45) 100%)}
+.pagehead--cover>.wrap{max-width:var(--wrap)}
+.pagehead--cover .lede{max-width:40rem}
+@media (max-width:860px){.pagehead--cover::before{background:rgba(11,22,58,.84)}}
+/* Training: a wide band of runners under the words */
+.pagehead--band{padding-bottom:0;overflow:hidden}
+.pagehead--band .pagehead__pic{margin:clamp(1.75rem,4vw,2.75rem) 0 0}
+.pagehead--band .pagehead__pic img{display:block;width:100%;height:clamp(11rem,22vw,17rem);object-fit:cover;object-position:center 40%}
+/* Photos: a strip of team photos */
+.filmstrip{list-style:none;margin:clamp(1.75rem,4vw,2.5rem) 0 0;padding:0 var(--gut);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.75rem;max-width:calc(var(--wrap) + 6rem);margin-left:auto;margin-right:auto}
+.filmstrip li{border-radius:var(--r-s);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5}
+.filmstrip li:nth-child(even){transform:translateY(.9rem)}
+.filmstrip img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:860px){.filmstrip{grid-template-columns:repeat(3,minmax(0,1fr))}.filmstrip li:nth-child(n+4){display:none}}
+/* Contact: ways to reach the team */
+.contacthead{align-items:end;margin-top:.4rem}
+.reach{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.reach li{background:#fff;border-radius:var(--r-s);padding:.75rem 1rem;display:grid;gap:.15rem}
+.reach li>span:first-child{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);font-weight:700}
+.reach a,.reach b{font-weight:700;color:var(--navy)}
+.reach__social{display:flex;flex-wrap:wrap;gap:.25rem 1rem}
+/* Lives Saved: one teammate's words lead the page */
+.headquote{margin:0;border-left:4px solid var(--gold);padding:.2rem 0 .2rem 1.25rem}
+.headquote p{font:italic 500 clamp(1.35rem,2.6vw,2rem)/1.3 var(--pray,Georgia,serif);color:#fff;margin:0}
+.headquote footer{margin-top:.8rem;color:var(--gold);font-weight:600;font-size:.95rem}
+.pagehead--cover .pagehead__pic{z-index:-2}
+.elitegear__pics figure{display:flex;flex-direction:column;justify-content:center}

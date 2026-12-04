@@ -13,7 +13,6 @@ headAlt: "Students walking and running Relay legs in LIFE Runners shirts"
       <p class="deck">Thank you for your holy teamwork.</p>
       <p class="lede">{{ give.intro }}</p>
       <div class="hero__cta"><a class="btn btn--white" href="#give-online">Give online<span class="chip" aria-hidden="true"></span></a><a class="btn btn--line" href="#monthly">Monthly giving</a></div>
-      {% set trustLight = true %}{% include "trust.njk" %}{% set trustLight = false %}
     </div>
   </div>
   {% include "headpic.njk" %}
@@ -27,7 +26,6 @@ headAlt: "Students walking and running Relay legs in LIFE Runners shirts"
     <div class="giveform__frame"><iframe src="{{ site.giveFormUrl }}" title="Secure giving form" loading="lazy"></iframe></div>
     {% else %}
     <div class="giveform__hold">
-      <p>Give by card or bank account through LIFE Runners’ secure giving form, one time or monthly.</p>
       <a class="btn btn--blue" href="{{ site.giveUrl }}" target="_blank" rel="noopener">Give securely online<span class="chip chip--out" aria-hidden="true"></span></a>
     </div>
     {% endif %}

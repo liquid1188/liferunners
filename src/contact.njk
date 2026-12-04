@@ -3,15 +3,19 @@ layout: base.njk
 title: Contact
 description: "Contact LIFE Runners."
 permalink: /contact/
-headPic: school-chapter-flag.webp
-headAlt: "A school chapter with the LIFE Runners flag"
 ---
-<header class="pagehead pagehead--photo">
+<header class="pagehead">
   <div class="wrap">
     <h1>Contact</h1>
-    <p class="deck">Thank you for supporting our life-saving ministry.</p>
+    <div class="pagehead__in contacthead">
+      <p class="deck">Thank you for supporting our life-saving ministry.</p>
+      <ul class="reach">
+        <li><span>Email</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+        <li><span>Mail</span><b>LIFE Runners, {{ site.mailing }}</b></li>
+        <li><span>Follow</span><span class="reach__social">{% for so in site.social %}<a href="{{ so.url }}" target="_blank" rel="noopener">{{ so.label }}</a>{% endfor %}</span></li>
+      </ul>
+    </div>
   </div>
-  {% include "headpic.njk" %}
 </header>
 <section class="wrap twocol twocol--top">
   <form class="form" action="https://api.web3forms.com/submit" method="POST">

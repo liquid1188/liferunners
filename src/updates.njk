@@ -3,16 +3,13 @@ layout: base.njk
 title: Team updates
 description: "Monthly LIFE Runners team updates."
 permalink: /updates/
-headPic: team-meeting.webp
-headAlt: "A LIFE Runners team gathered together"
 ---
 {% set latest = wp.updates[0] %}
-<header class="pagehead pagehead--tight pagehead--photo">
+<header class="pagehead pagehead--tight">
   <div class="wrap">
     <p class="eyebrow">About</p>
     <h1>Team updates</h1>
   </div>
-  {% include "headpic.njk" %}
 </header>
 
 <section class="wrap latest" aria-labelledby="latest-h">

@@ -3,15 +3,15 @@ layout: base.njk
 title: "Lives Saved"
 description: "Examples of the ways lives are saved through witness, outreach, and teamwork."
 permalink: /lives-saved/
-headPic: march-signs.webp
-headAlt: "Teammates holding Pro-Life signs"
 ---
 {# The words on this page are read from the same page in WordPress. Edit it there and it changes here. #}
-<header class="pagehead pagehead--photo">
+<header class="pagehead pagehead--navy">
   <div class="wrap">
-    <h1>{{ title }}</h1>
+    <div class="pagehead__in">
+      <h1>{{ title }}</h1>
+      <blockquote class="headquote"><p>“The couple said no to abortion, a sacred life was saved, praise God!”</p><footer>Aqif Shahzad, LIFE Runners chapter leader, Pakistan</footer></blockquote>
+    </div>
   </div>
-  {% include "headpic.njk" %}
 </header>
 <article class="wrap wpc wpc--page">
 {{ wp.page["saves"].html | tidyheads | safe }}
