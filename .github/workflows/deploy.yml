@@ -1,12 +1,18 @@
 # Builds the site and publishes it to GitHub Pages:
 #   on every push to main (including every save from the site editor),
 #   every ten minutes if WordPress has something new (a post, a page edit, a prayer),
+#   by hand from the Actions tab (tick "Only rebuild if WordPress has something new" to run that same test),
 #   and once a day regardless (to pick up gear store, form, and Relay page changes).
 name: Build and deploy
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      check:
+        description: "Only rebuild if WordPress has something new (the same test the ten-minute check makes)"
+        type: boolean
+        default: false
   schedule:
     - cron: "*/10 * * * *"
     - cron: "23 9 * * *"
@@ -24,7 +30,7 @@ env:
 jobs:
   # On the ten-minute check: has anything in WordPress changed since the last build that went out?
   watch:
-    if: github.event_name == 'schedule' && github.event.schedule != '23 9 * * *'
+    if: (github.event_name == 'schedule' && github.event.schedule != '23 9 * * *') || (github.event_name == 'workflow_dispatch' && inputs.check)
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.decide.outputs.changed }}
