@@ -48,6 +48,56 @@ export default function (eleventyConfig) {
   // "TX" -> "Texas", so the chapter list reads plainly for visitors from other countries. Anything else is left as it is.
   const STATES = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "District of Columbia", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming", MEX: "Mexico" };
   eleventyConfig.addFilter("placeName", (p) => STATES[String(p || "").trim()] || p);
+  // Team growth chart. Reads "25,244 teammates" out of each history line, so the chart follows Pat's own list.
+  // The newest counter ("26,447", as of this year) is added as the last point when the list has no line for it yet.
+  eleventyConfig.addFilter("growthChart", (history, now, nowLabel) => {
+    const pts = [];
+    for (const y of history || []) {
+      const text = String(y.html || "").replace(/<[^>]+>/g, " ");
+      const m = /([\d,]+)\+?\s+teammates/i.exec(text), n = /in\s+([\d,]+)\s+(nations|states)/i.exec(text);
+      if (m && /^\d{4}$/.test(String(y.year))) pts.push({ year: +y.year, n: +m[1].replace(/,/g, ""), where: n ? `${n[1]} ${n[2].toLowerCase()}` : "" });
+    }
+    pts.sort((a, b) => a.year - b.year);
+    const cur = +String(now || "").replace(/,/g, ""), curYear = +((/\d{4}/.exec(nowLabel || "") || [])[0] || 0);
+    if (cur && curYear && pts.length && curYear > pts[pts.length - 1].year && cur >= pts[pts.length - 1].n) pts.push({ year: curYear, n: cur, where: "", now: true });
+    if (pts.length < 5) return "";
+    const W = 720, H = 300, L = 10, R = 10, T = 34, B = 30, x0 = pts[0].year, x1 = pts[pts.length - 1].year;
+    const top = Math.ceil(Math.max(...pts.map((p) => p.n)) / 10000) * 10000;
+    const X = (yr) => L + ((yr - x0) / (x1 - x0)) * (W - L - R), Y = (v) => T + (1 - v / top) * (H - T - B);
+    const f = (v) => v.toFixed(1), commas = (v) => v.toLocaleString("en-US");
+    const line = pts.map((p, i) => `${i ? "L" : "M"}${f(X(p.year))},${f(Y(p.n))}`).join("");
+    const area = `${line}L${f(X(x1))},${f(Y(0))}L${f(X(x0))},${f(Y(0))}Z`;
+    const grid = []; for (let v = 10000; v <= top; v += 10000) grid.push(`<line class="grow__grid" x1="${L}" x2="${W - R}" y1="${f(Y(v))}" y2="${f(Y(v))}"/><text class="grow__tick" x="${L}" y="${f(Y(v) - 6)}">${commas(v)}</text>`);
+    const years = pts.filter((p, i) => i === 0 || i === pts.length - 1 || (p.year % 4 === 0 && x1 - p.year >= 3 && p.year - x0 >= 3));
+    const xl = years.map((p) => `<text class="grow__tick" x="${f(X(p.year))}" y="${H - 8}" text-anchor="${p.year === x0 ? "start" : p.year === x1 ? "end" : "middle"}">${p.year}</text>`).join("");
+    const first = pts[0], last = pts[pts.length - 1];
+    const data = JSON.stringify(pts.map((p) => ({ y: p.year, n: commas(p.n), w: p.where, x: +f(X(p.year)), t: +f(Y(p.n)) }))).replace(/"/g, "&quot;");
+    return `<figure class="grow" data-grow="${data}">
+  <div class="grow__plot" tabindex="0" role="img" aria-label="Line chart of teammates by year, from ${commas(first.n)} in ${first.year} to ${commas(last.n)} in ${last.year}. The numbers for each year are in the list below.">
+    <svg viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false">
+      ${grid.join("")}
+      <line class="grow__base" x1="${L}" x2="${W - R}" y1="${f(Y(0))}" y2="${f(Y(0))}"/>
+      <path class="grow__area" d="${area}"/>
+      <path class="grow__line" d="${line}"/>
+      <line class="grow__cross" x1="0" x2="0" y1="${T - 10}" y2="${f(Y(0))}"/>
+      <circle class="grow__dot" cx="${f(X(first.year))}" cy="${f(Y(first.n))}" r="4.5"/>
+      <circle class="grow__dot" cx="${f(X(last.year))}" cy="${f(Y(last.n))}" r="5.5"/>
+      <circle class="grow__dot grow__dot--hover" cx="0" cy="0" r="5.5"/>
+      <text class="grow__label" x="${f(X(first.year) + 10)}" y="${f(Y(first.n) - 10)}">${commas(first.n)}</text>
+      <text class="grow__label grow__label--end" x="${f(X(last.year))}" y="${f(Y(last.n) - 14)}" text-anchor="end">${commas(last.n)}</text>
+      ${xl}
+    </svg>
+    <p class="grow__tip" hidden></p>
+  </div>
+  <figcaption>Teammates each year${last.now ? `, and ${commas(last.n)} today` : ""}. Touch or point at the line to read a year.</figcaption>
+</figure>`;
+  });
+  // The jerseys in the store catalog: how many, the lowest price, and which of Mens, Ladies, Youth carry one.
+  eleventyConfig.addFilter("jerseys", (products) => {
+    const j = (products || []).filter((p) => /jersey/i.test(p.name));
+    const cats = ["Mens", "Ladies", "Youth"].filter((c) => j.some((p) => (p.cats || []).includes(c)));
+    return { count: j.length, from: j.length ? Math.min(...j.map((p) => p.sale || p.price)) : 0, cats };
+  });
   // Newest first, by a date written like "4 Dec 2025". Items without a date keep their place at the end.
   eleventyConfig.addFilter("newest", (list) => {
     const when = (i) => Date.parse(String((i && i.date) || "").replace(/(\d+)(st|nd|rd|th)/, "$1")) || 0;
@@ -154,7 +204,12 @@ export default function (eleventyConfig) {
       if (!/\btarget=/.test(a)) a += ' target="_blank"';
       if (!/\brel=/.test(a)) a += ' rel="noopener"';
       const textOnly = !/<(?!\/?(?:no-break|em|strong|b|i)\b)/i.test(inner);
-      if (textOnly && inner.trim() && !/\bclass=/.test(a) && !inner.includes("\u2197")) a += ' class="out"';
+      if (textOnly && inner.trim() && !/\bclass=/.test(a) && !inner.includes("\u2197")) {
+        // The arrow is drawn after the last word and stays on the same line as it.
+        const end = /^([\s\S]*\s|)([^\s<>&]{1,18})(\s*)$/.exec(inner);
+        if (end) inner = `${end[1]}<span class="out__end">${end[2]}</span>${end[3]}`;
+        else a += ' class="out"';
+      }
       return `<a${a}>${inner}</a>`;
     });
     return content

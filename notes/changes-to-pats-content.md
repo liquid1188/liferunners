@@ -44,6 +44,15 @@ A running list for the email to Pat, so he is told every change to his content. 
 - Creed page. A quiet white header and a Print the Creed button.
 - Talks and Media lists. Filters for All, Video, Audio, and Articles.
 
+- About page. A chart of teammates by year sits above his history list. Every point is a number from that list, and the last point is his current counter.
+- Gear page. A block at the top for the jersey, with the number of styles and the lowest price read from his store, and Mens, Ladies, and Youth buttons that filter the list below.
+- Search. A new Search page, reached from the menu and the footer. It lists the site's own pages first, then team updates, then devotions.
+- Home. The two chapter cards no longer show 89 and 301. Those counts stay on the Chapters page, where he has them. The home page keeps his counter (389).
+- Chapters page. His opening sentence, "LIFE Runners has 383 chapters with 25,600+ teammates ages .1 to 101 in 4,061 cities across 53 nations", is not carried. The draft uses his home counters on Home and Join, and his list of nations is on the About page.
+- Menu. Dr. Pat stays in the top menu, as on his site.
+- Chapters page. A team finder now sits above the chapter list (built in Andrew's other chat the same evening). A visitor types a ZIP code or a city, or shares a location after a consent step, and sees the nearest chapters on a map. Each chapter is placed at its city, from the chapter names on his Join form. Six that are not a city sit at the middle of their state and are marked as a general area. The map picture comes from Esri.
+- Links to other sites. The small arrow after a link now stays on the same line as its last word.
+
 ## Questions for Pat
 
 - Which 24 hour numbers are current. The site lists 844-289-HOPE and 800-848-LOVE. The printed card lists 800-848-LOVE and 800-395-HELP.
@@ -52,9 +61,10 @@ A running list for the email to Pat, so he is told every change to his content. 
 - By-laws. They are public on his site but not linked from any page. Leave them unlinked, or link them.
 - Portraits for the bishops.
 - What goes on the banquet sign-up page when registration opens on Jan 1st.
-- Chapter count. His home counter says 389 chapters. His Chapters page says 301 city and 89 school, which is 390. Both show on the draft as he has them.
+- Chapter count. His site has three numbers. The home counter says 389 chapters. The headings on his Chapters page say 301 city and 89 school, which is 390. A sentence on that same page says 383. Which is current. The draft shows 389 on Home and 301 and 89 on Chapters, each where he has it, and leaves the 383 sentence off.
 - Pope Leo. How should the site describe his tie to LIFE Runners. The draft states only what happened and what he said.
-- Join form. The draft mirrors his form field by field. Would he want it shown in steps (your details, your jersey, your chapter).
+- Chapter map. Would he check where the chapters sit on the map. The Join form names each chapter but gives no address.
+- Join form. The draft mirrors his form field by field. Would he want it shown in three steps (your details, your jersey, your chapter). If yes, the steps are best set as page breaks in his WordPress form, so the site keeps following the form.
 - Privacy policy. His site has no privacy page. The Join form collects names, birthdates, and phone numbers, so the new site should link one.
 - Help page. Would he review the descriptions of the medical and referral resources.
 - A press kit and a current portrait for the Dr. Pat page, if he has them.

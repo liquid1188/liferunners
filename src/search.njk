@@ -1,0 +1,29 @@
+---
+layout: base.njk
+title: Search
+description: "Search LIFE Runners pages, devotions, team updates, talks, and media."
+permalink: /search/
+bodyClass: searchpage
+searchSkip: true
+---
+{# Pagefind indexes the finished site at the end of each build. /js/search.js draws the results:
+   the site's own pages first, then team updates, then devotions. This page itself stays out of the index. #}
+<div data-find data-base="{{ "/" | url }}">
+  <header class="pagehead pagehead--tight">
+    <div class="wrap">
+      <h1>Search</h1>
+      <form class="find__form" role="search">
+        <label class="ylist__q find__q"><span class="sr">Search the site</span><input type="search" name="q" data-find-q placeholder="Search the site" autocomplete="off" enterkeyhint="search"></label>
+      </form>
+      <p class="find__hint">Finds pages, team updates, and devotions.</p>
+    </div>
+  </header>
+
+  <section class="wrap find">
+    <p class="find__status" data-find-status role="status"></p>
+    <div data-find-out></div>
+    <noscript><p>Search needs JavaScript. The menu and the lists on the <a href="/updates/">Team updates</a> and <a href="/devotions/">Devotions</a> pages work without it.</p></noscript>
+  </section>
+</div>
+
+<script type="module" src="/js/search.js?v={{ buildId }}"></script>

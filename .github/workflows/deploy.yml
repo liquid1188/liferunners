@@ -82,6 +82,8 @@ jobs:
       - run: npx @11ty/eleventy
         env:
           PATH_PREFIX: /liferunners/
+      # Index the finished pages so the Search page can find them
+      - run: npx pagefind --site _site
       # If Pat edited a page that was rebuilt by hand, leave a note in the project (once per edit)
       - run: node scripts/wp_watch.mjs
         continue-on-error: true

@@ -157,6 +157,10 @@
     };
     cats.forEach(function (b) { b.addEventListener('click', function () { cat = b.dataset.cat; run(); }); });
     q.addEventListener('input', run); run();
+    /* The jersey block above the catalog: each button shows that group's jerseys in the list and moves down to it */
+    all('[data-jump-cat]').forEach(function (b) {
+      b.addEventListener('click', function () { cat = b.dataset.jumpCat; q.value = 'jersey'; run(); w.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
+    });
   });
 
   /* Forms that come from WordPress (Join, photos): show the right fields, check what is required, then send or explain */
@@ -203,6 +207,34 @@
   });
 
   /* Chapters: find one by state, city, or nation */
+  /* Growth chart: point at, touch, or arrow along the line to read a year */
+  all('[data-grow]').forEach(function (g) {
+    var pts; try { pts = JSON.parse(g.dataset.grow); } catch (e) { return; }
+    var plot = g.querySelector('.grow__plot'), svg = g.querySelector('svg'), tip = g.querySelector('.grow__tip'),
+      dot = g.querySelector('.grow__dot--hover'), cross = g.querySelector('.grow__cross'), W = svg.viewBox.baseVal.width, at = -1;
+    var show = function (i) {
+      at = Math.max(0, Math.min(pts.length - 1, i)); var p = pts[at], r = svg.getBoundingClientRect(), k = r.width / W;
+      dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.t); cross.setAttribute('x1', p.x); cross.setAttribute('x2', p.x);
+      tip.innerHTML = '<b>' + p.y + '</b>' + p.n + ' teammates' + (p.w ? ', ' + p.w : '');
+      tip.hidden = false; g.classList.add('is-on');
+      var half = tip.offsetWidth / 2, x = Math.max(half, Math.min(r.width - half, p.x * k));
+      tip.style.left = x + 'px'; tip.style.top = p.t * k + 'px';
+    };
+    var hide = function () { g.classList.remove('is-on'); tip.hidden = true; at = -1; };
+    var near = function (e) {
+      var r = svg.getBoundingClientRect(), x = ((e.touches ? e.touches[0].clientX : e.clientX) - r.left) / r.width * W, best = 0;
+      pts.forEach(function (p, i) { if (Math.abs(p.x - x) < Math.abs(pts[best].x - x)) best = i; });
+      show(best);
+    };
+    plot.addEventListener('pointermove', near); plot.addEventListener('pointerdown', near);
+    plot.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hide(); });
+    plot.addEventListener('blur', hide);
+    plot.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); show(at < 0 ? pts.length - 1 : at + (e.key === 'ArrowRight' ? 1 : -1)); }
+      else if (e.key === 'Escape') hide();
+    });
+  });
+
   /* Print button (the Creed page) */
   all('[data-print]').forEach(function (b) { b.hidden = false; b.addEventListener('click', function () { window.print(); }); });
 

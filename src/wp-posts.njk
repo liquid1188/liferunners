@@ -9,6 +9,7 @@ bodyClass: postpage
 eleventyComputed:
   title: "{{ post.title | safe }}"
   description: "{{ post.excerpt | cut(155) | safe }}"
+  searchType: "{{ 'Devotions' if post.kind == 'devotion' else 'Team updates' }}"
 ---
 {# Every post in WordPress gets a page here at the same address it has always had. #}
 {% set home = { update: ["Team updates", "/updates/"], podcast: ["Team updates", "/updates/"], other: ["Team updates", "/updates/"], devotion: ["Devotions", "/devotions/"] }[post.kind] %}
@@ -17,7 +18,7 @@ eleventyComputed:
     <div class="wrap wrap--read">
       {% if home %}<p class="eyebrow"><a href="{{ home[1] }}">{{ home[0] }}</a></p>{% endif %}
       <h1 class="post__h">{{ post.title }}</h1>
-      <p class="post__meta"><time datetime="{{ post.date }}">{{ post.date | longDate }}</time></p>
+      <p class="post__meta"><time datetime="{{ post.date }}" data-pagefind-meta="date">{{ post.date | longDate }}</time></p>
     </div>
   </header>
   <div class="wrap wrap--read wpc">

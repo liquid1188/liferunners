@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if title and page.url != "/" %}{{ title }} · {% endif %}{{ site.name }}{% if page.url == "/" %} · {{ site.tagline }}{% endif %}</title>
-<meta name="description" content="{{ description or live.description }}">
+<meta name="description" content="{{ description or live.description }}"{% if description %} data-pagefind-meta="description[content]"{% endif %}>
 {% if site.setupMode %}<meta name="robots" content="noindex, nofollow">{% endif %}
 <meta property="og:title" content="{{ title or site.name }}">
 <meta property="og:description" content="{{ description or live.description }}">
@@ -47,6 +47,7 @@
           {% endif %}
         </li>
         {% endfor %}
+        <li class="nav__search{% if page.url == "/search/" %} is-here{% endif %}"><a href="/search/"><i aria-hidden="true"></i><span>Search</span></a></li>
       </ul>
       <div class="nav__cta">
         <a class="btn btn--ghost" href="/give/">Give</a>
@@ -57,7 +58,8 @@
   <i class="masthead__bar" aria-hidden="true"></i>
 </header>
 
-<main id="main">
+{# Search (Pagefind) reads only what is inside main. The search page and the thank-you page after joining stay out of it. #}
+<main id="main"{% if not (searchSkip or page.url == "/join/welcome/") %} data-pagefind-body data-pagefind-filter="Type:{{ searchType or "Pages" }}"{% endif %}>
 {{ content | safe }}
 </main>
 

@@ -157,6 +157,10 @@
   {
    "label": "Contact",
    "url": "/contact/"
+  },
+  {
+   "label": "Search",
+   "url": "/search/"
   }
  ]
 }

@@ -16,7 +16,21 @@ permalink: /gear/
 </header>
 
 {% if gear.products | length %}
-<section class="wrap shop" data-shop>
+{% set jerseys = gear.products | jerseys %}
+{% if jerseys.count %}
+<section class="wrap flagship" aria-labelledby="flag-h">
+  <figure class="flagship__pic"><img src="/images/jersey-pair-1200.webp" srcset="/images/jersey-pair-1200.webp 1200w, /images/jersey-pair.webp 2474w" sizes="(max-width: 900px) 92vw, 46vw" alt="Front and back of the blue LIFE Runners jersey. The back reads REMEMBER The Unborn, Jer 1:5, liferunners.org." width="2474" height="1422"></figure>
+  <div>
+    <h2 class="h2" id="flag-h">The jersey</h2>
+    <p class="flagship__line">{{ jerseys.count }} styles, from ${{ jerseys.from }}.</p>
+    <div class="flagship__cta" data-shop-jump>
+      {% for c in jerseys.cats %}<button type="button" class="btn btn--blue" data-jump-cat="{{ c }}">{{ c }}<span class="chip" aria-hidden="true"></span></button>{% endfor %}
+    </div>
+    <p class="muted">These show the jerseys in the list below. <a href="/about/#jersey">What the jersey means</a></p>
+  </div>
+</section>
+{% endif %}
+<section class="wrap shop" id="shop" data-shop>
   <div class="shop__tools">
     <div class="shop__cats" role="group" aria-label="Kind of gear">
       <button type="button" class="is-on" data-cat="" aria-pressed="true">All <small>{{ gear.products | length }}</small></button>
@@ -35,7 +49,7 @@ permalink: /gear/
     {% endfor %}
   </ul>
   <p class="ylist__none" data-none hidden>No gear matches. Try a shorter word, or pick All.</p>
-  <p class="muted shop__note">Prices and products come straight from the LIFE Runners gear store. Ordering and checkout happen there.</p>
+  <p class="muted shop__note">Prices and products come straight from the LIFE Runners gear store. Each Order button opens that item in the store, in a new tab, where you check out.</p>
 </section>
 {% else %}
 <section class="wrap"><p class="big">The gear list could not be loaded just now. <a href="{{ gear.store }}" target="_blank" rel="noopener">Open the gear store</a></p></section>

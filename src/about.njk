@@ -48,6 +48,7 @@ permalink: /about/
 <section id="history" class="wrap">
   <p class="eyebrow">History</p>
   <h2 class="h2">From 12 teammates to {{ live.stats[0].number }}.</h2>
+  {{ live.history | growthChart(live.stats[0].number, live.statsAsOf) | safe }}
   <ol class="timeline">
     {% for y in live.history %}<li><span class="timeline__year">{{ y.year }}</span><p>{{ y.html | safe }}</p></li>{% endfor %}
   </ol>

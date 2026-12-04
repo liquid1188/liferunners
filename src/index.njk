@@ -25,7 +25,7 @@ bodyClass: home
     </div>
   </div>
   <div class="hero__in">
-    <h1 class="lockup"><span class="lockup__1">{{ h.heroLine1 }}</span><span class="lockup__2">{{ h.heroLine2 }}</span><span class="lockup__3">{{ h.heroVerse }}</span></h1>
+    <h1 class="lockup" data-pagefind-meta="title:LIFE Runners home page"><span class="lockup__1">{{ h.heroLine1 }}</span> <span class="lockup__2">{{ h.heroLine2 }}</span> <span class="lockup__3">{{ h.heroVerse }}</span></h1>
     <div class="hero__words">
       <p class="hero__tag">{{ h.heroEyebrow }}</p>
       <p class="hero__text">{{ h.heroText }}</p>
@@ -142,18 +142,17 @@ bodyClass: home
         <div class="scene__cta"><a class="btn btn--blue" href="{{ w[2].link }}">{{ w[2].linkText }}<span class="chip" aria-hidden="true"></span></a></div>
       </div>
     </div>
+    {# The chapter counts are on the Chapters page, where Pat has them. Here the team counter above is the one number. #}
     <div class="huddle">
       <h3 class="huddle__h">Huddle with teammates</h3>
       <div class="huddle__cards">
         <a class="huddle__card" href="/chapters/#school">
           <img src="/images/school-chapter-flag-1280.webp" alt="Students in LIFE Runners shirts run behind a school flag" width="1280" height="998" loading="lazy">
-          <span class="huddle__count">{{ live.chapters.school }}</span>
           <b>{{ chapters.school.title }}</b>
           <span>On the 1st Wednesday of each month, students wear the shirt at school and huddle to pray the Creed.</span>
         </a>
         <a class="huddle__card" href="/chapters/#city">
           <img src="/images/relay-legs.webp" alt="A LIFE Runners chapter running together through a park in blue shirts" width="1200" height="675" loading="lazy">
-          <span class="huddle__count">{{ live.chapters.city }}</span>
           <b>{{ chapters.city.title }}</b>
           <span>Five teammates and a leader make a chapter. Huddle at least six times a year in jerseys.</span>
         </a>
