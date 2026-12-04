@@ -21,7 +21,6 @@
 <body class="{{ bodyClass }}">
 <a class="skip" href="#main">Skip to content</a>
 {% macro link(i, href) %}<a href="{{ href }}"{% if not i.url %} target="_blank" rel="noopener"{% endif %}>{{ i.label }}{% if not i.url %} <span class="ext" aria-hidden="true">↗</span>{% endif %}</a>{% endmacro %}
-{% if site.proposal %}<div class="proposal" role="note">{{ site.proposalText }}</div>{% endif %}
 <aside class="helpbar" aria-label="24 hour help">
   <div class="helpbar__in">
     <p><a class="helpbar__label" href="/help/"><i class="helpbar__dot" aria-hidden="true"></i>24 hour Help</a>{% for h in help.hotlines | head(2) %}<a class="helpbar__num" href="tel:{{ h.tel }}">{{ h.number }}</a>{% endfor %}</p>

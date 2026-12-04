@@ -135,7 +135,6 @@ a.out::after,.out__end::after{content:"\00a0\2197";display:inline-block;font-siz
 .src--inline[open]{display:block;margin:.5rem 0 0}
 
 /* Draft label */
-.proposal{background:var(--gold);color:var(--navy);font-size:.85rem;font-weight:600;text-align:center;padding:.45rem 1rem}
 
 /* Help bar: the 24 hour numbers, on every page */
 .helpbar{background:var(--navy);color:#fff;font-size:.95rem}
@@ -737,7 +736,7 @@ article.wrap.prose>*{max-width:46rem}
 .creed__print{margin:1.5rem 0 0}
 /* Printing the Creed page gives the Creed alone, in black on white */
 @media print{
-  .creedpage .proposal,.creedpage .helpbar,.creedpage .masthead,.creedpage .foot,.creedpage .onward,.creedpage main>section:not(.creed),.creedpage .pagehead .eyebrow,.creedpage .creed__print,.creedpage .creed__card{display:none!important}
+  .creedpage .helpbar,.creedpage .masthead,.creedpage .foot,.creedpage .onward,.creedpage main>section:not(.creed),.creedpage .pagehead .eyebrow,.creedpage .creed__print,.creedpage .creed__card{display:none!important}
   .creedpage .pagehead{background:none!important;margin:0;padding:0 0 .6rem;border-radius:0}
   .creedpage .pagehead h1{color:#000!important;font-size:30pt}
   .creedpage .pagehead .deck{color:#000!important;font-size:14pt}

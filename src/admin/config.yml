@@ -46,8 +46,6 @@ collections:
           - { name: storeUrl, label: "Gear store link" }
           - { name: social, label: Social links, widget: list, fields: [{ name: label, label: Name }, { name: url, label: Link }] }
           - { name: trust, label: Charity ratings, widget: list, fields: [{ name: label, label: Label }, { name: url, label: Link }] }
-          - { name: proposal, label: "Show the draft notice at the top", widget: boolean }
-          - { name: proposalText, label: Draft notice text }
           - { name: setupMode, label: "Hide from search engines (turn off at launch)", widget: boolean }
           - { name: web3formsKey, label: "Contact form key (Web3Forms)", required: false }
           - { name: wpBase, label: "WordPress address (where updates, devotions, and forms come from)" }

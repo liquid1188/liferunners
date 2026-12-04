@@ -29,7 +29,7 @@
       nav.style.setProperty('--top', mast.getBoundingClientRect().bottom + 'px');
       btn.setAttribute('aria-expanded', String(open)); d.body.classList.toggle('nav-open', open);
       /* While the menu is open, the page behind it is out of reach of the keyboard and screen readers */
-      all('main, .foot, .helpbar, .proposal').forEach(function (el) { el.inert = open; });
+      all('main, .foot, .helpbar').forEach(function (el) { el.inert = open; });
     };
     /* On phones and tablets each menu group opens and closes on a tap. The group you are in starts open. */
     var panel = matchMedia('(max-width: 1120px)');
