@@ -87,3 +87,24 @@ A running list for the email to Pat, so he is told every change to his content. 
 - Privacy policy. His site has no privacy page. The Join form collects names, birthdates, and phone numbers, so the new site should link one.
 - Help page. Would he review the descriptions of the medical and referral resources.
 - A press kit and a current portrait for the Dr. Pat page, if he has them.
+
+## 4 December 2026, evening
+
+- Old site links. Every photo, audio, and video file the site uses now comes from Cloudflare storage at its same path, not from the old WordPress site. Links to old pages go to the matching page on the new site. A few links to stale pages (a 2016 RSVP page, a 2019 movie night page, a 2018 Christmas appeal, old WordPress form previews) are no longer links. The words stay.
+- Devotions, team updates, and race pages. 1,086 links to sites or pages that no longer exist are no longer links, and pictures that no longer load are left out. Links that are only paywalled or blocked stay. Media and Dr. Pat lists are unchanged until he decides (26 dead links on Media, 3 on Dr. Pat).
+- Help page. Every resource link uses its secure https address.
+- Relay page. His course map now sits in the top section above the 5,124 miles. The drawn map lets a visitor select a city to read that leg. His separate Kickoffs and finish cards are now shown one at a time beside the map, with the same words.
+- Chapters page. The full chapter list folds open from one line. His annual criteria for champion chapters sit in a small card beside the champion lists. His Represent cards are titled "How chapters represent", and his Option 1, Option 2, and Scheduling tips sit under "A huddle run or walk".
+- Elite Chapter page. Rebuilt in the site's style with his words lightly edited for flow. His pace guidelines picture is typed out as two tables. His 10K times written as 30:00:00, 32:30:00 and so on are shown as 30:00, 32:30 (minutes). His singlet pictures are enlarged. The donate line now reads "Support the Elite Chapter" with a Give button and his mailing address.
+- Join form. His question "Partner with our life-saving ministry" (one answer, "Thank You!") is a switch that takes the person to the Give page after joining. The answer still goes to his form.
+- Give page. His ratings show four stars for Charity Navigator and a seal mark for GuideStar, until he sends the official badge images. His Venmo link is a Venmo button. "Contact us about memorial and matching gifts" is shortened to "Memorial and matching gifts".
+- Page headers. Join, Give, Media, Prayer Wall, Training, Photos, Contact, and Lives Saved have new header designs with his photos or words. Lives Saved opens with Aqif Shahzad's words from his page.
+- Contact page. The note that the form was not connected is gone. The Send button works once LIFE Runners has its own Web3Forms key.
+
+## Questions for Pat (added 4 December)
+
+- The official GuideStar (Candid) seal and Charity Navigator badge images, from his own accounts.
+- A free Web3Forms key for the Contact form.
+- His SiteGround login, or a call at launch, to move the domain to the new site with his email kept working.
+- Newer race or relay clips for the home page film.
+- The 26 dead links on the Media page and 3 on Dr. Pat. Keep them listed, or take them off.
