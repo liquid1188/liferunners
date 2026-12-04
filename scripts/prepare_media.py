@@ -28,25 +28,29 @@ def webp(im, name, q=86):
     im.save(f"{IMG}/{name}.webp", "WEBP", quality=q, method=6)
     print(name, im.size, os.path.getsize(f"{IMG}/{name}.webp") // 1024, "KB")
 
-# 1. Hero film: four shots from the three-minute 2019 relay finish film on Pat's site, no sound.
-#    Each shot: start, end, and where the square phone version is cut from the wide frame (pixels from the left).
-#    Order: teammates wave the relay in, the relay arrives under the banner, the message on a jersey, everyone walks on.
-#    The grain filter (hqdn3d) is there to keep the files small; the film plays behind a tint.
+# 1. Hero film: a loop of the liveliest shots from Pat's own footage, no sound (Dec 3, 2026 recut).
+#    Most shots come from the three-minute 2019 relay finish film; one is the Mercy High School chapter selfie.
+#    Each shot: source, start, end, and where the square phone version is cut from the wide frame (pixels from the left).
+#    Order: the team runs in under the banner, teens cheer, kids run the flag in, Dr. Pat speaks, a school chapter selfie,
+#    relay teams at the start, cheering, running feet, a huddle, flags behind the banner, a selfie with the bishop, a hug.
+#    The film loops; the grain filter (hqdn3d) keeps the files small; the film plays behind a tint.
 if want("film"):
-    long_film = fetch("videos/Relay-Finish-3-min.mp4")
-    shots = [(92.08, 96.17, 430), (125.21, 129.71, 560), (50.16, 52.79, 40), (69.75, 74.67, 130)]
+    relay = fetch("videos/Relay-Finish-3-min.mp4")
+    mercy = fetch("2021/08/Mercy-HS-chapter.mov")
+    shots = [(relay, 125.2, 129.6, 420), (relay, 148.6, 153.4, 420), (relay, 70.0, 74.4, 420), (relay, 13.3, 16.6, 516),
+             (mercy, 16.9, 20.2, 420), (relay, 46.2, 49.6, 420), (relay, 156.0, 158.6, 420), (relay, 81.3, 84.4, 420),
+             (relay, 101.3, 104.8, 420), (relay, 145.1, 147.6, 420), (relay, 66.2, 69.0, 420), (relay, 96.3, 99.0, 420)]
     fade = 0.4
-    # Each shot is its own input, so ffmpeg reads only those seconds instead of holding the whole film in memory.
     inputs = []
-    for a, b, x0 in shots: inputs += ["-ss", str(a), "-t", str(round(b - a, 3)), "-i", long_film]
+    for f, a, b, x0 in shots: inputs += ["-ss", str(a), "-t", str(round(b - a, 3)), "-i", f]
     def graph(shape):
         parts = []
-        for i, (a, b, x0) in enumerate(shots):
-            parts.append(f"[{i}:v]setpts=PTS-STARTPTS,fps=24,hqdn3d=2:1.5:5:5,{shape(x0)},format=yuv420p[s{i}]")
-        prev = "s0"; total = shots[0][1] - shots[0][0]
+        for i, (f, a, b, x0) in enumerate(shots):
+            parts.append(f"[{i}:v]setpts=PTS-STARTPTS,fps=24,hqdn3d=2:1.5:5:5,{shape(x0)},setsar=1,format=yuv420p[s{i}]")
+        prev = "s0"; total = shots[0][2] - shots[0][1]
         for i in range(1, len(shots)):
             parts.append(f"[{prev}][s{i}]xfade=transition=fade:duration={fade}:offset={round(total - fade, 3)}[x{i}]")
-            prev = f"x{i}"; total += (shots[i][1] - shots[i][0]) - fade
+            prev = f"x{i}"; total += (shots[i][2] - shots[i][1]) - fade
         return ";".join(parts), prev
     cuts = (("hero-1080", lambda x0: "scale=1920:1080:flags=lanczos", 32),
             ("hero-720", lambda x0: "scale=1280:720:flags=lanczos", 30),
@@ -58,20 +62,11 @@ if want("film"):
                         "-c:v", "libx264", "-preset", "slow", "-crf", str(crf), "-profile:v", "high", "-pix_fmt", "yuv420p",
                         "-threads", "2", "-movflags", "+faststart", out], check=True)
         print(out, os.path.getsize(out) // 1024, "KB")
-    # The still shown before the film plays is the film's own first frame, so nothing jumps when it starts.
-    poster = os.path.join(SRC, "hero-poster.png")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(shots[0][0]), "-i", long_film, "-frames:v", "1", poster], check=True)
-    p = Image.open(poster).convert("RGB")
-    webp(p, "hero-poster", 80)
-    x0 = shots[0][2]
-    webp(p.crop((x0, 0, x0 + 1080, 1080)), "hero-poster-sq", 80)
-    # The relay page shows the one-minute film with its own still.
-    film = fetch("2019/09/Relay-Finish-1-min.mp4")
-    still = os.path.join(SRC, "relay-finish-poster.png")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "30.0", "-i", film, "-frames:v", "1", still], check=True)
-    webp(Image.open(still).convert("RGB"), "relay-finish-poster", 80)
+    if ONLY == {"film"}: sys.exit()
 
 # 2. The real jersey, front and back, cut out from its white background.
+#    NOTE (Dec 3, 2026): the published jersey-pair images were then hand-edited so the two shirts no longer overlap
+#    (each hidden sleeve rebuilt by mirroring, shirts set apart). Rerunning this part brings the overlap back.
 if ONLY and "photos" not in ONLY: sys.exit(0)
 j = Image.open(fetch("2024/08/LR-jersey-high-res-scaled.jpg")).convert("RGB")
 r, g, b = j.split()

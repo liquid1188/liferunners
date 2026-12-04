@@ -1,9 +1,9 @@
 {
   "title": "Help and Healing",
-  "lede": "Get the information you need, 24 hours every day.",
+  "lede": "Get the information you need, 24 hours a day.",
   "hotlines": [
-    { "label": "24 hours every day", "number": "844-289-HOPE", "digits": "844-289-4673", "tel": "+18442894673" },
-    { "label": "24 hours every day", "number": "800-848-LOVE", "digits": "800-848-5683", "tel": "+18008485683" },
+    { "label": "Healing after abortion · call or text, 24 hours a day", "number": "844-289-HOPE", "digits": "844-289-4673", "tel": "+18442894673" },
+    { "label": "Pregnancy help · 24 hours a day", "number": "800-848-LOVE", "digits": "800-848-5683", "tel": "+18008485683" },
     { "label": "Abortion Pill Reversal", "number": "877-558-0333", "digits": "", "tel": "+18775580333" }
   ],
   "pregnancy": {
@@ -32,7 +32,7 @@
       "I was asking God how I could make it up to Him by witnessing for life and then I saw your shirt. That was the answer to my prayer."
     ],
     "items": [
-      { "name": "Support After Abortion", "url": "http://www.supportafterabortion.com", "phone": "", "tel": "" },
+      { "name": "Support After Abortion", "url": "https://supportafterabortion.com", "phone": "1-844-289-4673", "tel": "+18442894673" },
       { "name": "Elliot Institute", "url": "http://www.afterabortion.org/", "phone": "", "tel": "" },
       { "name": "Project Rachel National", "url": "http://www.noparh.org/", "phone": "1-800-593-2273", "tel": "+18005932273" },
       { "name": "Hope After Abortion", "url": "http://hopeafterabortion.com/", "phone": "1-888-456-4673", "tel": "+18884564673", "moreLabel": "Find Help", "moreUrl": "http://hopeafterabortion.com/?page_id=88" },

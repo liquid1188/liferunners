@@ -52,8 +52,8 @@ p{margin:0 0 1em;text-wrap:pretty}
 .h2{font-size:clamp(2.3rem,5vw,4rem);font-weight:800;line-height:.98}
 
 /* A small label with a course mark, used where a section needs a name */
-.eyebrow{font:600 1rem/1.2 var(--text);color:var(--slate);margin:0 0 .85rem}
-.eyebrow::before{content:"";display:inline-block;vertical-align:middle;width:1.5rem;height:3px;border-radius:2px;background:var(--route);margin:-.15em .6rem 0 0}
+.eyebrow{font:700 clamp(1.05rem,1.4vw,1.25rem)/1.2 var(--display);letter-spacing:.09em;text-transform:uppercase;color:var(--blue);margin:0 0 .9rem}
+.eyebrow::before{content:"";display:inline-block;vertical-align:middle;width:2rem;height:4px;border-radius:2px;background:var(--route);margin:-.15em .6rem 0 0}
 .eyebrow--light{color:#D3DCFF}
 .eyebrow--light::before{background:var(--gold)}
 
@@ -330,7 +330,7 @@ a.out::after,.out__end::after{content:"\00a0\2197";display:inline-block;font-siz
 /* One photograph edge to edge, with no frame */
 .bleed{margin:clamp(2.5rem,6vw,5rem) 0 0}
 .bleed img{width:100%;height:clamp(17rem,46vw,40rem);object-fit:cover;object-position:50% 30%}
-.bleed+.scene--relay{margin-top:0}
+.bleed+.scene--relay{margin-top:clamp(1.25rem,3vw,2.5rem)}
 
 /* Pope Leo and the bishops: a still, straight photograph and his words, with nothing around them */
 .recog{padding:clamp(1rem,3vw,2.5rem) 0 clamp(3.25rem,7vw,6rem)}
@@ -1414,3 +1414,9 @@ article.wrap.prose>*{max-width:46rem}
   .tf__search{flex-basis:100%}
 }
 .tf__map .leaflet-control-attribution{font-size:10px;line-height:1.3}
+
+/* Bulletin fill-in, outreach block on Chapters */
+mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px;font-weight:600}
+.small{font-size:.9rem}
+.outreach-block{margin-top:clamp(2rem,4vw,3rem);padding-top:clamp(1.5rem,3vw,2.25rem);border-top:1px solid var(--line)}
+.outreach-block>h3{font-size:clamp(1.6rem,2.6vw,2.1rem);margin-bottom:1rem}

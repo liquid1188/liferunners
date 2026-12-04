@@ -62,20 +62,7 @@
 {{ content | safe }}
 </main>
 
-{% set on = onward[page.url] %}
-{% if on %}
-<nav class="onward" aria-labelledby="onward-h">
-  <div class="wrap">
-    <h2 class="onward__h" id="onward-h">More pages</h2>
-    <ul>
-      {# Each card names the page it opens and says what is on it. The words come from the "whatis" data file. #}
-      {% for o in on %}{% if not (o.url == "/banquet/" and not banquet.show) %}
-      <li><a href="{{ o.url or site[o.site] }}"{% if not o.url %} target="_blank" rel="noopener"{% endif %}><b>{{ o.label }}</b>{% if whatis[o.url] %}<span class="onward__what">{{ whatis[o.url] }}</span>{% endif %}<span class="chip{% if not o.url %} chip--out{% endif %}" aria-hidden="true"></span></a></li>
-      {% endif %}{% endfor %}
-    </ul>
-  </div>
-</nav>
-{% endif %}
+
 
 <footer class="foot">
   {# The Help page leaves this invitation out. Someone there came for help, not to be asked to join or give. #}

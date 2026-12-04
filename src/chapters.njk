@@ -104,13 +104,34 @@ permalink: /chapters/
     <h2 class="h2">Run and walk tips for chapters</h2>
     {% if live.represent | length %}<ul class="repcards">{% for c in live.represent %}<li><h3>{{ c.title }}</h3><p>{{ c.html | safe }}</p>{% if c.link %}<a class="arrow" href="{{ c.link.href }}">{{ c.link.text }}</a>{% endif %}</li>{% endfor %}</ul>{% endif %}
     <div class="tips">{% for t in chapters.runTips %}<div><h3>{{ t.title }}</h3><p>{{ t.text }}</p></div>{% endfor %}</div>
+    <div class="outreach-block" id="outreach">
+      <h3>{{ help.outreach.title }}</h3>
+      <div class="outreach">
+        <div>
+          <h3>Audiences <small>({{ help.outreach.audiences | length }})</small></h3>
+          <ul class="plainlist">{% for a in help.outreach.audiences %}<li>{{ a }}</li>{% endfor %}</ul>
+        </div>
+        <div>
+          <h3>Roles <small>({{ help.outreach.roles | length }})</small></h3>
+          <ol class="numbered">{% for r in help.outreach.roles %}<li>{{ r }}</li>{% endfor %}</ol>
+        </div>
+        <div>
+          <h3>Outreach steps <small>({{ help.outreach.steps | length }})</small></h3>
+          <ol class="numbered">{% for s in help.outreach.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+        </div>
+      </div>
+      {% if live.outreachPic %}<figure class="outreach__pic"><a href="{{ live.outreachPic.full }}" target="_blank" rel="noopener"><img src="{{ live.outreachPic.src }}" alt="Most effective ways to reach mothers considering abortion, in six steps: pray, greet, active listening, everything is OK, healthy environment, resources and follow up" loading="lazy"></a><figcaption class="muted">Most effective ways to reach mothers considering abortion. Select the picture to open it full size.</figcaption></figure>{% endif %}
+      <p><a class="arrow" href="/help/">Help and Healing resources to share</a></p>
+    </div>
+
 
     <div class="twocol twocol--top">
       <div class="prose">
         <h3>Growing your chapter</h3>
         <p>{{ chapters.growing }}</p>
         <h3>Bulletin announcement</h3>
-        <p class="copyblock">{{ chapters.bulletin }}</p>
+        <p class="copyblock">{{ chapters.bulletin | escape | replace("[name, email]", '<mark class="fill">[your chapter leader’s name and email]</mark>') | safe }}</p>
+        <p class="muted small">Copy this into your parish bulletin and fill in the highlighted part.</p>
       </div>
       <div>
         <h3>Be-attitudes <span class="muted">(code of conduct)</span></h3>

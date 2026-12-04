@@ -23,18 +23,6 @@
     {
      "label": "Pro-Life Heroes",
      "url": "/heroes/"
-    },
-    {
-     "label": "Facts of Life",
-     "url": "/facts/"
-    },
-    {
-     "label": "Media",
-     "url": "/media/"
-    },
-    {
-     "label": "Team updates",
-     "url": "/updates/"
     }
    ]
   },
@@ -59,12 +47,12 @@
      "url": "/chapters/elite/"
     },
     {
-     "label": "Represent: tips and code",
-     "url": "/chapters/#represent"
-    },
-    {
      "label": "Training",
      "url": "/training/"
+    },
+    {
+     "label": "Facts of Life",
+     "url": "/facts/"
     }
    ]
   },
@@ -115,26 +103,26 @@
    ]
   },
   {
-   "label": "Dr. Pat",
-   "url": "/dr-pat/",
+   "label": "Media",
+   "url": "/media/",
    "children": [
     {
-     "label": "Invite Dr. Pat to speak",
-     "url": "/dr-pat/"
+     "label": "All media",
+     "url": "/media/"
+    },
+    {
+     "label": "Team updates",
+     "url": "/updates/"
     },
     {
      "label": "Watch Dr. Pat speak",
      "url": "/dr-pat/#watch"
     },
     {
-     "label": "Talks and events",
-     "url": "/dr-pat/#talks"
+     "label": "Invite Dr. Pat to speak",
+     "url": "/dr-pat/"
     }
    ]
-  },
-  {
-   "label": "Gear",
-   "url": "/gear/"
   },
   {
    "label": "Help",
