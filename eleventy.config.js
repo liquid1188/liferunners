@@ -230,6 +230,18 @@ export default function (eleventyConfig) {
       .replace(/<a\b[^>]*\bhref="(https?:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (all, h, inner) => (deadSet.has(unesc(h)) ? inner : all))
       .replace(/<img\b[^>]*\bsrc="(https?:\/\/[^"]+)"[^>]*>/g, (all, h) => (deadSet.has(unesc(h)) ? "" : all));
   });
+  // Pat's audio and video live in Cloudflare R2 (bucket liferunners-media), under the same paths they had on WordPress.
+  // MEDIA_BASE is the bucket's test address until launch; then media.liferunners.org.
+  const MEDIA_BASE = (process.env.MEDIA_BASE || "https://pub-1ee165a0f9bd41e89369715285f86a12.r2.dev").replace(/\/$/, "");
+  const mediaPath = new URL("./data/r2media.json", import.meta.url);
+  const inR2 = new Set(fs.existsSync(mediaPath) ? JSON.parse(fs.readFileSync(mediaPath, "utf8")) : []);
+  eleventyConfig.addTransform("r2Media", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html") || !inR2.size) return content;
+    return content.replace(/https?:\/\/(?:www\.)?liferunners\.org\/([^"'\s<>?#]+\.(?:mp4|mov|mp3|m4a))/gi, (all, path) => {
+      let key = path; try { key = decodeURIComponent(path); } catch {}
+      return inR2.has(key) ? `${MEDIA_BASE}/${path}` : all;
+    });
+  });
   eleventyConfig.addGlobalData("buildId", () => Date.now().toString(36));
 
   return {
