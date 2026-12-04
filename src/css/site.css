@@ -1625,3 +1625,6 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
 .headquote footer{margin-top:.8rem;color:var(--gold);font-weight:600;font-size:.95rem}
 .pagehead--cover .pagehead__pic{z-index:-2}
 .elitegear__pics figure{display:flex;flex-direction:column;justify-content:center}
+/* The scroll progress line stays under the menu's dropdowns */
+.masthead__bar{z-index:0}
+.has-sub .sub{z-index:10}
