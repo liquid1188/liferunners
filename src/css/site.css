@@ -830,16 +830,20 @@ article.wrap.prose>*{max-width:46rem}
 
 /* Media: featured */
 .featured{margin-bottom:clamp(2.5rem,5vw,4rem)}
-.featured__in{display:grid;grid-template-columns:7fr 5fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+/* The video and the list beside it end on the same line: the list rows are compact and share the height of the video column */
+.featured__in{display:grid;grid-template-columns:7fr 5fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:stretch}
 .featured__more{list-style:none;margin:clamp(1.5rem,3vw,2.25rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
-.featured__list{list-style:none;margin:0;padding:0;border-top:3px solid var(--navy)}
-.featured__list a{position:relative;display:block;padding:.85rem 3.2rem .9rem .6rem;margin:0 -.6rem;border-bottom:1px solid var(--line);border-radius:var(--r-s);text-decoration:none;color:var(--ink);transition:background .2s}
-.featured__list b{display:block;font:600 .92rem/1.2 var(--text);color:var(--slate)}
-.featured__list a>span:not(.chip){display:block;font:700 1.5rem/1.12 var(--display);color:var(--navy);margin:.15rem 0 .2rem;text-wrap:balance}
-.featured__list small{color:var(--slate);font-size:.9rem}
+.featured__list{list-style:none;margin:0;padding:0;border-top:3px solid var(--navy);display:flex;flex-direction:column}
+.featured__list li{flex:1 1 auto;display:flex}
+.featured__list a{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"outlet when" "title title";align-content:center;column-gap:.9rem;padding:.6rem 3.2rem .65rem .6rem;margin:0 -.6rem;border-bottom:1px solid var(--line);border-radius:var(--r-s);text-decoration:none;color:var(--ink);transition:background .2s}
+.featured__list b{grid-area:outlet;font:600 .88rem/1.25 var(--text);color:var(--slate)}
+.featured__list a>span:not(.chip){grid-area:title;font:700 1.32rem/1.12 var(--display);color:var(--navy);margin:.12rem 0 0;text-wrap:balance}
+.featured__list small{grid-area:when;color:var(--slate);font-size:.84rem;line-height:1.3;white-space:nowrap;text-align:right}
 .featured__list .chip{position:absolute;right:.6rem;top:50%;margin-top:-1.075rem;transform:scale(.85)}
 .featured__list a:hover{background:var(--sky)}
-@media (max-width:900px){.featured__in{grid-template-columns:minmax(0,1fr)}.featured__more{grid-template-columns:1fr}}
+/* Below this width the list would run past the video, so the list goes under it */
+@media (max-width:1140px){.featured__in{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.featured__more{grid-template-columns:1fr}}
 
 /* Lists by year (talks, media): search, a bar for each year, then every row */
 .ylist{margin-top:1.5rem}
@@ -994,6 +998,7 @@ article.wrap.prose>*{max-width:46rem}
 .dir__who{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem 1rem;min-width:0}
 .dir__who b{flex:1 0 100%;font:700 1.6rem/1.1 var(--display);color:var(--navy);text-wrap:balance}
 .dir__who a{font-size:.98rem;padding:.35rem 0}
+.dir__note{flex:1 0 100%;font-size:.9rem;color:var(--slate)}
 .dir__call{flex:none;display:inline-flex;align-items:center;gap:.55rem;background:var(--blue);color:#fff;text-decoration:none;font:700 1.35rem/1 var(--display);letter-spacing:.02em;padding:.85rem 1.2rem;border-radius:var(--pill);white-space:nowrap;transition:background .18s}
 .dir__call:hover{background:var(--blue-deep);color:#fff}
 @media (max-width:480px){.dir__row{flex-direction:column;align-items:stretch}.dir__call{justify-content:center}}
@@ -1077,6 +1082,9 @@ article.wrap.prose>*{max-width:46rem}
 .wpc>:first-child{margin-top:0}
 .wpc img{max-width:100%;height:auto;border-radius:var(--r);margin:.3rem 0}
 .wpc img.is-small{max-width:min(100%,20rem)}
+.wpc img.is-thumb{width:10rem}
+.wpc figure{margin:1.25rem 0}
+.wpc__gallery figure{margin:0}
 .wpc img.al-r{float:right;max-width:min(46%,22rem);margin:.3rem 0 1rem 1.5rem}
 .wpc img.al-l{float:left;max-width:min(46%,22rem);margin:.3rem 1.5rem 1rem 0}
 .wpc a>img{transition:transform .3s var(--ease),box-shadow .3s}
@@ -1319,6 +1327,13 @@ article.wrap.prose>*{max-width:46rem}
 .smallpic img{width:100%;height:auto;border-radius:var(--r);box-shadow:var(--shadow)}
 .patronblock{align-items:center}
 .patronblock .smallpic{justify-self:center;margin:0}
+/* The patron pictures: a small portrait of St. Padre Pio and the Pikes Peak photo, each with a caption */
+.patronpics{display:grid;grid-template-columns:19fr 37fr;gap:1rem;align-items:start;max-width:29rem;margin:1.4rem 0 0}
+.patronblock .patronpics{justify-self:center;margin:0;width:100%}
+.patronpics figure{margin:0}
+.patronpics img{display:block;width:100%;height:auto;border-radius:var(--r);box-shadow:var(--shadow)}
+.patronpics figcaption,.wpc figcaption{margin-top:.45rem;font-size:.85rem;line-height:1.35;color:var(--slate)}
+.patronpics+p{margin-top:1.1rem}
 .creed__card{margin-top:1.2rem;font-size:.95rem}
 .histpics{margin-top:clamp(2rem,4vw,3rem)}
 .histpics h3{font:700 1.5rem/1.1 var(--display);color:var(--navy);margin:0 0 1rem}

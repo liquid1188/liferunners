@@ -220,7 +220,7 @@ collections:
             widget: object
             fields:
               - { name: title, label: Heading }
-              - { name: items, label: Resources, widget: list, summary: "{{fields.name}} · {{fields.phone}}", fields: [{ name: name, label: Name }, { name: url, label: Website, required: false }, { name: phone, label: "Phone as shown", required: false }, { name: tel, label: "Number to dial (e.g. +18005504900)", required: false }] }
+              - { name: items, label: Resources, widget: list, summary: "{{fields.name}} · {{fields.phone}}", fields: [{ name: name, label: Name }, { name: url, label: Website, required: false }, { name: phone, label: "Phone as shown", required: false }, { name: tel, label: "Number to dial (e.g. +18005504900)", required: false }, { name: note, label: "Hours or a short note", required: false }, { name: moreLabel, label: "Second link, words", required: false }, { name: moreUrl, label: "Second link, address", required: false }] }
           - name: reversal
             label: "2. Abortion Pill Reversal"
             widget: object
@@ -235,7 +235,7 @@ collections:
             fields:
               - { name: title, label: Heading }
               - { name: testimonies, label: Testimonies, widget: list, field: { name: quote, label: Quote, widget: text } }
-              - { name: items, label: Resources, widget: list, summary: "{{fields.name}} · {{fields.phone}}", fields: [{ name: name, label: Name }, { name: url, label: Website, required: false }, { name: phone, label: "Phone as shown", required: false }, { name: tel, label: "Number to dial", required: false }, { name: moreLabel, label: "Second link, words", required: false }, { name: moreUrl, label: "Second link, address", required: false }] }
+              - { name: items, label: Resources, widget: list, summary: "{{fields.name}} · {{fields.phone}}", fields: [{ name: name, label: Name }, { name: url, label: Website, required: false }, { name: phone, label: "Phone as shown", required: false }, { name: tel, label: "Number to dial", required: false }, { name: note, label: "Hours or a short note", required: false }, { name: moreLabel, label: "Second link, words", required: false }, { name: moreUrl, label: "Second link, address", required: false }] }
           - name: adoption
             label: "4. Adoption help"
             widget: object

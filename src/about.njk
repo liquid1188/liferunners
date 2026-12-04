@@ -77,7 +77,7 @@ permalink: /about/
     <p>{{ live.patron.html | safe }}</p>
     <p><a class="arrow" href="/stpio/">More about St. Padre Pio</a></p>
   </div>
-  {% if live.patron.pic %}<figure class="smallpic"><a href="{{ live.patron.pic.full }}" target="_blank" rel="noopener"><img src="{{ live.patron.pic.src }}" alt="A runner at the finish of a mountain race sits on the rocks in fog, held up by two helpers" width="600" height="376" loading="lazy"></a></figure>{% endif %}
+  {% set patronPic = live.patron.pic %}{% include "patronpics.njk" %}
 </section>
 {% endif %}
 

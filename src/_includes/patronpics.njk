@@ -1,0 +1,8 @@
+{# Two of the pictures from his own site beside the patron paragraph: his portrait of St. Padre Pio (from his St. Pio page),
+   and the photo he sets beside this paragraph. Captions and alt text are in src/_data/pictures.json. #}
+{% if live.patron.portrait or patronPic %}
+<div class="patronpics">
+  {% if live.patron.portrait %}<figure class="patronpics__pio"><img src="{{ live.patron.portrait }}" alt="{{ pictures.Pio4.alt }}" width="325" height="450" loading="lazy"><figcaption>{{ pictures.Pio4.caption }}</figcaption></figure>{% endif %}
+  {% if patronPic %}<figure><a href="{{ patronPic.full }}" target="_blank" rel="noopener"><img src="{{ patronPic.src }}" alt="{{ pictures.p_pat_06.alt }}" width="600" height="376" loading="lazy"></a><figcaption>{{ pictures.p_pat_06.caption }}</figcaption></figure>{% endif %}
+</div>
+{% endif %}

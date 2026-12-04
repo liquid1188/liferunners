@@ -41,7 +41,7 @@ bodyClass: creedpage
       {% if live.creed.patronHtml %}<p>{{ live.creed.patronHtml | safe }}</p>{% else %}<p>{{ creed.patron }}</p>
       <p class="prayer">“{{ creed.pioPrayer }}”</p>
       <p><a href="{{ creed.pioVideo }}">Watch the story</a></p>{% endif %}
-      {% if live.creed.patronPic %}<figure class="smallpic"><a href="{{ live.creed.patronPic.full }}" target="_blank" rel="noopener"><img src="{{ live.creed.patronPic.src }}" alt="A runner at the finish of a mountain race sits on the rocks in fog, held up by two helpers" width="600" height="376" loading="lazy"></a></figure>{% endif %}
+      {% set patronPic = live.creed.patronPic %}{% include "patronpics.njk" %}
       <p><a class="arrow" href="/stpio/">More about St. Padre Pio</a></p>
     </div>
   </div>

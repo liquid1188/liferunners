@@ -14,8 +14,8 @@
       { "name": "Abortion Pill Reversal", "url": "https://abortionpillreversal.com/", "phone": "1-877-558-0333", "tel": "+18775580333" },
       { "name": "Catholic Charities Crisis Pregnancy", "url": "", "phone": "1-800-227-3002", "tel": "+18002273002" },
       { "name": "National Life Center", "url": "https://www.nationallifecenter.com/", "phone": "1-800-848-5683", "tel": "+18008485683" },
-      { "name": "American Pregnancy Association", "url": "https://americanpregnancy.org/", "phone": "", "tel": "" },
-      { "name": "Testimonies from women", "url": "https://www.standupgirl.com", "phone": "", "tel": "" }
+      { "name": "American Pregnancy Association", "url": "https://americanpregnancy.org/", "phone": "1-800-672-2296", "tel": "+18006722296", "note": "Weekdays, 7am to 7pm Central" },
+      { "name": "Testimonies from women", "url": "https://www.standupgirl.com", "phone": "", "tel": "", "moreLabel": "Contact form", "moreUrl": "https://standupgirl.com/contact/" }
     ]
   },
   "reversal": {

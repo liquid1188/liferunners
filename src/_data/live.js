@@ -130,7 +130,9 @@ async function build() {
   const teresa = (creedHtml.match(/<p>((?:(?!<\/p>)[\s\S])*Mother Teresa[\s\S]*?)<\/p>/) || [])[1];
   const aboutPatron = (aboutHtml.match(/<p>((?:(?!<\/p>)[\s\S])*patron saint[\s\S]*?)<\/p>/) || [])[1];
   const creed = { card: (creedHtml.match(/(LIFE Runners Creed Card image:\s*<a [\s\S]*?<\/a>)/) || [])[1] || "", patronHtml: creedPatron ? untilPic(creedPatron) : "", patronPic: picOf(creedPatron), peacePic: picOf(teresa) };
-  const patron = { html: aboutPatron ? untilPic(aboutPatron) : "", pic: picOf(aboutPatron) };
+  // His portrait of St. Padre Pio, from the top of his St. Pio page
+  const portrait = (cleanOf("stpio").match(/<img src="([^"]+)"[^>]*class="[^"]*is-thumb/) || [])[1] || "";
+  const patron = { html: aboutPatron ? untilPic(aboutPatron) : "", pic: picOf(aboutPatron), portrait };
   // Represent: the five short cards at the top of Pat's page (title in capitals, a line or two, one link)
   const sentence = (t) => { const s = t.toLowerCase().replace(/^./, (m) => m.toUpperCase()); return s.replace(/life runners/gi, "LIFE Runners").replace(/pro-life/gi, "Pro-Life"); };
   const represent = [];

@@ -59,8 +59,21 @@ A running list for the email to Pat, so he is told every change to his content. 
 - Chapters page. A team finder now sits above the chapter list (built in Andrew's other chat the same evening). A visitor types a ZIP code or a city, or shares a location after a consent step, and sees the nearest chapters on a map. Each chapter is placed at its city, from the chapter names on his Join form. Six that are not a city sit at the middle of their state and are marked as a general area. The map picture comes from Esri.
 - Links to other sites. The small arrow after a link now stays on the same line as its last word.
 
+## 4 December 2026
+
+- Jersey picture. His photo shows the front and back shirts overlapping. The draft sets them apart. The picture was rebuilt from his original so each shirt is whole, with no patch marks on the shoulders.
+- Patron sections on About and Creed. His small portrait of St. Padre Pio (from his St. Pio page) now sits beside the paragraph, with the caption "St. Padre Pio".
+- Pikes Peak photo. It now has a caption, "Dr. Pat at the 2006 Pikes Peak Ascent", on About, Creed, and the St. Pio page. His pages show it with no caption.
+- St. Pio page. His page shows a square crop of the portrait that cuts off the top of the head. The draft shows the whole portrait.
+- Media page. The five featured links beside the video are more compact, so the two columns end on the same line. Each still shows the outlet, the title, the date, and what it opens.
+- Help page. American Pregnancy Association now shows its helpline, 1-800-672-2296, weekdays 7am to 7pm Central, taken from its own site. His list has no number for it.
+- Help page. Testimonies from women (standupgirl.com) now has a link to that site's contact form. The site shows no phone number.
+
 ## Questions for Pat
 
+- Pikes Peak photo. Is that him in the photo beside the patron paragraph. The draft captions it "Dr. Pat at the 2006 Pikes Peak Ascent".
+- Catholic Charities Crisis Pregnancy. His list gives 1-800-227-3002 with no website. The number traces to Catholic Charities of South Jersey (Diocese of Camden). Its own site does not show the number today. Is it still the right number for a national list.
+- Elliot Institute. Its site shows no phone number, only a healing resources page and an email it says is not checked daily. The draft links the site and that page.
 - Which 24 hour numbers are current. The site lists 844-289-HOPE and 800-848-LOVE. The printed card lists 800-848-LOVE and 800-395-HELP.
 - The five reworded statistics above.
 - Which videos to feature.

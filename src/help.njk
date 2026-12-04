@@ -15,6 +15,7 @@ bodyClass: helppage
       <b>{{ r.name }}</b>
       {% if r.url %}<a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.url | host }} <span class="ext" aria-hidden="true">↗</span></a>{% endif %}
       {% if r.moreUrl %}<a href="{{ r.moreUrl }}" target="_blank" rel="noopener">{{ r.moreLabel }} <span class="ext" aria-hidden="true">↗</span></a>{% endif %}
+      {% if r.note %}<span class="dir__note">{{ r.note }}</span>{% endif %}
     </div>
     {% if r.tel %}<a class="dir__call" href="tel:{{ r.tel }}" aria-label="Call {{ r.name }}, {{ r.phone }}">{{ phone | safe }}{{ r.phone }}</a>{% endif %}
   </li>

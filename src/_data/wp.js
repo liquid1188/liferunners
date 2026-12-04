@@ -40,11 +40,12 @@ async function build() {
   const postPath = {};
   for (const p of raw.posts) { const plainPath = `/${p.slug}/`; postPath[p.id] = taken.has(plainPath) ? `/${p.slug}-update/` : plainPath; }
   const known = new Set([...taken, ...Object.values(postPath)].map((s) => s.toLowerCase()));
-  const { clean, mapHref } = makeCleaner({ moved, known });
+  const pics = read("./pictures.json");   // captions and notes for some of the pictures
+  const { clean, mapHref } = makeCleaner({ moved, known, pics });
   // Devotions and team updates: links and pictures that are gone for good are dropped (data/deadlinks.json, from scripts/check_links.py).
   const deadFile = new URL("../../data/deadlinks.json", import.meta.url);
   const dead = new Set(fs.existsSync(deadFile) ? JSON.parse(fs.readFileSync(deadFile, "utf8")).urls : []);
-  const { clean: cleanPost } = makeCleaner({ moved, known, dead });
+  const { clean: cleanPost } = makeCleaner({ moved, known, dead, pics });
 
   // Posts. A post that is password-protected in WordPress (board minutes, for one) stays there: the feed gives only its title, and it is not public.
   const posts = raw.posts.filter((p) => !p.content.protected).map((p) => {
