@@ -1628,3 +1628,7 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
 /* The scroll progress line stays under the menu's dropdowns */
 .masthead__bar{z-index:0}
 .has-sub .sub{z-index:10}
+/* Home map: each place opens its leg on the Relay page */
+.xmap__label--link{pointer-events:auto;text-decoration:none;cursor:pointer;transition:background .15s}
+.xmap__label--link:hover,.xmap__label--link:focus-visible{background:var(--route);color:#fff}
+.xmap__label--link:focus-visible{outline:3px solid var(--gold);outline-offset:2px}

@@ -15,7 +15,7 @@
     </svg>
     {% for k in relay.kickoffs %}{% set p = m.pts[k.leg | lower] %}
     {% if xmapPick %}<button type="button" class="xmap__label xmap__label--{{ k.leg | lower }}" data-pick="{{ k.leg | lower }}" aria-controls="leg-{{ k.leg | lower }}" style="left:{{ (p[0] / m.w * 100) | round(2) }}%;top:{{ (p[1] / m.h * 100) | round(2) }}%;--i:{{ loop.index0 }}"><b>{{ k.where }}</b><span>{{ k.when | lastPart }}</span></button>
-    {% else %}<p class="xmap__label xmap__label--{{ k.leg | lower }}" style="left:{{ (p[0] / m.w * 100) | round(2) }}%;top:{{ (p[1] / m.h * 100) | round(2) }}%;--i:{{ loop.index0 }}"><b>{{ k.where }}</b><span>{{ k.when | lastPart }}</span></p>{% endif %}
+    {% else %}<a class="xmap__label xmap__label--link xmap__label--{{ k.leg | lower }}" href="/relay/?leg={{ k.leg | lower }}#course" style="left:{{ (p[0] / m.w * 100) | round(2) }}%;top:{{ (p[1] / m.h * 100) | round(2) }}%;--i:{{ loop.index0 }}"><b>{{ k.where }}</b><span>{{ k.when | lastPart }}</span></a>{% endif %}
     {% endfor %}
   </div>
 </figure>

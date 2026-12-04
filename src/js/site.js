@@ -99,7 +99,8 @@
     };
     picks.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.pick); }); });
     scope.classList.add('is-pickable');
-    show(panels[0] && panels[0].dataset.leg);
+    var asked = (location.search.match(/[?&]leg=([a-z]+)/) || [])[1];
+    show(asked && box.querySelector('[data-leg="' + asked + '"]') ? asked : panels[0] && panels[0].dataset.leg);
   });
 
   /* Lists by year (talks, media): pick a year, search by keyword, or show only video, audio or articles */
