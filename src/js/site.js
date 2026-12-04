@@ -61,7 +61,7 @@
     var v = film.querySelector('video'), t = film.querySelector('[data-film-toggle]'), userPaused = false;
     if (!v) return;
     var saver = navigator.connection && navigator.connection.saveData;
-    var label = function () { if (!t) return; t.setAttribute('aria-pressed', String(v.paused)); t.querySelector('span').textContent = v.paused ? 'Play film' : 'Pause film'; };
+    var label = function () { if (!t) return; var say = v.paused ? 'Play film' : 'Pause film'; t.setAttribute('aria-pressed', String(v.paused)); t.querySelector('span').textContent = say; t.title = say; };
     if (t) {
       t.hidden = false;
       t.addEventListener('click', function () { if (v.paused) { userPaused = false; v.play().catch(noop); } else { userPaused = true; v.pause(); } });

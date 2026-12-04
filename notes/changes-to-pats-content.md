@@ -52,7 +52,7 @@ A running list for the email to Pat, so he is told every change to his content. 
 - Menu (changed in Andrew's other chat). The top menu is About, Chapters, Events, Faith, Media, and Help, with Search, Give, and Join beside it. His Dr. Pat pages now sit under Media as Watch Dr. Pat speak and Invite Dr. Pat to speak. Gear is in the footer list. On his site Dr. Pat and Gear are top menu items.
 - Help page (other chat). Each 24 hour number now says who it is for. 844-289-HOPE is healing after abortion, call or text. 800-848-LOVE is pregnancy help. "24 hours every day" now reads "24 hours a day". Support After Abortion now shows its phone number. The teammate outreach section moved from Help to the Chapters page.
 - Chapters page (other chat). The bulletin announcement highlights the part a chapter leader fills in.
-- Home (other chat). The film at the top is a new 36 second loop cut from his Relay footage. It has no pause button.
+- Home (other chat). The film at the top is a new 36 second loop cut from his Relay footage. It has a small round pause button in the lower corner.
 - Prayer Wall (other chat). The note saying the draft does not send prayers is gone.
 - The More pages cards at the foot of each page are gone (other chat).
 - Give page. His Venmo button is now on the draft as a Give with Venmo link beside the giving form. It was left off before. Every way to give on his page is now on the draft, each with his own link or address.
