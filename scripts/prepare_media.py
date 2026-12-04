@@ -1,5 +1,5 @@
 """Cut the hero film and prepare photos from the live liferunners.org.
-Needs ffmpeg and Pillow. Run from the project root: python3 scripts/prepare_media.py
+Needs ffmpeg, Pillow and numpy. Run from the project root: python3 scripts/prepare_media.py
 To redo one part only, name it: python3 scripts/prepare_media.py film
 Source files are cached in /tmp/lr-orig and are not part of the site."""
 import os, subprocess, sys, urllib.request
@@ -64,29 +64,83 @@ if want("film"):
         print(out, os.path.getsize(out) // 1024, "KB")
     if ONLY == {"film"}: sys.exit()
 
-# 2. The real jersey, front and back, cut out from its white background.
-#    NOTE (Dec 3, 2026): the published jersey-pair images were then hand-edited so the two shirts no longer overlap
-#    (each hidden sleeve rebuilt by mirroring, shirts set apart). Rerunning this part brings the overlap back.
+# 2. The real jersey, front and back, cut out from its white background and set apart.
+#    In Pat's photo the back shirt's picture lies over the front shirt's sleeve, and its own sleeve is cut off at the
+#    picture's edge. Each shirt gets its missing sleeve end from a mirror of its own other side. The outline of the cut
+#    side is the mirror of the whole side; inside it the original photo is kept wherever it shows (the chest and the
+#    print), so there is no patch edge. To redo this part alone: python3 scripts/prepare_media.py jersey
+def jersey_pair(gap=150):
+    import numpy as np
+    j = Image.open(fetch("2024/08/LR-jersey-high-res-scaled.jpg")).convert("RGB")
+    r, g, b = j.split()
+    low = ImageChops.darker(ImageChops.darker(r, g), b)            # min of the three channels
+    white = low.point(lambda v: 255 if v > 232 else 0)              # near-white pixels
+    W, H = white.size
+    for x in range(0, W, 16):
+        for y in (0, H - 1):
+            if white.getpixel((x, y)) == 255: ImageDraw.floodfill(white, (x, y), 128)
+    for y in range(0, H, 16):
+        for x in (0, W - 1):
+            if white.getpixel((x, y)) == 255: ImageDraw.floodfill(white, (x, y), 128)
+    A0 = np.asarray(white.point(lambda v: 0 if v == 128 else 255), dtype=np.float32) / 255.0
+    RGB = np.asarray(j, dtype=np.float32)
+    # the column where the back shirt's picture starts: the strongest upright edge between the two shirts
+    lum = RGB.mean(2)
+    x0 = 1150 + int(np.abs(np.diff(lum[260:560, 1150:1450], axis=1)).sum(0).argmax()) + 1
+
+    def blur(arr, sigma):
+        return np.asarray(Image.fromarray((arr * 255).round().astype(np.uint8)).filter(ImageFilter.GaussianBlur(sigma)), dtype=np.float32) / 255.0
+
+    def complete(rgb, a, cut_side):
+        if cut_side == "left": rgb, a = rgb[:, ::-1], a[:, ::-1]
+        h, w = a.shape
+        mids = []
+        for y in range(int(h * .62), int(h * .9), 6):               # middle of the torso
+            xs = np.nonzero(a[y] > .5)[0]
+            if len(xs) > 50: mids.append((xs[0] + xs[-1]) / 2)
+        c0 = float(np.median(mids))
+        half = int(np.ceil(max(c0, w - c0))) + 40
+        cw = 2 * half + 1                                           # odd width: the axis is the middle column
+        best = (-1, 0)
+        for d in range(-14, 15):                                    # the axis whose mirror agrees best with what still shows
+            off = int(round(half - c0)) + d
+            Al = np.zeros((h, cw), np.float32); Al[:, off:off + w] = a
+            win = (slice(None), slice(half + 60, off + w - 6))
+            Am = Al[:, ::-1]
+            score = np.minimum(Am[win], Al[win]).sum() / np.maximum(Am[win], Al[win]).sum()
+            if score > best[0]: best = (score, off)
+        off = best[1]
+        R = np.zeros((h, cw, 3), np.float32); Al = np.zeros((h, cw), np.float32)
+        R[:, off:off + w] = rgb; Al[:, off:off + w] = a
+        edge = off + w
+        Rm, Am = R[:, ::-1], Al[:, ::-1]
+        x = np.arange(cw)[None, :]
+        cutside = x > half
+        Af = np.where(cutside, Am, Al)                              # outline: original on the whole side, its mirror on the cut side
+        solid = blur((Al > .5).astype(np.float32), 22) > .985       # well inside what shows
+        zone = blur((solid & (x < edge - 70)).astype(np.float32), 16)   # and away from the cut: keep the original there
+        wo = np.where(cutside, zone * Al, 1.0)[..., None]
+        out = R * wo + Rm * (1 - wo)
+        if cut_side == "left": out, Af = out[:, ::-1], Af[:, ::-1]
+        xs = np.nonzero(Af.max(0) > .03)[0]
+        return out[:, xs[0]:xs[-1] + 1], Af[:, xs[0]:xs[-1] + 1]
+
+    front, fa = complete(RGB[:, :x0], A0[:, :x0], "right")
+    back, ba = complete(RGB[:, x0:], A0[:, x0:], "left")
+    Wn = front.shape[1] + gap + back.shape[1]
+    RGBn = np.zeros((H, Wn, 3), np.float32); An = np.zeros((H, Wn), np.float32)
+    RGBn[:, :front.shape[1]] = front; An[:, :front.shape[1]] = fa
+    RGBn[:, front.shape[1] + gap:] = back; An[:, front.shape[1] + gap:] = ba
+    alpha = Image.fromarray((An * 255).round().astype(np.uint8)).filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(1.1))
+    cut = Image.fromarray(RGBn.round().clip(0, 255).astype(np.uint8)).convert("RGBA"); cut.putalpha(alpha)
+    cut = cut.crop(alpha.point(lambda v: 255 if v > 8 else 0).getbbox())
+    cut.save(f"{IMG}/jersey-pair.webp", "WEBP", quality=90, method=6)
+    print("jersey-pair", cut.size, os.path.getsize(f"{IMG}/jersey-pair.webp") // 1024, "KB")
+    small = cut.resize((1200, round(cut.height * 1200 / cut.width)), Image.LANCZOS)
+    small.save(f"{IMG}/jersey-pair-1200.webp", "WEBP", quality=88, method=6)
+
+if want("jersey") or want("photos"): jersey_pair()
 if ONLY and "photos" not in ONLY: sys.exit(0)
-j = Image.open(fetch("2024/08/LR-jersey-high-res-scaled.jpg")).convert("RGB")
-r, g, b = j.split()
-low = ImageChops.darker(ImageChops.darker(r, g), b)            # min of the three channels
-white = low.point(lambda v: 255 if v > 232 else 0)              # near-white pixels
-W, H = white.size
-for x in range(0, W, 16):
-    for y in (0, H - 1):
-        if white.getpixel((x, y)) == 255: ImageDraw.floodfill(white, (x, y), 128)
-for y in range(0, H, 16):
-    for x in (0, W - 1):
-        if white.getpixel((x, y)) == 255: ImageDraw.floodfill(white, (x, y), 128)
-alpha = white.point(lambda v: 0 if v == 128 else 255)
-alpha = alpha.filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(1.1))
-cut = j.convert("RGBA"); cut.putalpha(alpha)
-cut = cut.crop(alpha.point(lambda v: 255 if v > 8 else 0).getbbox())
-cut.save(f"{IMG}/jersey-pair.webp", "WEBP", quality=90, method=6)
-print("jersey-pair", cut.size, os.path.getsize(f"{IMG}/jersey-pair.webp") // 1024, "KB")
-small = cut.resize((1200, round(cut.height * 1200 / cut.width)), Image.LANCZOS)
-small.save(f"{IMG}/jersey-pair-1200.webp", "WEBP", quality=88, method=6)
 
 # 3. Photos. (source path, name, crop box as fractions or None, max width)
 photos = [
