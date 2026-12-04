@@ -17,7 +17,14 @@ bodyClass: relay
       </div>
       <p class="relayhead__note">{{ relay.registerNote }} <a href="{{ relay.faqUrl }}" target="_blank" rel="noopener">Relay FAQs</a></p>
     </div>
-    <p class="relayhead__miles"><span>{{ relay.miles }}</span> miles</p>
+    <div class="relayhead__side">
+      <figure class="relayhead__map">
+        {% if relay.mapLive %}<img src="{{ relay.mapLive.src }}" srcset="{{ relay.mapLive.src }} 1024w, {{ relay.mapLive.full }} 2560w" sizes="(max-width: 860px) 100vw, 560px" alt="{{ relay.mapAlt }}">
+        {% else %}<img src="{{ relay.map | replace('.webp','-1280.webp') }}" srcset="{{ relay.map | replace('.webp','-1280.webp') }} 1280w, {{ relay.map }} 2560w" sizes="(max-width: 860px) 100vw, 560px" alt="{{ relay.mapAlt }}" width="2560" height="1192">{% endif %}
+        <figcaption>The full course: four arms that meet at Benedictine College in Atchison, Kansas.</figcaption>
+      </figure>
+      <p class="relayhead__miles"><span>{{ relay.miles }}</span> miles</p>
+    </div>
   </div>
 </header>
 
@@ -29,46 +36,33 @@ bodyClass: relay
         <p class="scene__p">{{ relay.course }}</p>
       </header>
       <div class="relaygrid__map">
-        {% include "crossmap.njk" %}
+        {% set xmapPick = true %}{% include "crossmap.njk" %}
       </div>
       <div class="relaygrid__body">
-        <ol class="kick kick--dark" data-kick>
-          {% for k in relay.kickoffs %}<li style="--i:{{ loop.index0 }}"><b>{{ k.leg }}</b><span>{{ k.where }}</span><span>{{ k.when }}</span></li>{% endfor %}
+        <p class="pickhint">Select a city on the map or below to see its leg.</p>
+        <ol class="kick kick--dark kick--pick" data-kick>
+          {% for k in relay.kickoffs %}<li style="--i:{{ loop.index0 }}"><button type="button" data-pick="{{ k.leg | lower }}" aria-controls="leg-{{ k.leg | lower }}"><b>{{ k.leg }}</b><span>{{ k.where }}</span><span>{{ k.when }}</span></button></li>{% endfor %}
         </ol>
+        <div class="legpanels" aria-live="polite">
+          {% for k in relay.kickoffs %}
+          <article class="legpanel legpanel--{{ k.leg | lower }}" id="leg-{{ k.leg | lower }}" data-leg="{{ k.leg | lower }}">
+            <p class="legs__tag">{{ k.leg }}</p>
+            <h3>{{ k.where }}</h3>
+            <p class="legs__when">{{ k.when }}</p>
+            <p>{{ k.text }}</p>
+          </article>
+          {% endfor %}
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="wrap mapblock">
-  <figure>
-    {% if relay.mapLive %}<a href="{{ relay.mapLive.full }}" target="_blank" rel="noopener"><img src="{{ relay.mapLive.src }}" srcset="{{ relay.mapLive.src }} 1024w, {{ relay.mapLive.full }} 2560w" sizes="(max-width: 1240px) 100vw, 1200px" alt="{{ relay.mapAlt }}" loading="lazy"></a>
-    {% else %}<img src="{{ relay.map | replace('.webp','-1280.webp') }}" srcset="{{ relay.map | replace('.webp','-1280.webp') }} 1280w, {{ relay.map }} 2560w" sizes="(max-width: 1240px) 100vw, 1200px" alt="{{ relay.mapAlt }}" width="2560" height="1192" loading="lazy">{% endif %}
-    <figcaption><b>The course map.</b> The drawing above is a simple picture of the four arms. This is the full course. Select the map to open it full size.</figcaption>
-  </figure>
-</section>
-
-<section class="wrap">
+<section class="wrap relayhow">
   <h2 class="h2">How to run the Relay</h2>
   <ol class="relaysteps">
-    {% for s in relay.steps %}<li><span>{{ loop.index }}</span><h3>{{ s.title }}</h3><p>{% if s.html %}{{ s.html | safe }}{% else %}{{ s.text }}{% endif %}</p></li>{% endfor %}
+    {% for s in relay.steps %}<li><span class="relaysteps__n">{{ loop.index }}</span><h3>{{ s.title }}</h3><p>{% if s.html %}{{ s.html | safe }}{% else %}{{ s.text }}{% endif %}</p></li>{% endfor %}
   </ol>
-</section>
-
-<section class="band band--paper">
-  <div class="wrap">
-    <h2 class="h2">Kickoffs and finish</h2>
-    <ol class="legs">
-      {% for k in relay.kickoffs %}
-      <li class="legs__item legs__item--{{ k.leg | lower }}">
-        <p class="legs__tag">{{ k.leg }}</p>
-        <h3>{{ k.where }}</h3>
-        <p class="legs__when">{{ k.when }}</p>
-        <p>{{ k.text }}</p>
-      </li>
-      {% endfor %}
-    </ol>
-  </div>
 </section>
 
 <section class="wrap twocol twocol--top">

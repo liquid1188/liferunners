@@ -3,13 +3,16 @@ layout: base.njk
 title: Media
 description: "Articles, radio, and TV coverage of LIFE Runners since 2011."
 permalink: /media/
+headPic: pope-leo-dr-pat.webp
+headAlt: "Dr. Pat Castle with Pope Leo"
 ---
-<header class="pagehead pagehead--tight">
+<header class="pagehead pagehead--tight pagehead--photo">
   <div class="wrap">
     <h1>Media</h1>
     <p class="deck">Articles, radio, and TV</p>
     <p class="lede">Press inquiries go to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
   </div>
+  {% include "headpic.njk" %}
 </header>
 
 <section class="wrap featured" aria-labelledby="featured-h">

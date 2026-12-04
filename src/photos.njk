@@ -3,13 +3,16 @@ layout: base.njk
 title: Share photos and videos
 description: "Send LIFE Runners your jersey and Relay photos and videos."
 permalink: /photos/
+headPic: race-banner.webp
+headAlt: "LIFE Runners behind the team banner at a race"
 ---
-<header class="pagehead pagehead--tight">
+<header class="pagehead pagehead--tight pagehead--photo">
   <div class="wrap">
     <p class="eyebrow">Team</p>
     <h1>Photo and video submission form</h1>
     <p class="lede">Share jersey photos on social media with #RememberTheUnborn, and send them to the team here.</p>
   </div>
+  {% include "headpic.njk" %}
 </header>
 <section class="wrap joinwrap joinwrap--one">
   <div class="joinwrap__form">

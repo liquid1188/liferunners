@@ -3,13 +3,16 @@ layout: base.njk
 title: Prayer Wall
 description: "LIFE Runners prayer requests. Read them and add your own."
 permalink: /prayers/
+headPic: huddle-prayer.webp
+headAlt: "LIFE Runners in a prayer huddle before a race"
 ---
-<header class="pagehead pagehead--navy pagehead--tight">
+<header class="pagehead pagehead--navy pagehead--tight pagehead--photo">
   <div class="wrap">
     <p class="eyebrow eyebrow--light">Faith</p>
     <h1>Prayer Wall</h1>
     <div class="lede wpc wpc--lede">{{ wp.page.prayers.html | safe }}</div>
   </div>
+  {% include "headpic.njk" %}
 </header>
 
 <section class="wrap wall">

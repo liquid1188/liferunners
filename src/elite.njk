@@ -1,0 +1,79 @@
+---
+layout: base.njk
+title: Elite Chapter
+description: "For competitive runners who race in the LIFE Runners jersey: why join, pace guidelines, gear, and how to apply."
+permalink: /chapters/elite/
+---
+{# Rebuilt from Pat's Elite Chapter page (WordPress, 2020). The pace table was a picture on his page; it is typed out here. #}
+<header class="pagehead pagehead--tight elitehead">
+  <div class="wrap">
+    <p class="eyebrow">Chapters</p>
+    <h1>Elite Chapter</h1>
+    <p class="deck">Offer your gift of running as a prayer.</p>
+    <p class="lede">You know God’s gift of Life is sacred, and you want to use your running for a greater purpose: equality for all from conception to natural death, and choosing Life as a winning concept (1 Cor 9:24).</p>
+    <div class="hero__cta"><a class="btn btn--blue" href="mailto:{{ site.email }}?subject=Elite%20Chapter">Ask to join<span class="chip" aria-hidden="true"></span></a><a class="btn btn--ghost" href="#guidelines">Pace guidelines</a></div>
+  </div>
+</header>
+
+<section class="wrap twocol twocol--top elitejoin">
+  <div class="prose">
+    <h2 class="h2">How to join</h2>
+    <p>Send your request to <a href="mailto:{{ site.email }}">{{ site.email }}</a>. The Elite Chapter leaders will reach back out to talk with you about:</p>
+    <ol class="elitesteps">
+      <li>Your current running goals, and what the jersey means.</li>
+      <li>Your bio, running history, and personal bests.</li>
+      <li>Your race results from the last 12 months.</li>
+      <li>If your goals line up, <a href="/join/">sign up as a LIFE Runner</a> and pick “Elite” as your chapter.</li>
+    </ol>
+  </div>
+  <div class="prose">
+    <h2 class="h2">What you can expect</h2>
+    <p>Elite members compete for LIFE Runners in at least local and regional races, in step with each athlete’s own goals. Every athlete keeps a USATF membership (LIFE Runners Elite is registered under the Nebraska clubs), renews it each year, and wears a LIFE Runners team jersey in every race.</p>
+    <p>As the chapter grows, and when each athlete’s situation permits, LIFE Runners hopes to help with the cost of sending athletes to sanctioned USATF events.</p>
+    <ul class="elitepress">
+      <li><a href="https://katv.com/sports/content/39-year-old-american-record-holder-competes-against-college-athletes-at-little-rock" target="_blank" rel="noopener"><b>KATV, Little Rock</b> <span>15 Apr 2022</span> 39 year old American record holder competes against college athletes</a></li>
+      <li><a href="https://www.foxnews.com/sports/stroller-mom-running-record-guinness-book" target="_blank" rel="noopener"><b>Fox News</b> <span>27 Nov 2019</span> Guinness Book of World Records half marathon time bested by mom</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="guidelines" class="band band--paper">
+  <div class="wrap">
+    <p class="eyebrow">Guidelines</p>
+    <h2 class="h2">Pace guidelines</h2>
+    <p class="muted">If you can hit these times, or come close, consider the Elite Chapter. Elite, A, and B are the three standards.</p>
+    <div class="pacegrid">
+      {% for side in elitePace %}
+      <div class="pacetable">
+        <table>
+          <caption>{{ side.who }}</caption>
+          <thead><tr><th scope="col">Event</th><th scope="col">Elite</th><th scope="col">A std</th><th scope="col">B std</th></tr></thead>
+          <tbody>{% for r in side.rows %}<tr><th scope="row">{{ r[0] }}</th><td>{{ r[1] }}</td><td>{{ r[2] }}</td><td>{{ r[3] }}</td></tr>{% endfor %}</tbody>
+        </table>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="wrap elitegear">
+  <div class="elitegear__text">
+    <p class="eyebrow">Benefits</p>
+    <h2 class="h2">USATF sanctioned gear</h2>
+    <p>Beyond the spiritual rewards of giving your gifts to God’s work, the chapter provides USATF sanctioned gear: a competition jersey, shorts, and a t-shirt. The chapter leader will talk it through with you. More is in the <a href="{{ site.gearUrl or 'https://stores.inksoft.com/liferunners/shop/home' }}" target="_blank" rel="noopener">gear store</a>.</p>
+  </div>
+  <figure class="elitegear__pic"><img src="/images/elite-gear.webp" alt="LIFE Runners Elite gear in blue: men's and women's singlets, long and short sleeve shirts, jackets, and pants, with REMEMBER The Unborn on the back" width="1454" height="466" loading="lazy"></figure>
+</section>
+
+<section class="wrap elitefoot">
+  <div class="elitefoot__pics">
+    <figure><img src="/images/elite-tulsa.webp" alt="An Elite Chapter runner racing the Tulsa half marathon in the LIFE Runners singlet" width="460" height="705" loading="lazy"></figure>
+    <figure><img src="/images/elite-matt-julia.webp" alt="Elite Chapter runners Matt and Julia in LIFE Runners jerseys" width="384" height="640" loading="lazy"></figure>
+  </div>
+  <div>
+    <h2 class="h2">All In Christ for Pro-Life!</h2>
+    <p>Please consider supporting the Elite Chapter and the whole team.</p>
+    <p><a class="btn btn--blue" href="/give/">Give<span class="chip" aria-hidden="true"></span></a></p>
+    <p class="muted">Or mail a check to LIFE Runners, P.O. Box 460651, Papillion, NE 68046.</p>
+  </div>
+</section>

@@ -3,17 +3,20 @@ layout: base.njk
 title: Give
 description: "Support the LIFE Runners messaging ministry. One-time or monthly, tax-deductible."
 permalink: /give/
+headPic: students-relay-collage.webp
+headAlt: "Students walking and running Relay legs in LIFE Runners shirts"
 ---
-<header class="pagehead pagehead--blue">
+<header class="pagehead pagehead--blue pagehead--photo">
   <div class="wrap givehead">
     <div>
       <h1>Give</h1>
       <p class="deck">Thank you for your holy teamwork.</p>
       <p class="lede">{{ give.intro }}</p>
       <div class="hero__cta"><a class="btn btn--white" href="#give-online">Give online<span class="chip" aria-hidden="true"></span></a><a class="btn btn--line" href="#monthly">Monthly giving</a></div>
-      <p class="givehead__trust">{% for t in site.trust %}<a href="{{ t.url }}" target="_blank" rel="noopener">{{ t.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+      {% set trustLight = true %}{% include "trust.njk" %}{% set trustLight = false %}
     </div>
   </div>
+  {% include "headpic.njk" %}
 </header>
 
 <section class="wrap giveform" id="give-online">
@@ -24,16 +27,16 @@ permalink: /give/
     <div class="giveform__frame"><iframe src="{{ site.giveFormUrl }}" title="Secure giving form" loading="lazy"></iframe></div>
     {% else %}
     <div class="giveform__hold">
-      <p><b>The secure giving form goes here.</b> It is the same card and bank form LIFE Runners uses today, shown on this page, so no one leaves the site to give. It is switched off on this draft.</p>
-      <a class="btn btn--blue" href="{{ site.giveUrl }}" target="_blank" rel="noopener">Give on the current site<span class="chip chip--out" aria-hidden="true"></span></a>
+      <p>Give by card or bank account through LIFE Runners’ secure giving form, one time or monthly.</p>
+      <a class="btn btn--blue" href="{{ site.giveUrl }}" target="_blank" rel="noopener">Give securely online<span class="chip chip--out" aria-hidden="true"></span></a>
     </div>
     {% endif %}
   </div>
   <aside class="giveform__side">
-    <p class="giveform__trust">{% for t in site.trust %}<a href="{{ t.url }}" target="_blank" rel="noopener">{{ t.label }}</a>{% endfor %}</p>
+    {% include "trust.njk" %}
     <p class="muted">Mail a check to LIFE Runners, {{ site.mailing }}. Gifts are tax-deductible.</p>
     {# The Venmo link is the one on Pat's own Give page #}
-    {% if site.venmoUrl %}<p class="giveform__also"><a class="arrow" href="{{ site.venmoUrl }}" target="_blank" rel="noopener">Give with Venmo</a></p>{% endif %}
+    {% if site.venmoUrl %}<p class="giveform__also"><a class="venmo-btn" href="{{ site.venmoUrl }}" target="_blank" rel="noopener"><span>Give with</span>{% include "venmo.svg.njk" %}<span class="sr">Venmo</span></a></p>{% endif %}
   </aside>
 </section>
 
@@ -41,7 +44,7 @@ permalink: /give/
   <div class="prose">
     <h2>Why give</h2>
     <p>{{ give.why }}</p>
-    <p><a class="arrow" href="/about/#impact">Impact Report</a> LIFE Runners prevent abortion with life-saving messages.</p>
+    <p class="impactline">LIFE Runners prevent abortion with life-saving messages.<br><a class="arrow" href="/about/#impact">Impact Report</a></p>
     <p><a class="arrow" href="/give/supporters/">Supporters: why donate and funding needs</a></p>
   </div>
   <figure class="framed"><img src="/images/march-signs.webp" alt="Students at a march hold REMEMBER The Unborn signs" width="1324" height="1120" loading="lazy"></figure>

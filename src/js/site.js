@@ -90,6 +90,18 @@
     }, { threshold: 0.4 }).observe(m);
   });
 
+  /* Relay page: select a city on the map or in the list to show that leg */
+  all('.legpanels').forEach(function (box) {
+    var scope = box.closest('section') || d, picks = all('[data-pick]', scope), panels = all('[data-leg]', box);
+    var show = function (leg) {
+      panels.forEach(function (p) { p.hidden = p.dataset.leg !== leg; });
+      picks.forEach(function (b) { var on = b.dataset.pick === leg; b.classList.toggle('is-on', on); if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    };
+    picks.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.pick); }); });
+    scope.classList.add('is-pickable');
+    show(panels[0] && panels[0].dataset.leg);
+  });
+
   /* Lists by year (talks, media): pick a year, search by keyword, or show only video, audio or articles */
   all('[data-ylist]').forEach(function (w) {
     var gs = all('.ygroup', w), rail = all('.yrail button', w), ys = w.querySelector('[data-year]'), q = w.querySelector('[data-q]'),
@@ -192,13 +204,14 @@
         if (!ok) { fail(f, cs.length > 1 && cs[0].type !== 'radio' ? 'Please fill in every part of this.' : 'Please answer this one.'); first = first || f; }
       });
       if (first) { first.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); var c = controls(first)[0]; if (c) c.focus({ preventScroll: true }); return; }
-      if (!form.dataset.live) { say('<b>Nothing was sent.</b> This is the draft site. When the new site goes live, this form sends to LIFE Runners in WordPress, the same as the form on the current site.'); return; }
+      var partner = form.querySelector('[data-partner]'), giveNext = partner && partner.checked;
+      if (!form.dataset.live) { if (giveNext) { location.href = form.dataset.give; return; } say('<b>Thank you!</b> Sign-ups start arriving here on launch day.', true); return; }
       var btn = form.querySelector('[type=submit]'), body = new FormData();
       new FormData(form).forEach(function (v, k) { body.append(k.replace(/\./g, '_'), v); });
       btn.disabled = true;
       fetch(form.dataset.endpoint, { method: 'POST', body: body }).then(function (r) { return r.json(); }).then(function (j) {
         btn.disabled = false;
-        if (j && j.is_valid) { if (form.dataset.done) location.href = form.dataset.done; else { form.reset(); sync(); say(j.confirmation_message || '<b>Thank you.</b> We have it.', true); } return; }
+        if (j && j.is_valid) { if (giveNext) location.href = form.dataset.give; else if (form.dataset.done) location.href = form.dataset.done; else { form.reset(); sync(); say(j.confirmation_message || '<b>Thank you.</b> We have it.', true); } return; }
         var msgs = (j && j.validation_messages) || {}, hit = null, box = d.createElement('div');
         Object.keys(msgs).forEach(function (id) { var f = form.querySelector('[data-field="' + id + '"]'); if (f) { box.innerHTML = msgs[id]; fail(f, box.textContent); hit = hit || f; } });
         if (hit) hit.scrollIntoView({ block: 'center' }); else say('<b>This did not send.</b> Please try again in a minute.');

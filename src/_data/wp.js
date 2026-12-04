@@ -13,7 +13,7 @@ const read = (f) => JSON.parse(fs.readFileSync(new URL(f, import.meta.url), "utf
 const ROUTES = ["/", "/about/", "/relay/", "/chapters/", "/leaders/", "/dr-pat/", "/media/", "/give/", "/join/", "/contact/", "/creed/", "/banquet/", "/help/",
   "/facts/", "/lives-saved/", "/training/", "/updates/", "/devotions/", "/prayers/", "/gear/", "/races/", "/videos/", "/photos/"];
 // WordPress pages whose content now lives on a rebuilt page.
-const REBUILT = new Set(["home-2", "home", "about", "banquet", "bishops", "chapters-2", "contact", "creed", "donate", "facts", "giveform", "help", "history", "impact", "jersey",
+const REBUILT = new Set(["elitechapter", "home-2", "home", "about", "banquet", "bishops", "chapters-2", "contact", "creed", "donate", "facts", "giveform", "help", "history", "impact", "jersey",
   "join-now-2", "leaders", "media", "prayers", "represent", "saves", "speaking", "training", "races", "videos", "photos", "guest-author-form"]);
 // WordPress pages that keep their words but get a clearer address.
 const PLACE = { elitechapter: "/chapters/elite/", guidelines: null, "guest-authors": "/devotions/authors/", noncashassets: "/give/non-cash/", supporters: "/give/supporters/",

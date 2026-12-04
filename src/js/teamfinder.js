@@ -27,7 +27,8 @@
   map.on('focus', function () { map.scrollWheelZoom.enable(); });
   map.on('blur', function () { map.scrollWheelZoom.disable(); });
 
-  var icon = function (cls) { return L.divIcon({ className: 'tf__dot ' + (cls || ''), iconSize: [18, 18], iconAnchor: [9, 9], popupAnchor: [0, -10] }); };
+  /* The dot is drawn inside the marker, so it can grow without moving the marker Leaflet positions. */
+  var icon = function (cls) { return L.divIcon({ className: 'tf__mk ' + (cls || ''), html: '<i class="tf__dot"></i>', iconSize: [18, 18], iconAnchor: [9, 9], popupAnchor: [0, -12] }); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); };
   var popup = function (c) {
     return '<div class="tf__pop"><b>' + esc(c.name) + '</b><span>' + esc(c.where) + (c.approx ? ' · general area' : '') + '</span>' +
@@ -64,7 +65,9 @@
       li.querySelector('button').addEventListener('click', function () { select(c, true); });
       list.appendChild(li);
     });
+    var had = root.classList.contains('has-results');
     root.classList.toggle('has-results', items.length > 0);
+    if (had !== items.length > 0) setTimeout(function () { map.invalidateSize(); }, 30);
   }
 
   function near(lat, lng, label) {

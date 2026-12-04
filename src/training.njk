@@ -3,13 +3,16 @@ layout: base.njk
 title: "Training"
 description: "Tools, injury prevention, and group run tips for teammates who run or walk."
 permalink: /training/
+headPic: relay-legs.webp
+headAlt: "Runners on a Relay leg in LIFE Runners shirts"
 ---
 {# The words on this page are read from the same page in WordPress. Edit it there and it changes here. #}
-<header class="pagehead">
+<header class="pagehead pagehead--photo">
   <div class="wrap">
     <h1>{{ title }}</h1>
     <p class="lede">{{ description }}</p>
   </div>
+  {% include "headpic.njk" %}
 </header>
 <article class="wrap wpc wpc--page">
 {{ wp.page["training"].html | tidyheads | safe }}

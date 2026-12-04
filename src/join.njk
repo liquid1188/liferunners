@@ -3,13 +3,16 @@ layout: base.njk
 title: Join the Team
 description: "Register for monthly updates, order your REMEMBER The Unborn jersey, and wear it to save lives. Running optional."
 permalink: /join/
+headPic: march-for-life.webp
+headAlt: "LIFE Runners in blue REMEMBER The Unborn shirts marching together at the March for Life"
 ---
-<header class="pagehead pagehead--blue pagehead--tight">
+<header class="pagehead pagehead--blue pagehead--tight pagehead--photo">
   <div class="wrap">
     <h1>Join the Team</h1>
     <p class="deck">Running optional. Jersey required.</p>
     <p class="lede">{{ live.stats[0].number }} teammates in {{ live.stats[2].number }} cities across {{ live.stats[1].number }} nations, ages .1 to 101, All In Christ for Pro-Life.</p>
   </div>
+  {% include "headpic.njk" %}
 </header>
 
 <section class="wrap joinwrap">

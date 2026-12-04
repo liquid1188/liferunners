@@ -1,0 +1,5 @@
+{# Trust ratings: GuideStar (Candid) seal and Charity Navigator stars, with links to each profile. The official seal images need the widget code from Pat's Candid and Charity Navigator accounts. #}
+<ul class="trust{% if trustLight %} trust--light{% endif %}">
+  <li><a href="{{ site.trust[0].url }}" target="_blank" rel="noopener"><span class="trust__mark trust__mark--seal" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 5.2l1.9 4.2 4.6.4-3.5 3 1.1 4.5L12 15l-4.1 2.3 1.1-4.5-3.5-3 4.6-.4z" fill="currentColor"/></svg></span><span class="trust__t"><b>Platinum Seal of Transparency</b><small>GuideStar by Candid</small></span></a></li>
+  <li><a href="{{ site.trust[1].url }}" target="_blank" rel="noopener"><span class="trust__stars" role="img" aria-label="Four stars">{% for i in range(4) %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.8.7-5.1 4.6 1.5 6.7L12 17.3l-6.1 3.4 1.5-6.7-5.1-4.6 6.8-.7z"/></svg>{% endfor %}</span><span class="trust__t"><b>Four-star rating</b><small>Charity Navigator</small></span></a></li>
+</ul>

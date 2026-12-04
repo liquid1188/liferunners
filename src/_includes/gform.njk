@@ -1,6 +1,6 @@
 {# A WordPress (Gravity Forms) form, drawn in this site's style.
    Needs: gf (the form from forms.js), submitLabel, doneUrl, liveUrl (the same form on WordPress). #}
-<form class="form gf" data-gf="{{ gf.id }}" data-endpoint="{{ site.wpBase }}/wp-json/gf/v2/forms/{{ gf.id }}/submissions" data-live="{% if site.formsLive %}1{% endif %}" data-done="{{ doneUrl }}" novalidate>
+<form class="form gf" data-gf="{{ gf.id }}" data-endpoint="{{ site.wpBase }}/wp-json/gf/v2/forms/{{ gf.id }}/submissions" data-live="{% if site.formsLive %}1{% endif %}" data-done="{{ doneUrl }}" data-give="{{ '/give/' | htmlBaseUrl }}" novalidate>
   {% for f in gf.fields %}
   {% if f.type == "honeypot" %}
   <input type="text" name="{{ f.inputs[0].name }}" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -8,7 +8,10 @@
   {% set many = f.choices or (f.inputs | length) > 1 %}
   <{{ "fieldset" if many else "div" }} class="gf__field gf__field--{{ f.type }}" data-field="{{ f.id }}"{% if f.required %} data-required{% endif %}{% if f.showIf %} data-show-field="{{ f.showIf.field }}" data-show-value="{{ f.showIf.value }}" hidden{% endif %}>
     {% if many %}<legend class="gf__label">{{ f.label }}{% if not f.required %} <small>optional</small>{% endif %}</legend>{% else %}<label class="gf__label" for="gf-{{ gf.id }}-{{ f.id }}">{{ f.label }}{% if not f.required %} <small>optional</small>{% endif %}</label>{% endif %}
-    {% if f.choices %}
+    {% if f.choices and f.type == "radio" and (f.choices | length) == 1 %}
+    {# A one-answer question (Pat's "Partner with our life-saving ministry") works better as a switch #}
+    <label class="gf__switch"><input type="checkbox" name="{{ f.name }}" value="{{ f.choices[0].value }}"{% if "partner" in (f.label | lower) %} data-partner{% endif %}><span class="gf__switch-ui" aria-hidden="true"></span><span>{% if "partner" in (f.label | lower) %}Yes, take me to the Give page after I join{% else %}{{ f.choices[0].label }}{% endif %}</span></label>
+    {% elif f.choices %}
     <div class="gf__choices">{% for c in f.choices %}<label class="gf__choice"><input type="{{ 'checkbox' if f.type == 'checkbox' else 'radio' }}" name="{{ f.name }}" value="{{ c.value }}"><span>{{ c.label }}</span></label>{% endfor %}</div>
     {% endif %}
     {% if f.inputs | length %}
@@ -28,14 +31,13 @@
       {% endfor %}
     </div>
     {% endif %}
-    {% if f.help %}<p class="gf__help">{{ f.help | safe }}</p>{% endif %}
+    {% if f.help and not (f.choices and f.type == "radio" and (f.choices | length) == 1 and "partner" in (f.label | lower)) %}<p class="gf__help">{{ f.help | safe }}</p>{% elif f.help %}<p class="gf__help">Monthly and one-time gifts help the team reach more people with the life-saving message.</p>{% endif %}
     <p class="gf__error" hidden></p>
   </{{ "fieldset" if many else "div" }}>
   {% endif %}
   {% endfor %}
   <div class="gf__send">
     <button class="btn btn--blue" type="submit">{{ submitLabel }}<span class="chip" aria-hidden="true"></span></button>
-    {% if not site.formsLive %}<p class="muted">This draft does not send anything. <a href="{{ liveUrl }}" target="_blank" rel="noopener">Use the form on the current site</a></p>{% endif %}
   </div>
   <div class="gf__note" role="status" tabindex="-1" hidden></div>
 </form>

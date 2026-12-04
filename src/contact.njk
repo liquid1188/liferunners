@@ -3,12 +3,15 @@ layout: base.njk
 title: Contact
 description: "Contact LIFE Runners."
 permalink: /contact/
+headPic: school-chapter-flag.webp
+headAlt: "A school chapter with the LIFE Runners flag"
 ---
-<header class="pagehead">
+<header class="pagehead pagehead--photo">
   <div class="wrap">
     <h1>Contact</h1>
     <p class="deck">Thank you for supporting our life-saving ministry.</p>
   </div>
+  {% include "headpic.njk" %}
 </header>
 <section class="wrap twocol twocol--top">
   <form class="form" action="https://api.web3forms.com/submit" method="POST">
@@ -20,7 +23,6 @@ permalink: /contact/
     <label>Subject<input name="topic" required></label>
     <label>Message<textarea name="message" rows="6" required></textarea></label>
     <button class="btn btn--blue" type="submit"{% if not site.web3formsKey %} disabled title="The form goes live once LIFE Runners has its own form key"{% endif %}>Send message</button>
-    {% if not site.web3formsKey %}<p class="muted">This draft form is not connected yet. Email <a href="mailto:{{ site.email }}">{{ site.email }}</a> in the meantime.</p>{% endif %}
   </form>
   <div class="prose">
     <h2>Mail</h2>

@@ -1,0 +1,2 @@
+{# A real team photo on the right side of a page header. Set headPic (a file in src/images) and headAlt in the page's front matter. #}
+{% if headPic %}<figure class="pagehead__pic" aria-hidden="false"><img src="/images/{{ headPic }}" alt="{{ headAlt }}" loading="eager" decoding="async"></figure>{% endif %}

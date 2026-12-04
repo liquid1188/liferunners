@@ -9,12 +9,13 @@
       <line class="xmap__arm" style="--i:{{ loop.index0 }}" x1="{{ p[0] }}" y1="{{ p[1] }}" x2="{{ fin[0] }}" y2="{{ fin[1] }}" pathLength="1"/>
       {% endif %}{% endfor %}
       {% for k in relay.kickoffs %}{% if k.leg != "Finish" %}{% set p = m.pts[k.leg | lower] %}
-      <circle class="xmap__dot" style="--i:{{ loop.index0 }}" cx="{{ p[0] }}" cy="{{ p[1] }}" r="8"/>
+      <circle class="xmap__dot" style="--i:{{ loop.index0 }}" cx="{{ p[0] }}" cy="{{ p[1] }}" r="8"{% if xmapPick %} data-pick="{{ k.leg | lower }}"{% endif %}/>
       {% endif %}{% endfor %}
-      <g transform="translate({{ fin[0] }} {{ fin[1] }})"><g class="xmap__finish"><circle r="17"/><path d="M0-9v18M-7-2.5h14"/></g></g>
+      <g transform="translate({{ fin[0] }} {{ fin[1] }})"><g class="xmap__finish"{% if xmapPick %} data-pick="finish"{% endif %}><circle r="17"/><path d="M0-9v18M-7-2.5h14"/></g></g>
     </svg>
     {% for k in relay.kickoffs %}{% set p = m.pts[k.leg | lower] %}
-    <p class="xmap__label xmap__label--{{ k.leg | lower }}" style="left:{{ (p[0] / m.w * 100) | round(2) }}%;top:{{ (p[1] / m.h * 100) | round(2) }}%;--i:{{ loop.index0 }}"><b>{{ k.where }}</b><span>{{ k.when | lastPart }}</span></p>
+    {% if xmapPick %}<button type="button" class="xmap__label xmap__label--{{ k.leg | lower }}" data-pick="{{ k.leg | lower }}" aria-controls="leg-{{ k.leg | lower }}" style="left:{{ (p[0] / m.w * 100) | round(2) }}%;top:{{ (p[1] / m.h * 100) | round(2) }}%;--i:{{ loop.index0 }}"><b>{{ k.where }}</b><span>{{ k.when | lastPart }}</span></button>
+    {% else %}<p class="xmap__label xmap__label--{{ k.leg | lower }}" style="left:{{ (p[0] / m.w * 100) | round(2) }}%;top:{{ (p[1] / m.h * 100) | round(2) }}%;--i:{{ loop.index0 }}"><b>{{ k.where }}</b><span>{{ k.when | lastPart }}</span></p>{% endif %}
     {% endfor %}
   </div>
 </figure>
