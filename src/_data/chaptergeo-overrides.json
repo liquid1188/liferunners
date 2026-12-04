@@ -1,0 +1,224 @@
+{
+ "DC Congo": {
+  "lat": -4.328,
+  "lng": 15.314
+ },
+ "Eritrea": {
+  "lat": 15.338,
+  "lng": 38.932
+ },
+ "Fiji": {
+  "lat": -18.137,
+  "lng": 178.425
+ },
+ "Germany": {
+  "lat": 50.116,
+  "lng": 8.684,
+  "approx": true
+ },
+ "Kenya": {
+  "lat": -1.283,
+  "lng": 36.817
+ },
+ "Liberia": {
+  "lat": 6.301,
+  "lng": -10.797
+ },
+ "Poland": {
+  "lat": 52.23,
+  "lng": 21.012,
+  "approx": true
+ },
+ "Rwanda": {
+  "lat": -1.95,
+  "lng": 30.059
+ },
+ "Sierra Leone": {
+  "lat": 8.487,
+  "lng": -13.236
+ },
+ "Singapore": {
+  "lat": 1.29,
+  "lng": 103.85
+ },
+ "Vanuatu": {
+  "lat": -17.736,
+  "lng": 168.314
+ },
+ "India - Pune": {
+  "lat": 18.52,
+  "lng": 73.855
+ },
+ "MEX - Autlan": {
+  "lat": 19.772,
+  "lng": -104.366
+ },
+ "MEX - Cuautitlan Izcalli": {
+  "lat": 19.644,
+  "lng": -99.216
+ },
+ "New Zealand - Christchurch": {
+  "lat": -43.533,
+  "lng": 172.633
+ },
+ "Nigeria - Enugu": {
+  "lat": 6.441,
+  "lng": 7.499
+ },
+ "Nigeria - Sokoto": {
+  "lat": 13.063,
+  "lng": 5.243
+ },
+ "Pakistan - Lahore": {
+  "lat": 31.558,
+  "lng": 74.351
+ },
+ "Tanzania - Tabora": {
+  "lat": -5.016,
+  "lng": 32.827
+ },
+ "Uganda - Jinja": {
+  "lat": 0.439,
+  "lng": 33.203
+ },
+ "Uganda - Kabale": {
+  "lat": -1.249,
+  "lng": 29.99
+ },
+ "Uganda - Rubanda": {
+  "lat": -1.249,
+  "lng": 29.99,
+  "approx": true
+ },
+ "AR - Central Arkansas": {
+  "near": "Little Rock, AR"
+ },
+ "CO - Monument St Peter School": {
+  "near": "Monument, CO"
+ },
+ "DC - Beltway": {
+  "near": "Washington, DC"
+ },
+ "FL - Ave Maria (town)": {
+  "near": "Immokalee, FL"
+ },
+ "FL - Ave Maria Univ": {
+  "near": "Immokalee, FL"
+ },
+ "FL - Fort Walton Beach St Mary's School": {
+  "near": "Fort Walton Beach, FL"
+ },
+ "HI - Oahu": {
+  "near": "Honolulu, HI"
+ },
+ "KS - Benedictine College": {
+  "near": "Atchison, KS"
+ },
+ "KS - Garnett St Rose School": {
+  "near": "Garnett, KS"
+ },
+ "MD - Calvert County": {
+  "near": "Prince Frederick, MD"
+ },
+ "MD - Prince George's County": {
+  "near": "Upper Marlboro, MD"
+ },
+ "MN - Pierz 1Cor9:26": {
+  "near": "Pierz, MN"
+ },
+ "MN - Twin Cities": {
+  "near": "Minneapolis, MN"
+ },
+ "MO - Bloomsdale St. Agnes": {
+  "near": "Bloomsdale, MO"
+ },
+ "MO - Jefferson City Immaculate Conception School": {
+  "near": "Jefferson City, MO"
+ },
+ "MO - Jefferson City St Stanislaus School": {
+  "near": "Jefferson City, MO"
+ },
+ "MO - St Joseph": {
+  "near": "Saint Joseph, MO"
+ },
+ "MO - St. Louis": {
+  "near": "Saint Louis, MO"
+ },
+ "MO - Taos St Francis Xavier School": {
+  "lat": 38.506,
+  "lng": -92.071
+ },
+ "MO - Westphalia St Joseph School": {
+  "near": "Westphalia, MO"
+ },
+ "NC - Polk County": {
+  "near": "Columbus, NC"
+ },
+ "NC - Swannanoa St Margaret Mary": {
+  "near": "Swannanoa, NC"
+ },
+ "NC - Triangle Area": {
+  "near": "Raleigh, NC"
+ },
+ "NC - Triangle Youth": {
+  "near": "Raleigh, NC"
+ },
+ "ND - Bismarck Mandan": {
+  "near": "Bismarck, ND"
+ },
+ "NE - Creighton (town)": {
+  "near": "Creighton, NE"
+ },
+ "NE - Denton OLG Seminary": {
+  "near": "Denton, NE"
+ },
+ "NE - Humphrey St Francis School": {
+  "near": "Humphrey, NE"
+ },
+ "NE - Lincoln St Peter School": {
+  "near": "Lincoln, NE"
+ },
+ "NE - Omaha JPII Newman": {
+  "near": "Omaha, NE"
+ },
+ "NE - Seward SGG Seminary": {
+  "near": "Seward, NE"
+ },
+ "NJ - Deptford": {
+  "lat": 39.838,
+  "lng": -75.115
+ },
+ "NY - Finger Lakes": {
+  "near": "Geneva, NY"
+ },
+ "NY - Long Island": {
+  "near": "Hauppauge, NY"
+ },
+ "NY - New York City": {
+  "near": "New York, NY"
+ },
+ "OH - Lakewood Pio Academy": {
+  "near": "Lakewood, OH"
+ },
+ "OH - Toledo-NW": {
+  "near": "Toledo, OH"
+ },
+ "OK - Midwest City": {
+  "near": "Oklahoma City, OK"
+ },
+ "SC - Aiken St Mary School": {
+  "near": "Aiken, SC"
+ },
+ "SD - Rapid City Home School": {
+  "near": "Rapid City, SD"
+ },
+ "SD - SDSU": {
+  "near": "Brookings, SD"
+ },
+ "TX - Taft-Portland": {
+  "near": "Portland, TX"
+ },
+ "WA - Western Washington": {
+  "near": "Seattle, WA"
+ }
+}

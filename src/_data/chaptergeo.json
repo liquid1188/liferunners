@@ -1,0 +1,868 @@
+{
+ "AL - Anniston": {
+  "lat": 33.709,
+  "lng": -85.804
+ },
+ "AL - Birmingham": {
+  "lat": 33.516,
+  "lng": -86.843
+ },
+ "AL - Mobile": {
+  "lat": 30.68,
+  "lng": -88.117
+ },
+ "AL - Montgomery": {
+  "lat": 32.305,
+  "lng": -86.247
+ },
+ "AR - Central Arkansas": {
+  "lat": 34.759,
+  "lng": -92.345
+ },
+ "AR - Rogers": {
+  "lat": 36.328,
+  "lng": -94.129
+ },
+ "AZ - Phoenix": {
+  "lat": 33.491,
+  "lng": -112.078
+ },
+ "CA - Long Beach": {
+  "lat": 33.788,
+  "lng": -118.195
+ },
+ "CA - Napa": {
+  "lat": 38.347,
+  "lng": -122.275
+ },
+ "CA - Reedley": {
+  "lat": 36.604,
+  "lng": -119.438
+ },
+ "CA - Sacramento": {
+  "lat": 38.581,
+  "lng": -121.473
+ },
+ "CA - San Diego": {
+  "lat": 32.754,
+  "lng": -117.147
+ },
+ "CA - San Francisco": {
+  "lat": 37.769,
+  "lng": -122.422
+ },
+ "CA - Wrightwood": {
+  "lat": 34.363,
+  "lng": -117.625
+ },
+ "CO - Boulder County": {
+  "lat": 40.032,
+  "lng": -105.286
+ },
+ "CO - Colorado Springs": {
+  "lat": 38.845,
+  "lng": -104.768
+ },
+ "CO - Denver": {
+  "lat": 39.74,
+  "lng": -104.977
+ },
+ "CO - Monument St Peter School": {
+  "lat": 39.101,
+  "lng": -104.854
+ },
+ "CO - Pueblo": {
+  "lat": 38.23,
+  "lng": -104.604
+ },
+ "CT - Stamford": {
+  "lat": 41.065,
+  "lng": -73.54
+ },
+ "DC - Beltway": {
+  "lat": 38.896,
+  "lng": -77.021
+ },
+ "DC Congo": {
+  "lat": -4.328,
+  "lng": 15.314
+ },
+ "DE - Wilmington": {
+  "lat": 39.706,
+  "lng": -75.566
+ },
+ "Eritrea": {
+  "lat": 15.338,
+  "lng": 38.932
+ },
+ "Fiji": {
+  "lat": -18.137,
+  "lng": 178.425
+ },
+ "FL - Ave Maria (town)": {
+  "lat": 26.324,
+  "lng": -81.46
+ },
+ "FL - Ave Maria Univ": {
+  "lat": 26.324,
+  "lng": -81.46
+ },
+ "FL - Crestview": {
+  "lat": 30.771,
+  "lng": -86.537
+ },
+ "FL - Fort Walton Beach St Mary's School": {
+  "lat": 30.43,
+  "lng": -86.624
+ },
+ "FL - Niceville": {
+  "lat": 30.589,
+  "lng": -86.538
+ },
+ "FL - Palm Beach": {
+  "lat": 26.721,
+  "lng": -80.039
+ },
+ "FL - Parrish": {
+  "lat": 27.557,
+  "lng": -82.396
+ },
+ "FL - Pensacola": {
+  "lat": 30.436,
+  "lng": -87.246
+ },
+ "GA - Acworth": {
+  "lat": 34.073,
+  "lng": -84.619
+ },
+ "GA - Carrollton": {
+  "lat": 33.591,
+  "lng": -85.076
+ },
+ "GA - Evans": {
+  "lat": 33.541,
+  "lng": -82.14
+ },
+ "GA - Monroe": {
+  "lat": 33.813,
+  "lng": -83.706
+ },
+ "Germany": {
+  "lat": 50.116,
+  "lng": 8.684,
+  "approx": true
+ },
+ "HI - Oahu": {
+  "lat": 21.31,
+  "lng": -157.843
+ },
+ "IA - Council Bluffs": {
+  "lat": 41.252,
+  "lng": -95.854
+ },
+ "IA - Davenport": {
+  "lat": 41.565,
+  "lng": -90.592
+ },
+ "IA - Des Moines": {
+  "lat": 41.649,
+  "lng": -93.586
+ },
+ "IA - Marshalltown": {
+  "lat": 42.041,
+  "lng": -92.913
+ },
+ "IA - Sioux City": {
+  "lat": 42.482,
+  "lng": -96.389
+ },
+ "ID - Boise": {
+  "lat": 43.548,
+  "lng": -116.225
+ },
+ "IL - Chicago": {
+  "lat": 41.854,
+  "lng": -87.675
+ },
+ "IL - Dunlap": {
+  "lat": 40.844,
+  "lng": -89.64
+ },
+ "IL - Effingham": {
+  "lat": 39.122,
+  "lng": -88.561
+ },
+ "IL - Glen Carbon": {
+  "lat": 38.761,
+  "lng": -89.971
+ },
+ "IL - Springfield": {
+  "lat": 39.777,
+  "lng": -89.621
+ },
+ "India - Pune": {
+  "lat": 18.52,
+  "lng": 73.855
+ },
+ "IN - Indianapolis": {
+  "lat": 39.798,
+  "lng": -86.136
+ },
+ "Kenya": {
+  "lat": -1.283,
+  "lng": 36.817
+ },
+ "KS - Beloit": {
+  "lat": 39.442,
+  "lng": -98.119
+ },
+ "KS - Benedictine College": {
+  "lat": 39.559,
+  "lng": -95.13
+ },
+ "KS - Garnett St Rose School": {
+  "lat": 38.286,
+  "lng": -95.259
+ },
+ "KS - Greeley": {
+  "lat": 38.352,
+  "lng": -95.119
+ },
+ "KS - Hays": {
+  "lat": 38.878,
+  "lng": -99.335
+ },
+ "KS - Junction City": {
+  "lat": 39.03,
+  "lng": -96.84
+ },
+ "KS - Manhattan": {
+  "lat": 39.235,
+  "lng": -96.62
+ },
+ "KS - Olathe": {
+  "lat": 38.89,
+  "lng": -94.815
+ },
+ "KS - Overland Park": {
+  "lat": 38.914,
+  "lng": -94.729
+ },
+ "KS - Salina": {
+  "lat": 38.832,
+  "lng": -97.627
+ },
+ "KS - St Monica Homeschool": {
+  "lat": 38.519,
+  "lng": -97.138,
+  "approx": true
+ },
+ "KS - Tipton": {
+  "lat": 39.344,
+  "lng": -98.464
+ },
+ "KS - Topeka": {
+  "lat": 39.043,
+  "lng": -95.706
+ },
+ "KS - Wichita": {
+  "lat": 37.695,
+  "lng": -97.342
+ },
+ "LA - Baton Rouge": {
+  "lat": 30.477,
+  "lng": -91.107
+ },
+ "LA - Lafayette": {
+  "lat": 30.21,
+  "lng": -92.033
+ },
+ "LA - New Orleans": {
+  "lat": 29.957,
+  "lng": -90.07
+ },
+ "LA - Shreveport": {
+  "lat": 32.553,
+  "lng": -93.76
+ },
+ "Liberia": {
+  "lat": 6.301,
+  "lng": -10.797
+ },
+ "MA - Scituate": {
+  "lat": 42.203,
+  "lng": -70.752
+ },
+ "MA - Springfield": {
+  "lat": 42.123,
+  "lng": -72.574
+ },
+ "MA - Still River": {
+  "lat": 42.487,
+  "lng": -71.613
+ },
+ "MD - Baltimore": {
+  "lat": 39.306,
+  "lng": -76.625
+ },
+ "MD - Calvert County": {
+  "lat": 38.534,
+  "lng": -76.596
+ },
+ "MD - Prince George's County": {
+  "lat": 38.834,
+  "lng": -76.798
+ },
+ "MEX - Autlan": {
+  "lat": 19.772,
+  "lng": -104.366
+ },
+ "MEX - Cuautitlan Izcalli": {
+  "lat": 19.644,
+  "lng": -99.216
+ },
+ "MI - Detroit": {
+  "lat": 42.334,
+  "lng": -83.1
+ },
+ "MI - Gaylord": {
+  "lat": 45.02,
+  "lng": -84.674
+ },
+ "MI - Kalamazoo": {
+  "lat": 42.286,
+  "lng": -85.579
+ },
+ "MI - Lansing": {
+  "lat": 42.722,
+  "lng": -84.57
+ },
+ "MI - Traverse City": {
+  "lat": 44.772,
+  "lng": -85.612
+ },
+ "MN - Duluth": {
+  "lat": 46.786,
+  "lng": -92.127
+ },
+ "MN - Fairmont": {
+  "lat": 43.638,
+  "lng": -94.451
+ },
+ "MN - Pierz 1Cor9:26": {
+  "lat": 46.008,
+  "lng": -94.085
+ },
+ "MN - Rochester": {
+  "lat": 44.032,
+  "lng": -92.464
+ },
+ "MN - Twin Cities": {
+  "lat": 44.982,
+  "lng": -93.296
+ },
+ "MO - Bloomsdale St. Agnes": {
+  "lat": 38.045,
+  "lng": -90.281
+ },
+ "MO - Cape Girardeau": {
+  "lat": 37.324,
+  "lng": -89.524
+ },
+ "MO - Chillicothe": {
+  "lat": 39.797,
+  "lng": -93.551
+ },
+ "MO - Jefferson City": {
+  "lat": 38.57,
+  "lng": -92.185
+ },
+ "MO - Jefferson City Immaculate Conception School": {
+  "lat": 38.57,
+  "lng": -92.185
+ },
+ "MO - Jefferson City St Stanislaus School": {
+  "lat": 38.57,
+  "lng": -92.185
+ },
+ "MO - Kansas City": {
+  "lat": 39.114,
+  "lng": -94.567
+ },
+ "MO - Maryville": {
+  "lat": 40.343,
+  "lng": -94.874
+ },
+ "MO - Springfield": {
+  "lat": 37.216,
+  "lng": -93.303
+ },
+ "MO - St Joseph": {
+  "lat": 39.75,
+  "lng": -94.837
+ },
+ "MO - St. Louis": {
+  "lat": 38.64,
+  "lng": -90.285
+ },
+ "MO - St. Martin School": {
+  "lat": 38.395,
+  "lng": -92.473,
+  "approx": true
+ },
+ "MO - St. Thomas School": {
+  "lat": 38.395,
+  "lng": -92.473,
+  "approx": true
+ },
+ "MO - Taos St Francis Xavier School": {
+  "lat": 38.506,
+  "lng": -92.071
+ },
+ "MO - Warrensburg": {
+  "lat": 38.767,
+  "lng": -93.727
+ },
+ "MO - Wentzville": {
+  "lat": 38.802,
+  "lng": -90.853
+ },
+ "MO - Westphalia St Joseph School": {
+  "lat": 38.427,
+  "lng": -92.039
+ },
+ "MS - Biloxi": {
+  "lat": 30.423,
+  "lng": -88.95
+ },
+ "MS - Diamondhead": {
+  "lat": 30.373,
+  "lng": -89.378
+ },
+ "NC - Huntersville": {
+  "lat": 35.406,
+  "lng": -80.856
+ },
+ "NC - Jacksonville": {
+  "lat": 34.735,
+  "lng": -77.411
+ },
+ "NC - Polk County": {
+  "lat": 35.253,
+  "lng": -82.197
+ },
+ "NC - Rocky Mount": {
+  "lat": 35.938,
+  "lng": -77.803
+ },
+ "NC - Swannanoa St Margaret Mary": {
+  "lat": 35.617,
+  "lng": -82.407
+ },
+ "NC - Triangle Area": {
+  "lat": 35.809,
+  "lng": -78.634
+ },
+ "NC - Triangle Youth": {
+  "lat": 35.809,
+  "lng": -78.634
+ },
+ "ND - Bismarck Mandan": {
+  "lat": 46.813,
+  "lng": -100.754
+ },
+ "ND - Fargo": {
+  "lat": 46.87,
+  "lng": -96.802
+ },
+ "ND - Grand Forks": {
+  "lat": 47.921,
+  "lng": -97.047
+ },
+ "ND - Killdeer": {
+  "lat": 47.411,
+  "lng": -102.776
+ },
+ "NE - Auburn": {
+  "lat": 40.379,
+  "lng": -95.853
+ },
+ "NE - Creighton (town)": {
+  "lat": 42.468,
+  "lng": -97.893
+ },
+ "NE - Creighton University": {
+  "lat": 42.468,
+  "lng": -97.893
+ },
+ "NE - Denton OLG Seminary": {
+  "lat": 40.738,
+  "lng": -96.844
+ },
+ "NE - Fremont": {
+  "lat": 41.437,
+  "lng": -96.496
+ },
+ "NE - Hastings": {
+  "lat": 40.589,
+  "lng": -98.394
+ },
+ "NE - Humphrey": {
+  "lat": 41.67,
+  "lng": -97.499
+ },
+ "NE - Humphrey St Francis School": {
+  "lat": 41.67,
+  "lng": -97.499
+ },
+ "NE - Lincoln": {
+  "lat": 40.818,
+  "lng": -96.689
+ },
+ "NE - Lincoln St Peter School": {
+  "lat": 40.818,
+  "lng": -96.689
+ },
+ "NE - Lindsay": {
+  "lat": 41.693,
+  "lng": -97.671
+ },
+ "NE - Omaha": {
+  "lat": 41.256,
+  "lng": -96.005
+ },
+ "NE - Omaha JPII Newman": {
+  "lat": 41.256,
+  "lng": -96.005
+ },
+ "NE - Plattsmouth": {
+  "lat": 40.999,
+  "lng": -95.914
+ },
+ "NE - Seward SGG Seminary": {
+  "lat": 40.907,
+  "lng": -97.097
+ },
+ "NE - West Point": {
+  "lat": 41.845,
+  "lng": -96.732
+ },
+ "New Zealand - Christchurch": {
+  "lat": -43.533,
+  "lng": 172.633
+ },
+ "NH - Danbury": {
+  "lat": 43.511,
+  "lng": -71.869
+ },
+ "Nigeria - Enugu": {
+  "lat": 6.441,
+  "lng": 7.499
+ },
+ "Nigeria - Sokoto": {
+  "lat": 13.063,
+  "lng": 5.243
+ },
+ "NJ - Atlantic City": {
+  "lat": 39.365,
+  "lng": -74.426
+ },
+ "NJ - Boonton": {
+  "lat": 40.911,
+  "lng": -74.414
+ },
+ "NJ - Deptford": {
+  "lat": 39.838,
+  "lng": -75.115
+ },
+ "NJ - Rockaway": {
+  "lat": 40.923,
+  "lng": -74.509
+ },
+ "NM - Albuquerque": {
+  "lat": 35.077,
+  "lng": -106.645
+ },
+ "NM - Gallup": {
+  "lat": 35.495,
+  "lng": -108.752
+ },
+ "NY - Albany": {
+  "lat": 42.659,
+  "lng": -73.764
+ },
+ "NY - Finger Lakes": {
+  "lat": 42.864,
+  "lng": -76.991
+ },
+ "NY - Long Island": {
+  "lat": 40.823,
+  "lng": -73.196
+ },
+ "NY - New York City": {
+  "lat": 40.756,
+  "lng": -73.052
+ },
+ "OH - Chardon": {
+  "lat": 41.572,
+  "lng": -81.206
+ },
+ "OH - Cincinnati": {
+  "lat": 39.171,
+  "lng": -84.505
+ },
+ "OH - Columbus": {
+  "lat": 39.993,
+  "lng": -82.989
+ },
+ "OH - Crown City": {
+  "lat": 38.614,
+  "lng": -82.266
+ },
+ "OH - Dayton": {
+  "lat": 39.748,
+  "lng": -84.2
+ },
+ "OH - Hudson": {
+  "lat": 41.187,
+  "lng": -81.488
+ },
+ "OH - Lakewood Pio Academy": {
+  "lat": 41.485,
+  "lng": -81.802
+ },
+ "OH - Toledo-NW": {
+  "lat": 41.676,
+  "lng": -83.53
+ },
+ "OK - Broken Arrow": {
+  "lat": 36.036,
+  "lng": -95.784
+ },
+ "OK - Midwest City": {
+  "lat": 35.494,
+  "lng": -97.49
+ },
+ "OR - Eugene": {
+  "lat": 44.069,
+  "lng": -123.096
+ },
+ "OR - Hillsboro": {
+  "lat": 45.519,
+  "lng": -122.96
+ },
+ "OR - Portland": {
+  "lat": 45.518,
+  "lng": -122.664
+ },
+ "Pakistan - Lahore": {
+  "lat": 31.558,
+  "lng": 74.351
+ },
+ "PA - Nazareth": {
+  "lat": 40.745,
+  "lng": -75.32
+ },
+ "PA - Philadelphia": {
+  "lat": 39.991,
+  "lng": -75.143
+ },
+ "PA - Pittsburgh": {
+  "lat": 40.44,
+  "lng": -80.002
+ },
+ "PA - Reading": {
+  "lat": 40.348,
+  "lng": -75.947
+ },
+ "Poland": {
+  "lat": 52.23,
+  "lng": 21.012,
+  "approx": true
+ },
+ "RI - Providence": {
+  "lat": 41.823,
+  "lng": -71.422
+ },
+ "Rwanda": {
+  "lat": -1.95,
+  "lng": 30.059
+ },
+ "SC - Aiken": {
+  "lat": 33.566,
+  "lng": -81.663
+ },
+ "SC - Aiken St Mary School": {
+  "lat": 33.566,
+  "lng": -81.663
+ },
+ "SC - Charleston": {
+  "lat": 32.825,
+  "lng": -79.928
+ },
+ "SC - Columbia": {
+  "lat": 34.016,
+  "lng": -81.008
+ },
+ "SD - Aberdeen": {
+  "lat": 45.528,
+  "lng": -98.419
+ },
+ "SD - Elkton/Lake Benton": {
+  "lat": 44.235,
+  "lng": -96.501
+ },
+ "SD - Ipswich": {
+  "lat": 45.449,
+  "lng": -99.015
+ },
+ "SD - Pierre": {
+  "lat": 44.37,
+  "lng": -100.321
+ },
+ "SD - Rapid City": {
+  "lat": 44.067,
+  "lng": -103.264
+ },
+ "SD - Rapid City Home School": {
+  "lat": 44.067,
+  "lng": -103.264
+ },
+ "SD - SDSU": {
+  "lat": 44.338,
+  "lng": -96.791
+ },
+ "SD - Sioux Falls": {
+  "lat": 43.589,
+  "lng": -96.739
+ },
+ "SD - Vermillion": {
+  "lat": 42.795,
+  "lng": -96.926
+ },
+ "SD - Watertown": {
+  "lat": 44.904,
+  "lng": -97.124
+ },
+ "SD - Yankton": {
+  "lat": 42.882,
+  "lng": -97.399
+ },
+ "Sierra Leone": {
+  "lat": 8.487,
+  "lng": -13.236
+ },
+ "Singapore": {
+  "lat": 1.29,
+  "lng": 103.85
+ },
+ "Tanzania - Tabora": {
+  "lat": -5.016,
+  "lng": 32.827
+ },
+ "TN - Brentwood": {
+  "lat": 36.02,
+  "lng": -86.787
+ },
+ "TN - Knoxville": {
+  "lat": 35.972,
+  "lng": -83.965
+ },
+ "TN - Memphis": {
+  "lat": 35.159,
+  "lng": -89.971
+ },
+ "TX - Abilene": {
+  "lat": 32.447,
+  "lng": -99.739
+ },
+ "TX - Austin": {
+  "lat": 30.307,
+  "lng": -97.76
+ },
+ "TX - Corpus Christi": {
+  "lat": 27.769,
+  "lng": -97.426
+ },
+ "TX - Dallas/Fort Worth": {
+  "lat": 32.788,
+  "lng": -96.79
+ },
+ "TX - El Paso": {
+  "lat": 31.723,
+  "lng": -106.344
+ },
+ "TX - Houston": {
+  "lat": 29.793,
+  "lng": -95.417
+ },
+ "TX - McAllen": {
+  "lat": 26.222,
+  "lng": -98.229
+ },
+ "TX - San Antonio": {
+  "lat": 29.464,
+  "lng": -98.498
+ },
+ "TX - Taft-Portland": {
+  "lat": 27.893,
+  "lng": -97.317
+ },
+ "Uganda - Jinja": {
+  "lat": 0.439,
+  "lng": 33.203
+ },
+ "Uganda - Kabale": {
+  "lat": -1.249,
+  "lng": 29.99
+ },
+ "Uganda - Rubanda": {
+  "lat": -1.249,
+  "lng": 29.99,
+  "approx": true
+ },
+ "VA - Fredericksburg": {
+  "lat": 38.304,
+  "lng": -77.504
+ },
+ "VA - Great Falls/NOVA": {
+  "lat": 39.004,
+  "lng": -77.308
+ },
+ "VA - Leesburg": {
+  "lat": 39.114,
+  "lng": -77.567
+ },
+ "VA - Manassas": {
+  "lat": 38.749,
+  "lng": -77.471
+ },
+ "VA - Newport News": {
+  "lat": 37.119,
+  "lng": -76.502
+ },
+ "Vanuatu": {
+  "lat": -17.736,
+  "lng": 168.314
+ },
+ "WA - Western Washington": {
+  "lat": 47.598,
+  "lng": -122.329
+ },
+ "WI - Milwaukee": {
+  "lat": 43.047,
+  "lng": -87.952
+ },
+ "WY - Casper": {
+  "lat": 42.854,
+  "lng": -106.331
+ },
+ "WY - Gillette": {
+  "lat": 44.172,
+  "lng": -105.514
+ },
+ "WY - Laramie": {
+  "lat": 41.371,
+  "lng": -105.624
+ }
+}

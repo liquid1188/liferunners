@@ -12,11 +12,46 @@ permalink: /chapters/
   </div>
 </header>
 
-{# Finding a chapter comes first. The full list stays folded until someone searches or asks for it. #}
+{# Team finder: a map of every chapter, nearest first once a visitor gives a ZIP, a city, or (after a consent step) their location. #}
+<link rel="stylesheet" href="/css/leaflet.css">
+<section class="wrap tf" id="find" data-teamfinder>
+  <div class="tf__head">
+    <h2 class="h2">Find your team</h2>
+    <p class="tf__lede">Enter a ZIP code or a city to see the LIFE Runners chapters closest to you.</p>
+  </div>
+  <div class="tf__bar">
+    <form class="tf__search" data-tf-form role="search">
+      <label class="sr" for="tf-q">ZIP code, city and state, or chapter name</label>
+      <input id="tf-q" type="search" data-tf-q placeholder="ZIP code, or city and state" autocomplete="postal-code" enterkeyhint="search">
+      <button type="submit" class="btn btn--blue">Find teams</button>
+    </form>
+    <button type="button" class="tf__me" data-tf-me aria-expanded="false" aria-controls="tf-consent"><span class="tf__pin" aria-hidden="true"></span>Use my location</button>
+  </div>
+  <div class="tf__consent" id="tf-consent" data-tf-consent hidden>
+    <p><b>Share your location?</b> Your browser will ask for permission next. Your location is used only on this page, to sort teams by distance. It is never saved or sent to LIFE Runners.</p>
+    <div class="tf__consent-btns"><button type="button" class="btn btn--blue" data-tf-allow>Share my location</button><button type="button" class="btn btn--ghost" data-tf-cancel>Not now</button></div>
+  </div>
+  <p class="tf__status" data-tf-status aria-live="polite"></p>
+  <div class="tf__grid">
+    <div class="tf__map" data-tf-map role="region" aria-label="Map of LIFE Runners chapters"></div>
+    <div class="tf__side">
+      <ol class="tf__list" data-tf-list></ol>
+      <div class="tf__none" data-tf-none hidden>
+        <b>No chapter near you yet.</b>
+        <p>Five registered teammates and a leader can start one.</p>
+        <a class="arrow" href="#start">Start a chapter</a>
+      </div>
+    </div>
+  </div>
+  <a href="/join/" data-tf-join hidden></a><a href="/js/places.json" data-tf-places hidden></a>
+  {% set tf = [] %}{% for c in forms.chapters %}{% if chaptergeo[c] %}{% set tf = (tf.push({ id: c, lat: chaptergeo[c].lat, lng: chaptergeo[c].lng, approx: chaptergeo[c].approx or false }), tf) %}{% endif %}{% endfor %}
+  <script type="application/json" data-tf-data>{{ tf | dump | safe }}</script>
+</section>
+
 {% set groups = forms.chapters | chapterGroups %}
-<section class="wrap finder" id="find" data-finder>
+<section class="wrap finder" data-finder>
   <div class="finder__head">
-    <h2 class="h2">Find a chapter</h2>
+    <h2 class="h3">Every chapter, by state and nation</h2>
     <label class="ylist__q finder__q"><span class="sr">Search chapters</span><input type="search" data-q placeholder="Search by city, state, or nation" autocomplete="off"></label>
   </div>
   <p class="muted">These are the chapters on the Join form. Pick yours when you sign up. <a href="/join/">Join the Team</a>, or <a href="/chapters/elite/">read about the Elite chapter</a>.</p>
@@ -84,3 +119,5 @@ permalink: /chapters/
     </div>
   </div>
 </section>
+
+<script src="/js/leaflet.js" defer></script><script src="/js/teamfinder.js?v={{ buildId }}" defer></script>
