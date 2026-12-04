@@ -41,6 +41,10 @@ async function build() {
   for (const p of raw.posts) { const plainPath = `/${p.slug}/`; postPath[p.id] = taken.has(plainPath) ? `/${p.slug}-update/` : plainPath; }
   const known = new Set([...taken, ...Object.values(postPath)].map((s) => s.toLowerCase()));
   const { clean, mapHref } = makeCleaner({ moved, known });
+  // Devotions and team updates: links and pictures that are gone for good are dropped (data/deadlinks.json, from scripts/check_links.py).
+  const deadFile = new URL("../../data/deadlinks.json", import.meta.url);
+  const dead = new Set(fs.existsSync(deadFile) ? JSON.parse(fs.readFileSync(deadFile, "utf8")).urls : []);
+  const { clean: cleanPost } = makeCleaner({ moved, known, dead });
 
   // Posts. A post that is password-protected in WordPress (board minutes, for one) stays there: the feed gives only its title, and it is not public.
   const posts = raw.posts.filter((p) => !p.content.protected).map((p) => {
@@ -49,7 +53,7 @@ async function build() {
     const title = plain(p.title.rendered);
     const by = kind === "devotion" ? (title.match(/\)\s+by\s+(.+)$/i) || title.match(/\sby\s+([^()]+)$/i) || [])[1] || "" : "";
     return { id: p.id, slug: p.slug, path: postPath[p.id], kind, date: p.date.slice(0, 10), year: Number(p.date.slice(0, 4)), title, by: by.trim(),
-      excerpt: plain(p.excerpt.rendered).replace(/\s*(?:\[…\]|…|\[&hellip;\])\s*$/, "…"), html: clean(p.content.rendered) };
+      excerpt: plain(p.excerpt.rendered).replace(/\s*(?:\[…\]|…|\[&hellip;\])\s*$/, "…"), html: cleanPost(p.content.rendered) };
   }).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.id - a.id));
   const of = (k) => posts.filter((p) => p.kind === k);
   // Newer and older neighbours within the same kind, for the links at the foot of a post

@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import { parse } from "node-html-parser";
 
@@ -216,6 +217,18 @@ export default function (eleventyConfig) {
       .split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<textarea[\s\S]*?<\/textarea>)/g)
       .map((part, i) => (i % 2 ? part : mark(part)))
       .join("");
+  });
+  // Links and pictures found gone for good (data/deadlinks.json) stop being links everywhere except Media and Dr. Pat,
+  // whose press lists wait for Pat's call. The words stay.
+  const deadPath = new URL("./data/deadlinks.json", import.meta.url);
+  const deadSet = new Set(fs.existsSync(deadPath) ? JSON.parse(fs.readFileSync(deadPath, "utf8")).urls : []);
+  const unesc = (s) => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  eleventyConfig.addTransform("deadLinks", function (content) {
+    const url = this.page.url || "";
+    if (!(this.page.outputPath || "").endsWith(".html") || /^\/(media|dr-pat)\//.test(url)) return content;
+    return content
+      .replace(/<a\b[^>]*\bhref="(https?:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (all, h, inner) => (deadSet.has(unesc(h)) ? inner : all))
+      .replace(/<img\b[^>]*\bsrc="(https?:\/\/[^"]+)"[^>]*>/g, (all, h) => (deadSet.has(unesc(h)) ? "" : all));
   });
   eleventyConfig.addGlobalData("buildId", () => Date.now().toString(36));
 
