@@ -1264,6 +1264,7 @@ article.wrap.prose>*{max-width:46rem}
 .giveform__trust{display:grid;gap:.5rem;margin:0 0 1rem}
 .giveform__trust a{display:block;border:1.5px solid var(--line);border-radius:var(--r-s);padding:.8rem 1rem;font-weight:600;text-decoration:none;transition:border-color .15s,background .15s}
 .giveform__trust a:hover{border-color:var(--blue);background:var(--sky)}
+.giveform__also{margin:.9rem 0 0}
 @media (max-width:860px){.giveform{grid-template-columns:minmax(0,1fr)}}
 .about__more,.featured__links{display:flex;flex-wrap:wrap;gap:.75rem 2rem;margin:2rem 0 0}
 .scene__cta--tight{margin:0;justify-content:flex-end}

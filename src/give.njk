@@ -32,6 +32,8 @@ permalink: /give/
   <aside class="giveform__side">
     <p class="giveform__trust">{% for t in site.trust %}<a href="{{ t.url }}" target="_blank" rel="noopener">{{ t.label }}</a>{% endfor %}</p>
     <p class="muted">Mail a check to LIFE Runners, {{ site.mailing }}. Gifts are tax-deductible.</p>
+    {# The Venmo link is the one on Pat's own Give page #}
+    {% if site.venmoUrl %}<p class="giveform__also"><a class="arrow" href="{{ site.venmoUrl }}" target="_blank" rel="noopener">Give with Venmo</a></p>{% endif %}
   </aside>
 </section>
 

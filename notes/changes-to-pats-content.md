@@ -49,7 +49,13 @@ A running list for the email to Pat, so he is told every change to his content. 
 - Search. A new Search page, reached from the menu and the footer. It lists the site's own pages first, then team updates, then devotions.
 - Home. The two chapter cards no longer show 89 and 301. Those counts stay on the Chapters page, where he has them. The home page keeps his counter (389).
 - Chapters page. His opening sentence, "LIFE Runners has 383 chapters with 25,600+ teammates ages .1 to 101 in 4,061 cities across 53 nations", is not carried. The draft uses his home counters on Home and Join, and his list of nations is on the About page.
-- Menu. Dr. Pat stays in the top menu, as on his site.
+- Menu (changed in Andrew's other chat). The top menu is About, Chapters, Events, Faith, Media, and Help, with Search, Give, and Join beside it. His Dr. Pat pages now sit under Media as Watch Dr. Pat speak and Invite Dr. Pat to speak. Gear is in the footer list. On his site Dr. Pat and Gear are top menu items.
+- Help page (other chat). Each 24 hour number now says who it is for. 844-289-HOPE is healing after abortion, call or text. 800-848-LOVE is pregnancy help. "24 hours every day" now reads "24 hours a day". Support After Abortion now shows its phone number. The teammate outreach section moved from Help to the Chapters page.
+- Chapters page (other chat). The bulletin announcement highlights the part a chapter leader fills in.
+- Home (other chat). The film at the top is a new 36 second loop cut from his Relay footage. It has no pause button.
+- Prayer Wall (other chat). The note saying the draft does not send prayers is gone.
+- The More pages cards at the foot of each page are gone (other chat).
+- Give page. His Venmo button is now on the draft as a Give with Venmo link beside the giving form. It was left off before. Every way to give on his page is now on the draft, each with his own link or address.
 - Chapters page. A team finder now sits above the chapter list (built in Andrew's other chat the same evening). A visitor types a ZIP code or a city, or shares a location after a consent step, and sees the nearest chapters on a map. Each chapter is placed at its city, from the chapter names on his Join form. Six that are not a city sit at the middle of their state and are marked as a general area. The map picture comes from Esri.
 - Links to other sites. The small arrow after a link now stays on the same line as its last word.
 
