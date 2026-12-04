@@ -1,51 +1,78 @@
 """Cut the hero film and prepare photos from the live liferunners.org.
 Needs ffmpeg and Pillow. Run from the project root: python3 scripts/prepare_media.py
+To redo one part only, name it: python3 scripts/prepare_media.py film
 Source files are cached in /tmp/lr-orig and are not part of the site."""
 import os, subprocess, sys, urllib.request
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 
 U = "https://www.liferunners.org/wp-content/uploads/"
+AGENT = "LIFERunnersSiteBuild/1.0 (static site build for liferunners.org by Lickity Split Web Design)"
 SRC = "/tmp/lr-orig"; IMG = "src/images"; MEDIA = "src/film"
 for d in (SRC, IMG, MEDIA): os.makedirs(d, exist_ok=True)
+ONLY = set(sys.argv[1:])
+def want(part): return not ONLY or part in ONLY
 
 def fetch(path):
     f = os.path.join(SRC, path.split("/")[-1])
     if not os.path.exists(f) or os.path.getsize(f) < 1000:
-        req = urllib.request.Request(U + path, headers={"User-Agent": "Mozilla/5.0"})
-        open(f, "wb").write(urllib.request.urlopen(req, timeout=180).read())
+        req = urllib.request.Request(U + path, headers={"User-Agent": AGENT})
+        with urllib.request.urlopen(req, timeout=600) as r, open(f + ".part", "wb") as out:
+            while True:
+                chunk = r.read(1 << 20)
+                if not chunk: break
+                out.write(chunk)
+        os.replace(f + ".part", f)
     return f
 
 def webp(im, name, q=86):
     im.save(f"{IMG}/{name}.webp", "WEBP", quality=q, method=6)
     print(name, im.size, os.path.getsize(f"{IMG}/{name}.webp") // 1024, "KB")
 
-# 1. Hero film: four shots from the 2019 relay finish video, no sound.
-film = fetch("2019/09/Relay-Finish-1-min.mp4")
-shots = [(50.60, 54.60), (28.24, 32.00), (36.92, 40.60), (47.00, 50.44)]   # cheering teammates first
-fade = 0.4
-parts, chain, total = [], "", 0.0
-for i, (a, b) in enumerate(shots):
-    parts.append(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS,fps=25[s{i}]")
-prev = "s0"; total = shots[0][1] - shots[0][0]
-for i in range(1, len(shots)):
-    off = round(total - fade, 3)
-    parts.append(f"[{prev}][s{i}]xfade=transition=fade:duration={fade}:offset={off}[x{i}]")
-    prev = f"x{i}"; total = total + (shots[i][1] - shots[i][0]) - fade
-for h, crf in ((480, 31), (720, 29), (1080, 30)):
-    w = round(h * 16 / 9 / 2) * 2
-    fc = ";".join(parts) + f";[{prev}]scale={w}:{h}:flags=lanczos,format=yuv420p[out]"
-    out = f"{MEDIA}/hero-{h}.mp4"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", film, "-filter_complex", fc, "-map", "[out]", "-an",
-                    "-c:v", "libx264", "-preset", "slow", "-crf", str(crf), "-profile:v", "high", "-movflags", "+faststart", out], check=True)
-    print(out, os.path.getsize(out) // 1024, "KB")
-poster = os.path.join(SRC, "hero-poster.png")
-# The still shown before the film plays is the film's own first frame, so nothing jumps when it starts.
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(shots[0][0]), "-i", film, "-frames:v", "1", poster], check=True)
-p = Image.open(poster).convert("RGB")
-webp(p, "hero-poster", 82)
-webp(p.resize((960, 540), Image.LANCZOS), "hero-poster-960", 80)
+# 1. Hero film: four shots from the three-minute 2019 relay finish film on Pat's site, no sound.
+#    Each shot: start, end, and where the square phone version is cut from the wide frame (pixels from the left).
+#    Order: teammates wave the relay in, the relay arrives under the banner, the message on a jersey, everyone walks on.
+#    The grain filter (hqdn3d) is there to keep the files small; the film plays behind a tint.
+if want("film"):
+    long_film = fetch("videos/Relay-Finish-3-min.mp4")
+    shots = [(92.08, 96.17, 430), (125.21, 129.71, 560), (50.16, 52.79, 40), (69.75, 74.67, 130)]
+    fade = 0.4
+    # Each shot is its own input, so ffmpeg reads only those seconds instead of holding the whole film in memory.
+    inputs = []
+    for a, b, x0 in shots: inputs += ["-ss", str(a), "-t", str(round(b - a, 3)), "-i", long_film]
+    def graph(shape):
+        parts = []
+        for i, (a, b, x0) in enumerate(shots):
+            parts.append(f"[{i}:v]setpts=PTS-STARTPTS,fps=24,hqdn3d=2:1.5:5:5,{shape(x0)},format=yuv420p[s{i}]")
+        prev = "s0"; total = shots[0][1] - shots[0][0]
+        for i in range(1, len(shots)):
+            parts.append(f"[{prev}][s{i}]xfade=transition=fade:duration={fade}:offset={round(total - fade, 3)}[x{i}]")
+            prev = f"x{i}"; total += (shots[i][1] - shots[i][0]) - fade
+        return ";".join(parts), prev
+    cuts = (("hero-1080", lambda x0: "scale=1920:1080:flags=lanczos", 32),
+            ("hero-720", lambda x0: "scale=1280:720:flags=lanczos", 30),
+            ("hero-sq", lambda x0: f"crop=1080:1080:{x0}:0,scale=720:720:flags=lanczos", 30))   # phones show a square
+    for name, shape, crf in cuts:
+        fc, last = graph(shape)
+        out = f"{MEDIA}/{name}.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "-map", f"[{last}]", "-an",
+                        "-c:v", "libx264", "-preset", "slow", "-crf", str(crf), "-profile:v", "high", "-pix_fmt", "yuv420p",
+                        "-threads", "2", "-movflags", "+faststart", out], check=True)
+        print(out, os.path.getsize(out) // 1024, "KB")
+    # The still shown before the film plays is the film's own first frame, so nothing jumps when it starts.
+    poster = os.path.join(SRC, "hero-poster.png")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(shots[0][0]), "-i", long_film, "-frames:v", "1", poster], check=True)
+    p = Image.open(poster).convert("RGB")
+    webp(p, "hero-poster", 80)
+    x0 = shots[0][2]
+    webp(p.crop((x0, 0, x0 + 1080, 1080)), "hero-poster-sq", 80)
+    # The relay page shows the one-minute film with its own still.
+    film = fetch("2019/09/Relay-Finish-1-min.mp4")
+    still = os.path.join(SRC, "relay-finish-poster.png")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "30.0", "-i", film, "-frames:v", "1", still], check=True)
+    webp(Image.open(still).convert("RGB"), "relay-finish-poster", 80)
 
 # 2. The real jersey, front and back, cut out from its white background.
+if ONLY and "photos" not in ONLY: sys.exit(0)
 j = Image.open(fetch("2024/08/LR-jersey-high-res-scaled.jpg")).convert("RGB")
 r, g, b = j.split()
 low = ImageChops.darker(ImageChops.darker(r, g), b)            # min of the three channels
@@ -121,6 +148,7 @@ c2 = p2.crop((0, int(H2 * 0.06), W2, int(H2 * 0.06) + int(W2 * 5 / 4))).resize((
 webp(c2, "pope-leo-jacket", 84)
 
 # 7. A still from the film for pages that need a team photo
+film = fetch("2019/09/Relay-Finish-1-min.mp4")
 still = os.path.join(SRC, "huddle.png")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "45.0", "-i", film, "-frames:v", "1", still], check=True)
 webp(Image.open(still).convert("RGB"), "huddle-prayer", 84)

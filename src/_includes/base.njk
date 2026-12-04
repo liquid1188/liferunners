@@ -65,10 +65,11 @@
 {% if on %}
 <nav class="onward" aria-labelledby="onward-h">
   <div class="wrap">
-    <h2 class="onward__h" id="onward-h">Keep going</h2>
+    <h2 class="onward__h" id="onward-h">More pages</h2>
     <ul>
+      {# Each card names the page it opens and says what is on it. The words come from the "whatis" data file. #}
       {% for o in on %}{% if not (o.url == "/banquet/" and not banquet.show) %}
-      <li><a href="{{ o.url or site[o.site] }}"{% if not o.url %} target="_blank" rel="noopener"{% endif %}><small>{{ o.group }}</small><b>{{ o.label }}</b><span class="chip{% if not o.url %} chip--out{% endif %}" aria-hidden="true"></span></a></li>
+      <li><a href="{{ o.url or site[o.site] }}"{% if not o.url %} target="_blank" rel="noopener"{% endif %}><b>{{ o.label }}</b>{% if whatis[o.url] %}<span class="onward__what">{{ whatis[o.url] }}</span>{% endif %}<span class="chip{% if not o.url %} chip--out{% endif %}" aria-hidden="true"></span></a></li>
       {% endif %}{% endfor %}
     </ul>
   </div>

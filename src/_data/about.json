@@ -3,33 +3,23 @@
   "jersey": [
     {
       "mark": "Cross",
-      "text": "The Trinity is represented on the front. The Cross reminds us that we are All In Christ.",
-      "x": 23,
-      "y": 50
+      "text": "The Trinity is represented on the front. The Cross reminds us that we are All In Christ."
     },
     {
       "mark": "Dove",
-      "text": "A symbol of the Holy Spirit bringing confidence, healing, and peace for our mission.",
-      "x": 42,
-      "y": 27.5
+      "text": "A symbol of the Holy Spirit bringing confidence, healing, and peace for our mission."
     },
     {
       "mark": "Jer 1:5",
-      "text": "God the Father declaring, \"Before I formed you in the womb, I knew you.\"",
-      "x": 12.8,
-      "y": 33.5
+      "text": "God the Father declaring, \"Before I formed you in the womb, I knew you.\""
     },
     {
       "mark": "Back",
-      "text": "\"REMEMBER The Unborn\", the message we carry to encourage our culture to choose life.",
-      "x": 55,
-      "y": 19.5
+      "text": "\"REMEMBER The Unborn\", the message we carry to encourage our culture to choose life."
     },
     {
       "mark": "Blue",
-      "text": "Mary's complete yes to God the giver of eternal life.",
-      "x": 27.5,
-      "y": 73
+      "text": "Mary's complete yes to God the giver of eternal life."
     }
   ],
   "history": [
@@ -124,6 +114,7 @@
   ],
   "messaging": {
     "title": "Messaging",
+    "lead": "How the message goes out.",
     "groups": [
       {
         "name": "Chapters",

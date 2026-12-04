@@ -6,25 +6,25 @@ permalink: /chapters/
 ---
 <header class="pagehead">
   <div class="wrap">
-    <p class="eyebrow">Chapters</p>
-    <h1>Huddle up in jerseys.</h1>
+    <h1>Chapters</h1>
+    <p class="deck">Huddle up in jerseys.</p>
     <p class="lede">{{ chapters.intro }}</p>
   </div>
 </header>
 
 <section class="wrap chaptertypes">
   {# Counts and wording are read from the Chapters page in WordPress #}
-  <article data-reveal>
+  <article id="city" data-reveal>
     <p class="chaptertypes__count">{{ live.chapters.city }}</p>
     <h2>{{ chapters.city.title }}</h2>
     <p>{{ live.chapters.cityHtml | safe }}</p>
   </article>
-  <article data-reveal>
+  <article id="school" data-reveal>
     <p class="chaptertypes__count">{{ live.chapters.school }}</p>
     <h2>{{ chapters.school.title }}</h2>
     <p>{{ live.chapters.schoolHtml | safe }}</p>
   </article>
-  <aside class="chaptertypes__start" data-reveal>
+  <aside id="start" class="chaptertypes__start" data-reveal>
     <h2>Start a chapter</h2>
     <p>Send the names of five registered teammates and your designated leader.</p>
     <a class="btn btn--blue" href="mailto:{{ site.email }}?subject=New%20LIFE%20Runners%20chapter">Email {{ site.email }}</a>

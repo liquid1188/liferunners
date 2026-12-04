@@ -53,10 +53,14 @@
       t.addEventListener('click', function () { if (v.paused) { userPaused = false; v.play().catch(noop); } else { userPaused = true; v.pause(); } });
       v.addEventListener('play', label); v.addEventListener('pause', label);
     }
+    v.addEventListener('playing', function () { film.classList.add('is-playing'); });
     if (!reduce && !saver && hasIO) {
+      var seen = false, go = function () { if (seen && !userPaused && v.paused) v.play().catch(noop); };
       new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { if (!userPaused) v.play().catch(noop); } else if (!v.paused) v.pause(); });
+        es.forEach(function (e) { seen = e.isIntersecting; if (seen) go(); else if (!v.paused) v.pause(); });
       }, { threshold: 0.12 }).observe(v);
+      /* Some phones refuse to start a film until the first touch. Try once more then. */
+      d.addEventListener('touchstart', go, { once: true, passive: true });
     }
     label();
   });
@@ -70,27 +74,6 @@
       if (!es[0].isIntersecting) return;
       m.classList.add('is-drawn'); if (kick) kick.classList.add('is-drawn'); o.disconnect();
     }, { threshold: 0.4 }).observe(m);
-  });
-
-  /* Jersey: a number on the picture and its line in the key light up together */
-  all('[data-jersey]').forEach(function (f) {
-    var rings = all('.jfig__ring', f), keys = all('.jfig__key li', f);
-    var on = function (n, scroll) {
-      rings.forEach(function (r) { r.classList.toggle('is-on', r.dataset.j === n); });
-      keys.forEach(function (k) {
-        var m = k.dataset.j === n; k.classList.toggle('is-on', m);
-        if (m && scroll && matchMedia('(max-width: 900px)').matches) k.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
-      });
-    };
-    rings.forEach(function (r) {
-      r.addEventListener('click', function () { on(r.dataset.j, true); });
-      r.addEventListener('mouseenter', function () { on(r.dataset.j); });
-      r.addEventListener('focus', function () { on(r.dataset.j); });
-    });
-    keys.forEach(function (k) {
-      k.addEventListener('mouseenter', function () { on(k.dataset.j); });
-      k.addEventListener('click', function () { on(k.dataset.j); });
-    });
   });
 
   /* Lists by year (talks, media): pick a year, search by keyword, or show only rows with a link */
@@ -121,7 +104,7 @@
         if (y) { nn.textContent = per[y]; b.classList.toggle('is-empty', !per[y]); b.setAttribute('aria-label', y + ', ' + say(per[y])); } else nn.textContent = total;
       });
       if (ys) ys.value = year;
-      c.textContent = say(n) + (year ? ' in ' + year : '') + (only ? ' with a link' : '') + (words.length ? ' for “' + q.value.trim() + '”' : '');
+      c.textContent = say(n) + (year ? ' in ' + year : '') + (only ? ' you can open' : '') + (words.length ? ' for “' + q.value.trim() + '”' : '');
       none.hidden = rows > 0; more.hidden = rows <= shown;
     };
     var pick = function (y) { year = y; limit = 40; run(); };

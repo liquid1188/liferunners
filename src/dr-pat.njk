@@ -11,7 +11,7 @@ permalink: /dr-pat/
       <p class="eyebrow">Founder and president</p>
       <h1>Invite Dr.&nbsp;Pat to speak</h1>
       <p class="lede">{{ speaking.intro }}</p>
-      <div class="hero__cta"><a class="btn btn--blue" href="mailto:{{ site.email }}?subject=Speaking%20invitation%20for%20Dr.%20Pat">Book Dr. Pat</a><a class="btn btn--ghost" href="#watch">Watch Dr. Pat speak</a></div>
+      <div class="hero__cta"><a class="btn btn--blue" href="mailto:{{ site.email }}?subject=Speaking%20invitation%20for%20Dr.%20Pat">Email to book Dr. Pat</a><a class="btn btn--ghost" href="#watch">Watch Dr. Pat speak</a></div>
     </div>
     <img src="/images/dr-pat-castle.webp" alt="Dr. Pat Castle" width="690" height="862">
   </div>
@@ -27,22 +27,23 @@ permalink: /dr-pat/
         <h2 class="h2">{{ v.title }}</h2>
         <p class="watch__meta">{{ v.where }}, <span class="nb">{{ v.date }}</span></p>
         <p>{{ speaking.booking }}</p>
-        <a class="btn btn--white" href="mailto:{{ site.email }}?subject=Speaking%20invitation%20for%20Dr.%20Pat">Book Dr. Pat</a>
+        <a class="btn btn--white" href="mailto:{{ site.email }}?subject=Speaking%20invitation%20for%20Dr.%20Pat">Email to book Dr. Pat</a>
       </div>
     </div>
     <ul class="watch__more">
-      {% for v in featured.speaking %}{% if not loop.first %}{% set vTitle = "Dr. Pat Castle: " + v.title %}
+      {# The first video is the pick and shows large. The rest run newest first. #}
+      {% for v in featured.speaking.slice(1) | newest %}{% set vTitle = "Dr. Pat Castle: " + v.title %}
       <li><figure class="video">{% include "video.njk" %}<figcaption>{% if v.by %}<span class="video__src">{{ v.by }}</span>{% endif %}<b>{{ v.title }}</b>{{ v.where }}<span class="video__when">{{ v.date }}</span></figcaption></figure></li>
-      {% endif %}{% endfor %}
+      {% endfor %}
     </ul>
-    <p class="watch__links"><a class="arrow arrow--light" href="{{ speaking.video }}">Dr. Pat speaking (video)</a>{% for s in site.social %}{% if s.label == "YouTube" %}<a class="arrow arrow--light" href="{{ s.url }}" target="_blank" rel="noopener">More on YouTube</a>{% endif %}{% endfor %}</p>
+    <p class="watch__links"><a class="arrow arrow--light" href="{{ speaking.video }}" target="_blank" rel="noopener">Dr. Pat speaking, a short video</a>{% for s in site.social %}{% if s.label == "YouTube" %}<a class="arrow arrow--light" href="{{ s.url }}" target="_blank" rel="noopener">More on YouTube</a>{% endif %}{% endfor %}</p>
   </div>
 </section>
 
 <section class="wrap twocol twocol--top">
   <div>
     <h2 class="h2">Talks</h2>
-    <p class="muted">Banquet, conference, school, church.</p>
+    <p class="muted">For your banquet, conference, school, or church.</p>
     <ol class="talks">{% for t in speaking.topics %}<li>{{ t }}</li>{% endfor %}</ol>
     <blockquote class="pull"><p>“{{ speaking.quote }}”</p></blockquote>
   </div>
@@ -56,7 +57,7 @@ permalink: /dr-pat/
 <section id="talks" class="band band--paper">
   <div class="wrap">
     <h2 class="h2">{{ wp.talks | held | length }} talks and events since 2011</h2>
-    <p class="muted">Banquets, conferences, school assemblies, marches, and retreats, newest first. Rows with a Watch, Listen, or Read button open a recording or article. Radio, TV, and press are on the <a href="/media/">Media page</a>.</p>
+    <p class="muted">Banquets, conferences, school assemblies, marches, and retreats, newest first. A row with a button opens a video, audio, or article in a new tab. A row without one has no recording online. Radio, TV, and press are on the <a href="/media/">Media page</a>.</p>
     {% set list = wp.talks %}{% set one = "talk" %}{% set many = "talks" %}
     {% include "yearlist.njk" %}
   </div>

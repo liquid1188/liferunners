@@ -1,6 +1,7 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import { parse } from "node-html-parser";
 
+const AUDIO = /soundcloud|spreaker|podbean|omny\.fm|podcasts\.apple|spotify\.com|anchor\.fm|iheart|blogtalkradio|relevantradio|saintjosephradio|realpresenceradio|bottradionetwork|haroldhendrick|ondemand\.ewtn|teleseminar|\.(mp3|m4a)(\?|$)/;
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
   eleventyConfig.ignores.add("src/admin/**");
@@ -28,17 +29,26 @@ export default function (eleventyConfig) {
     try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; }
   });
   // What a link opens, so list rows can say Watch, Listen, or Read.
+  // What a list row opens. The words on its button say what it is, so nobody taps to find out.
   eleventyConfig.addFilter("linkKind", (url, title, outlet) => {
     const u = (url || "").toLowerCase(), t = ((title || "") + " " + (outlet || "")).toLowerCase();
     if (!u) return { kind: "", verb: "" };
-    if (u.startsWith("/")) return { kind: "open", verb: "Open" };          // a page of this site
+    if (u.startsWith("/")) return { kind: "open", verb: "Open page" };          // a page of this site
     const video = /youtu\.?be|vimeo\.com|rumble\.com|\.(mp4|mov|m4v)(\?|$)|facebook\.com\/.*(videos|watch)|fb\.watch|\/episodes\//.test(u);
-    const audio = /soundcloud|spreaker|podbean|omny\.fm|podcasts\.apple|spotify\.com|anchor\.fm|iheart|blogtalkradio|relevantradio|saintjosephradio|realpresenceradio|bottradionetwork|haroldhendrick|ondemand\.ewtn|teleseminar|\.(mp3|m4a)(\?|$)/.test(u);
-    if (video) return { kind: "video", verb: "Watch" };
+    const audio = AUDIO.test(u);
+    if (video) return { kind: "video", verb: "Watch video" };
     if (audio || (/podcast/.test(t) && !/video/.test(t))) return { kind: "audio", verb: "Listen" };
-    if (/\.pdf(\?|$)|digitaleditions|evergreeneditions|axmag/.test(u)) return { kind: "read", verb: "Read" };
-    if (/drive\.google|facebook\.com|liferunners\.org/.test(u)) return { kind: "open", verb: "Open" };
-    return { kind: "read", verb: "Read" };
+    if (/\.pdf(\?|$)/.test(u)) return { kind: "read", verb: "Read PDF" };
+    if (/digitaleditions|evergreeneditions|axmag/.test(u)) return { kind: "read", verb: "Read article" };
+    if (/facebook\.com/.test(u)) return { kind: "open", verb: "See post" };
+    if (/drive\.google/.test(u)) return { kind: "open", verb: "Open file" };
+    if (/liferunners\.org/.test(u)) return { kind: "open", verb: "Open page" };
+    return { kind: "read", verb: "Read article" };
+  });
+  // Newest first, by a date written like "4 Dec 2025". Items without a date keep their place at the end.
+  eleventyConfig.addFilter("newest", (list) => {
+    const when = (i) => Date.parse(String((i && i.date) || "").replace(/(\d+)(st|nd|rd|th)/, "$1")) || 0;
+    return [...(list || [])].sort((a, b) => when(b) - when(a));
   });
   eleventyConfig.addFilter("count", (n, one, many) => `${n} ${n === 1 ? one : many}`);
   // "10am, Thurs, Sep 2nd" -> "Sep 2nd"
@@ -129,6 +139,24 @@ export default function (eleventyConfig) {
     return content
       .split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<title>[\s\S]*?<\/title>|<textarea[\s\S]*?<\/textarea>|<option[\s\S]*?<\/option>|<[^>]+>)/g)
       .map((part, i) => (i % 2 ? part : part.replace(keep, "<no-break>$1</no-break>")))
+      .join("");
+  });
+  // Every link that leaves this site opens in a new tab. A plain text link also gets the class "out", which draws a small arrow after it.
+  eleventyConfig.addTransform("outsideLinks", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    const mark = (html) => html.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/g, (all, attrs, inner) => {
+      const href = (/\bhref="([^"]*)"/.exec(attrs) || [])[1] || "";
+      if (!/^(https?:)?\/\//i.test(href)) return all;
+      let a = attrs;
+      if (!/\btarget=/.test(a)) a += ' target="_blank"';
+      if (!/\brel=/.test(a)) a += ' rel="noopener"';
+      const textOnly = !/<(?!\/?(?:no-break|em|strong|b|i)\b)/i.test(inner);
+      if (textOnly && inner.trim() && !/\bclass=/.test(a) && !inner.includes("\u2197")) a += ' class="out"';
+      return `<a${a}>${inner}</a>`;
+    });
+    return content
+      .split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<textarea[\s\S]*?<\/textarea>)/g)
+      .map((part, i) => (i % 2 ? part : mark(part)))
       .join("");
   });
   eleventyConfig.addGlobalData("buildId", () => Date.now().toString(36));

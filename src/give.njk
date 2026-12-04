@@ -7,8 +7,8 @@ permalink: /give/
 <header class="pagehead pagehead--blue">
   <div class="wrap givehead">
     <div>
-      <p class="eyebrow eyebrow--light">Give</p>
-      <h1>Thank you for your holy teamwork.</h1>
+      <h1>Give</h1>
+      <p class="deck">Thank you for your holy teamwork.</p>
       <p class="lede">{{ give.intro }}</p>
       <div class="hero__cta"><a class="btn btn--white" href="#give-online">Give online<span class="chip" aria-hidden="true"></span></a><a class="btn btn--line" href="#monthly">Monthly giving</a></div>
       <p class="givehead__trust">{% for t in site.trust %}<a href="{{ t.url }}" target="_blank" rel="noopener">{{ t.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>

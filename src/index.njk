@@ -5,7 +5,25 @@ bodyClass: home
 ---
 {% from "ui.njk" import source %}
 {% set h = home %}
-<section class="hero">
+<section class="hero" data-film>
+  <div class="hero__film">
+    <picture>
+      <source media="(max-width: 760px)" srcset="/images/hero-poster-sq.webp" width="1080" height="1080">
+      <img class="hero__still" src="/images/hero-poster.webp" alt="{{ h.filmAlt }}" width="1920" height="1080" fetchpriority="high">
+    </picture>
+    {# The film is the moving version of the still above. Phones get a square cut. #}
+    <video class="hero__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+      <source media="(max-width: 760px)" src="/film/hero-sq.mp4" type="video/mp4">
+      <source media="(max-width: 1100px)" src="/film/hero-720.mp4" type="video/mp4">
+      <source src="/film/hero-1080.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero__foot">
+    <div class="hero__note">
+      <p>{{ h.filmCaption }}</p>
+      <button type="button" class="filmtoggle" data-film-toggle hidden><i aria-hidden="true"></i><span>Pause film</span></button>
+    </div>
+  </div>
   <div class="hero__in">
     <h1 class="lockup"><span class="lockup__1">{{ h.heroLine1 }}</span><span class="lockup__2">{{ h.heroLine2 }}</span><span class="lockup__3">{{ h.heroVerse }}</span></h1>
     <div class="hero__words">
@@ -13,19 +31,6 @@ bodyClass: home
       <p class="hero__text">{{ h.heroText }}</p>
       <p class="hero__rule">{% for s in h.heroRule | sentences %}<span>{{ s }}</span> {% endfor %}</p>
       <div class="hero__cta"><a class="btn btn--white" href="/join/">Join the Team<span class="chip" aria-hidden="true"></span></a></div>
-    </div>
-  </div>
-  <div class="stage" data-film>
-    <div class="stage__clip">
-      <video class="stage__film" muted loop playsinline preload="none" poster="/images/hero-poster.webp" width="1920" height="1080" aria-label="{{ h.filmAlt }}">
-        <source media="(max-width: 700px)" src="/film/hero-480.mp4" type="video/mp4">
-        <source media="(max-width: 1500px)" src="/film/hero-720.mp4" type="video/mp4">
-        <source src="/film/hero-1080.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div class="stage__cap">
-      <p>{{ h.filmCaption }}</p>
-      <button type="button" class="stage__toggle" data-film-toggle hidden><i aria-hidden="true"></i><span>Pause film</span></button>
     </div>
   </div>
 </section>
@@ -85,8 +90,8 @@ bodyClass: home
       <h2 class="scene__h" id="witness-h">{{ w[0].title }}</h2>
       <p class="scene__p">{{ w[0].text }}</p>
     </header>
-    {% include "jersey.njk" %}
-    <div class="scene__cta"><a class="btn btn--blue" href="{{ w[0].link }}">{{ w[0].linkText }}<span class="chip" aria-hidden="true"></span></a><a class="arrow" href="/gear/">Order shirts, jackets, and more</a></div>
+    {% set jerseyKey = false %}{% include "jersey.njk" %}
+    <div class="scene__cta"><a class="btn btn--blue" href="{{ w[0].link }}">{{ w[0].linkText }}<span class="chip" aria-hidden="true"></span></a><a class="arrow" href="/about/#jersey">What the jersey means</a></div>
   </div>
 </section>
 
@@ -99,7 +104,7 @@ bodyClass: home
       </header>
       <div class="relaygrid__map">
         {% include "crossmap.njk" %}
-        <p class="scene__cap"><b>{{ relay.miles }} miles, four routes, one cross.</b> A simple drawing of the course. <a href="/relay/">See the course map</a></p>
+        <p class="scene__cap"><b>{{ relay.miles }} miles, four routes, one cross.</b> A simple drawing of the course. <a href="/relay/#course">See the course on the Relay page</a></p>
       </div>
       <div class="relaygrid__body">
         <p class="scene__when"><b>{{ relay.title }}</b>{{ relay.dates }}</p>
@@ -126,20 +131,20 @@ bodyClass: home
     <div class="huddle">
       <h3 class="huddle__h">Huddle with teammates</h3>
       <div class="huddle__cards">
-        <a class="huddle__card" href="/chapters/">
+        <a class="huddle__card" href="/chapters/#school">
           <img src="/images/school-chapter-flag-1280.webp" alt="Students in LIFE Runners shirts run behind a school flag" width="1280" height="998" loading="lazy">
           <span class="huddle__count">{{ live.chapters.school }}</span>
           <b>{{ chapters.school.title }}</b>
           <span>On the 1st Wednesday of each month, students wear the shirt at school and huddle to pray the Creed.</span>
         </a>
-        <a class="huddle__card" href="/chapters/">
+        <a class="huddle__card" href="/chapters/#city">
           <img src="/images/relay-legs.webp" alt="A LIFE Runners chapter running together through a park in blue shirts" width="1200" height="675" loading="lazy">
           <span class="huddle__count">{{ live.chapters.city }}</span>
           <b>{{ chapters.city.title }}</b>
           <span>Five teammates and a leader make a chapter. Huddle at least six times a year in jerseys.</span>
         </a>
       </div>
-      <a class="arrow" href="/chapters/">Start or join a chapter</a>
+      <a class="arrow" href="/chapters/#start">Start a chapter</a>
     </div>
   </div>
 </section>

@@ -6,8 +6,8 @@ permalink: /media/
 ---
 <header class="pagehead pagehead--tight">
   <div class="wrap">
-    <p class="eyebrow">Media</p>
-    <h1>Articles, radio, and TV</h1>
+    <h1>Media</h1>
+    <p class="deck">Articles, radio, and TV</p>
     <p class="lede">Press inquiries go to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
   </div>
 </header>
@@ -21,12 +21,12 @@ permalink: /media/
       <figcaption><b>{{ v.outlet }}</b>{{ v.title }}<span class="video__when">{{ v.date }}</span></figcaption>
     </figure>
     <ol class="featured__list">
-      {% for f in featured.media %}{% set k = f.url | linkKind(f.title, f.outlet) %}<li><a href="{{ f.url }}" target="_blank" rel="noopener"><b>{{ f.outlet }}</b><span>{{ f.title }}</span><small>{{ f.date }}, {{ k.verb | lower }}</small><i class="chip chip--out" aria-hidden="true"></i></a></li>{% endfor %}
+      {% for f in featured.media | newest %}{% set k = f.url | linkKind(f.title, f.outlet) %}<li><a href="{{ f.url }}" target="_blank" rel="noopener"><b>{{ f.outlet }}</b><span>{{ f.title }}</span><small>{{ f.date }}, {{ k.verb | lower }}</small><i class="chip chip--out" aria-hidden="true"></i></a></li>{% endfor %}
     </ol>
   </div>
   {% if featured.mediaVideos %}
   <ul class="featured__more">
-    {% for v in featured.mediaVideos %}{% set vTitle = v.outlet + ": " + v.title %}
+    {% for v in featured.mediaVideos | newest %}{% set vTitle = v.outlet + ": " + v.title %}
     <li><figure class="video">{% include "video.njk" %}<figcaption><b>{{ v.outlet }}</b>{{ v.title }}<span class="video__when">{{ v.date }}</span></figcaption></figure></li>
     {% endfor %}
   </ul>
@@ -36,7 +36,7 @@ permalink: /media/
 
 <section class="wrap" id="all">
   <h2 class="h2">{{ wp.media | length }} media appearances since 2011</h2>
-  <p class="muted">Radio, TV, podcast, and press, newest first. Rows with a Watch, Listen, or Read button open the recording or article.</p>
+  <p class="muted">Radio, TV, podcast, and press, newest first. A row with a button opens the video, audio, or article in a new tab. A row without one has no link.</p>
   {% set list = wp.media %}{% set one = "appearance" %}{% set many = "appearances" %}
   {% include "yearlist.njk" %}
 </section>

@@ -153,7 +153,8 @@ collections:
         description: "The year-by-year history and the impact list are read from the History and Impact pages in WordPress. Change them there. The rest of this entry is edited here."
         fields:
           - { name: why, label: "Why LIFE Runners", widget: text }
-          - { name: jersey, label: "Jersey meaning", widget: list, fields: [{ name: mark, label: Mark }, { name: text, label: Meaning, widget: text }, { name: x, label: "Where its number sits on the jersey picture: percent from the left", widget: number, value_type: float, min: 0, max: 100 }, { name: y, label: "Percent from the top", widget: number, value_type: float, min: 0, max: 100 }] }
+          - { name: jersey, label: "Jersey meaning", widget: list, fields: [{ name: mark, label: Mark }, { name: text, label: Meaning, widget: text }] }
+          - { name: messaging, label: "Messaging chart", widget: object, fields: [{ name: title, label: Title }, { name: lead, label: "Line under the title", required: false }, { name: groups, label: Columns, widget: list, summary: "{{fields.name}}", fields: [{ name: name, label: "Column name" }, { name: items, label: Lines, widget: list, field: { name: item, label: Line, widget: string } }] }] }
           - { name: history, label: History, widget: list, summary: "{{fields.year}}", fields: [{ name: year, label: Year }, { name: text, label: Text }] }
           - { name: impactYear, label: Impact year }
           - { name: impact, label: Impact list, widget: list }
@@ -260,8 +261,8 @@ collections:
         label: "Featured videos and stories"
         file: src/_data/featured.json
         fields:
-          - { name: speaking, label: "Dr. Pat page videos", hint: "The first one shows large. Paste any YouTube link.", widget: list, summary: "{{fields.title}} · {{fields.date}}", fields: [{ name: url, label: "YouTube link" }, { name: title, label: Title }, { name: where, label: Where }, { name: date, label: Date }, { name: by, label: "Produced by (shows as a small tag)", widget: select, required: false, options: ["EWTN", "LSNTV", "Diocese of Colorado Springs", "WCAT TV", "Relevant Radio", "Vatican Media"] }] }
-          - { name: mediaVideos, label: "Media page: more featured videos", widget: list, required: false, summary: "{{fields.outlet}} · {{fields.title}}", fields: [{ name: url, label: "YouTube link" }, { name: outlet, label: Outlet }, { name: title, label: Title }, { name: date, label: Date }] }
+          - { name: speaking, label: "Dr. Pat page videos", hint: "The first one shows large. The rest are shown newest first, whatever order they are in here. Paste any YouTube link.", widget: list, summary: "{{fields.title}} · {{fields.date}}", fields: [{ name: url, label: "YouTube link" }, { name: title, label: Title }, { name: where, label: Where }, { name: date, label: Date }, { name: by, label: "Produced by (shows as a small tag)", widget: select, required: false, options: ["EWTN", "LSNTV", "Diocese of Colorado Springs", "WCAT TV", "Relevant Radio", "Vatican Media"] }] }
+          - { name: mediaVideos, label: "Media page: more featured videos", hint: "Shown newest first, whatever order they are in here.", widget: list, required: false, summary: "{{fields.outlet}} · {{fields.title}}", fields: [{ name: url, label: "YouTube link" }, { name: outlet, label: Outlet }, { name: title, label: Title }, { name: date, label: Date }] }
           - name: mediaVideo
             label: "Media page featured video"
             widget: object
@@ -270,7 +271,7 @@ collections:
               - { name: outlet, label: Outlet }
               - { name: title, label: Title }
               - { name: date, label: Date }
-          - { name: media, label: "Media page featured stories", widget: list, summary: "{{fields.outlet}} · {{fields.title}}", fields: [{ name: outlet, label: Outlet }, { name: title, label: Title }, { name: date, label: Date }, { name: url, label: Link }] }
+          - { name: media, label: "Media page featured stories", hint: "Shown newest first, whatever order they are in here.", widget: list, summary: "{{fields.outlet}} · {{fields.title}}", fields: [{ name: outlet, label: Outlet }, { name: title, label: Title }, { name: date, label: Date }, { name: url, label: Link }] }
 
   - name: lists
     label: Media and talks lists

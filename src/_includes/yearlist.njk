@@ -6,7 +6,7 @@
   <div class="ylist__tools">
     <label class="ylist__q"><span class="sr">Search</span><input type="search" data-q placeholder="{{ placeholder or 'Search by keyword, outlet, place, or topic' }}" autocomplete="off"></label>
     <label class="ylist__year"><span class="sr">Year</span><select data-year><option value="">All years</option>{% for g in groups %}<option value="{{ g.year }}">{{ g.year }}, {{ g.n | count(one, many) }}</option>{% endfor %}</select></label>
-    {% if mode != "posts" %}<label class="ylist__linked"><input type="checkbox" data-linked><span>Only ones with a link</span></label>{% endif %}
+    {% if mode != "posts" %}<label class="ylist__linked"><input type="checkbox" data-linked><span>Only ones I can open</span></label>{% endif %}
   </div>
   <div class="yrail" role="group" aria-label="Pick a year" style="--n:{{ groups | length }}">
     <button type="button" class="yrail__all is-on" data-y="" aria-pressed="true"><span>All years</span><small><b data-n>{{ list | held | length }}</b> {{ many }}</small></button>

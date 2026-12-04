@@ -21,7 +21,7 @@ bodyClass: relay
   </div>
 </header>
 
-<section class="scene scene--relay scene--course" aria-labelledby="course-h">
+<section id="course" class="scene scene--relay scene--course" aria-labelledby="course-h">
   <div class="scene__sheet scene__sheet--paper">
     <div class="relaygrid relaygrid--page">
       <header class="relaygrid__head">
@@ -44,7 +44,7 @@ bodyClass: relay
   <figure>
     {% if relay.mapLive %}<a href="{{ relay.mapLive.full }}" target="_blank" rel="noopener"><img src="{{ relay.mapLive.src }}" srcset="{{ relay.mapLive.src }} 1024w, {{ relay.mapLive.full }} 2560w" sizes="(max-width: 1240px) 100vw, 1200px" alt="{{ relay.mapAlt }}" loading="lazy"></a>
     {% else %}<img src="{{ relay.map | replace('.webp','-1280.webp') }}" srcset="{{ relay.map | replace('.webp','-1280.webp') }} 1280w, {{ relay.map }} 2560w" sizes="(max-width: 1240px) 100vw, 1200px" alt="{{ relay.mapAlt }}" width="2560" height="1192" loading="lazy">{% endif %}
-    <figcaption><b>The course map.</b> The drawing above is a simple picture of the four arms. This is the full course.</figcaption>
+    <figcaption><b>The course map.</b> The drawing above is a simple picture of the four arms. This is the full course. Select the map to open it full size.</figcaption>
   </figure>
 </section>
 
@@ -74,13 +74,13 @@ bodyClass: relay
 <section class="wrap twocol twocol--top">
   <div>
     <h2 class="h2">The last mile</h2>
-    <div class="wpvideo"><video controls preload="none" playsinline poster="/images/hero-poster.webp" src="{{ relay.finishVideo }}"></video></div>
+    <div class="wpvideo"><video controls preload="none" playsinline poster="/images/relay-finish-poster.webp" src="{{ relay.finishVideo }}"></video></div>
     <p class="muted">See the last of 12 million steps in the 2019 A-Cross America Relay for Pro-Life. Teamwork to cross the finish line that ends abortion.</p>
     {% for q in relay.quotes %}<blockquote class="pull"><p>“{{ q.quote }}”</p><footer>{{ q.name }}</footer></blockquote>{% endfor %}
   </div>
   <div>
     <h2 class="h2">In the news</h2>
-    <ul class="presslist">{% for p in relay.press %}<li><a href="{{ p.url }}" target="_blank" rel="noopener"><b>{{ p.outlet }}</b> <span>{{ p.date }}</span> {{ p.title }}</a></li>{% endfor %}</ul>
+    <ul class="presslist">{% for p in relay.press %}{% set k = p.url | linkKind(p.title, p.outlet) %}<li><a href="{{ p.url }}" target="_blank" rel="noopener"><b>{{ p.outlet }}</b> <span>{{ p.date }}</span> {{ p.title }}<small class="presslist__kind presslist__kind--{{ k.kind }}"><i aria-hidden="true"></i>{{ k.verb }}</small></a></li>{% endfor %}</ul>
     <figure class="medal"><img src="/images/relay-medal.webp" alt="A-Cross America Relay finisher medal" width="713" height="616" loading="lazy"><figcaption>Relay finisher medal and limited Relay Tour Shirt. {% if relay.medalUrl %}<a href="{{ relay.medalUrl }}" target="_blank" rel="noopener">Order in the gear store</a>{% endif %}</figcaption></figure>
     <p class="relay__more"><a class="arrow" href="/relay/history/">Relay history, 2013 to today</a></p>
   </div>
