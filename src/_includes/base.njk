@@ -77,10 +77,11 @@
 {% endif %}
 
 <footer class="foot">
-  <div class="foot__band">
+  {# The Help page leaves this invitation out. Someone there came for help, not to be asked to join or give. #}
+  {% if bodyClass != "helppage" %}<div class="foot__band">
     <p class="foot__cheer">{{ site.cheer }}</p>
     <div class="foot__band-cta"><a class="btn btn--white" href="/join/">Join the Team<span class="chip" aria-hidden="true"></span></a><a class="btn btn--line" href="/give/">Give</a></div>
-  </div>
+  </div>{% endif %}
   <div class="foot__help">
     <div>
       <h2><a href="/help/">{{ help.title }}</a></h2>

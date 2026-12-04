@@ -25,6 +25,9 @@ async function build() {
   const found = {};
   for (const m of rawOf("home-2").matchAll(/<span class="counter[^"]*"[^>]*>\s*([\d,.]+)\s*<\/span>[\s\S]{0,300}?<p class="counter_text"[^>]*>\s*([^<]+?)\s*<\/p>/g)) found[m[2].toLowerCase()] = commas(m[1]);
   from.stats = site.stats.every((s) => found[s.label.toLowerCase()]);
+  // When Pat last edited the page that holds the counters, as "December 2026"
+  const counted = (raw.pages.find((p) => p.slug === "home-2") || {}).modified;
+  const statsAsOf = from.stats && counted ? new Date(counted).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" }) : "";
   const stats = site.stats.map((s) => ({ ...s, number: (from.stats && found[s.label.toLowerCase()]) || s.number }));
   const num = (label) => (stats.find((s) => s.label.toLowerCase() === label) || {}).number;
   const description = site.description.replace(/[\d,]+ teammates in [\d,]+ cities across [\d,]+ nations/, `${num("teammates")} teammates in ${num("cities")} cities across ${num("nations")} nations`);
@@ -146,5 +149,5 @@ async function build() {
   const helpImg = (cleanOf("help").match(/<img src="([^"]+)"/) || [])[1] || "";
   const outreachPic = helpImg ? { src: helpImg, full: (rawOf("help").match(/<a[^>]+href="([^"]+\.(?:jpe?g|png|webp))"[^>]*>\s*<img/i) || [])[1] || helpImg } : null;
 
-  return { from, stats, description, chapters: chapterCounts, bishops, history, historyPics, impact, banquet, creed, patron, outreachPic, nations, represent: represent.filter((c) => c.html) };
+  return { from, stats, statsAsOf, description, chapters: chapterCounts, bishops, history, historyPics, impact, banquet, creed, patron, outreachPic, nations, represent: represent.filter((c) => c.html) };
 }

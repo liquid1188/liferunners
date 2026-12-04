@@ -30,7 +30,7 @@ bodyClass: home
       <p class="hero__tag">{{ h.heroEyebrow }}</p>
       <p class="hero__text">{{ h.heroText }}</p>
       <p class="hero__rule">{% for s in h.heroRule | sentences %}<span>{{ s }}</span> {% endfor %}</p>
-      <div class="hero__cta"><a class="btn btn--white" href="/join/">Join the Team<span class="chip" aria-hidden="true"></span></a></div>
+      <div class="hero__cta"><a class="btn btn--white" href="/join/">Join the Team<span class="chip" aria-hidden="true"></span></a><a class="hero__more" href="/about/">About LIFE Runners</a></div>
     </div>
   </div>
 </section>
@@ -46,20 +46,31 @@ bodyClass: home
       <li class="bib" data-reveal><span class="bib__label">{{ s.label }}</span><span class="bib__num">{{ s.number }}</span><span class="bib__foot">LIFE Runners</span></li>
       {% endfor %}
     </ul>
-    <p class="team__note">Teammates ages .1 to 101, from 12 in 2008. <a href="/about/#history">See the history</a></p>
+    <p class="team__note">Teammates ages .1 to 101, from 12 in 2008. {% if live.statsAsOf %}Numbers as of {{ live.statsAsOf }}. {% endif %}<a href="/about/#history">See the history</a></p>
+  </div>
+</section>
+
+<section class="recog" aria-label="Pope Leo XIV and the bishops">
+  <div class="wrap recog__in">
+    <figure><img src="{{ h.popeImage }}" alt="{{ h.popeImageAlt }}" width="1445" height="1280" loading="lazy"></figure>
+    <blockquote>
+      <p>“{{ h.popeQuote }}”</p>
+      <footer>{{ h.popeCredit }}</footer>
+      <a class="arrow" href="/leaders/#bishops">{{ live.bishops.count }} bishops have the jacket</a>
+    </blockquote>
   </div>
 </section>
 
 <nav class="lanes" id="start" aria-labelledby="lanes-h">
   <div class="wrap">
     <h2 class="h2" id="lanes-h">Start here</h2>
-    <ol class="lanes__list">
-      <li><a href="/join/"><b>Join the Team</b><span>Wear your witness!</span><i class="chip" aria-hidden="true"></i></a></li>
+    <a class="lanes__lead" href="/join/"><b>Join the Team</b><span>Wear your witness!</span><i class="chip" aria-hidden="true"></i></a>
+    <ul class="lanes__list">
       <li><a href="/gear/"><b>Get the jersey</b><span>Shirts, jackets, signs, and gear.</span><i class="chip" aria-hidden="true"></i></a></li>
-      <li><a href="/chapters/"><b>Start a chapter</b><span>Huddle with teammates.</span><i class="chip" aria-hidden="true"></i></a></li>
+      <li><a href="/chapters/"><b>Find or start a chapter</b><span>Huddle with teammates.</span><i class="chip" aria-hidden="true"></i></a></li>
       <li><a href="/relay/"><b>Relay with us</b><span>{{ relay.dates }}</span><i class="chip" aria-hidden="true"></i></a></li>
       <li><a href="/give/"><b>Give</b><span>Support our life-saving team.</span><i class="chip" aria-hidden="true"></i></a></li>
-    </ol>
+    </ul>
   </div>
 </nav>
 
@@ -94,6 +105,9 @@ bodyClass: home
     <div class="scene__cta"><a class="btn btn--blue" href="{{ w[0].link }}">{{ w[0].linkText }}<span class="chip" aria-hidden="true"></span></a><a class="arrow" href="/about/#jersey">What the jersey means</a></div>
   </div>
 </section>
+
+{# One photograph edge to edge: the message worn off the race course #}
+<figure class="bleed"><img src="/images/team-meeting-1280.webp" srcset="/images/team-meeting-1280.webp 1280w, /images/team-meeting.webp 2560w" sizes="100vw" alt="Young teammates in blue REMEMBER The Unborn shirts raise their hands toward a speaker standing under a REMEMBER The Unborn banner" width="2560" height="1440" loading="lazy"></figure>
 
 <section class="scene scene--relay" aria-labelledby="relay-h">
   <div class="scene__sheet">
@@ -149,16 +163,8 @@ bodyClass: home
   </div>
 </section>
 
-<section class="said" aria-label="What people say">
+<section class="said" aria-label="What teammates say">
   <div class="wrap">
-    <div class="said__pope">
-      <figure><img src="{{ h.popeImage }}" alt="{{ h.popeImageAlt }}" width="1445" height="1280" loading="lazy"></figure>
-      <blockquote>
-        <p>“{{ h.popeQuote }}”</p>
-        <footer>{{ h.popeCredit }}</footer>
-        <a class="arrow" href="/leaders/#bishops">{{ live.bishops.count }} bishops have the jacket</a>
-      </blockquote>
-    </div>
     <ul class="said__list">
       {% for t in h.testimonials %}<li><blockquote><p>“{{ t.quote }}”</p><footer><b>{{ t.name }}</b>{{ t.role }}</footer></blockquote></li>{% endfor %}
     </ul>

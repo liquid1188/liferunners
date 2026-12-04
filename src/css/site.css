@@ -40,7 +40,8 @@ p{margin:0 0 1em;text-wrap:pretty}
 .sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .skip{position:absolute;left:-999px;top:0;background:var(--navy);color:#fff;padding:.6rem 1rem;z-index:99;border-radius:0 0 var(--r-s) 0}
 .skip:focus{left:0}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+/* Two rings, so keyboard focus shows on white, on blue and on photographs alike */
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;box-shadow:0 0 0 3px var(--navy);border-radius:4px}
 [id]{scroll-margin-top:calc(var(--mast,76px) + 1rem)}
 .ext{font-size:.85em}
 .nb,no-break{white-space:nowrap}
@@ -162,7 +163,7 @@ a.out::after{content:"\00a0\2197";display:inline-block;font-size:.82em;line-heig
 .nav-open .menu-btn span:first-child{background:transparent}
 .nav-open .menu-btn span:first-child::before{top:0;transform:rotate(45deg)}
 .nav-open .menu-btn span:first-child::after{top:0;transform:rotate(-45deg)}
-/* Phone and tablet menu: one ordered list, every link showing, Help first, Join and Give always in reach */
+/* Phone and tablet menu: Help first, each group opens on a tap, Join and Give always in reach */
 @media (max-width:1120px){
   .masthead{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}
   .masthead__in{gap:.6rem}
@@ -172,19 +173,22 @@ a.out::after{content:"\00a0\2197";display:inline-block;font-size:.82em;line-heig
   .nav-open .nav{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:transform .25s var(--ease),opacity .2s}
   .nav-open{overflow:hidden}
   .nav>ul{flex-direction:column;gap:0;padding:0 1.25rem 1.25rem}
-  .nav>ul>li{padding:.9rem 0 .8rem;border-bottom:1px solid var(--line)}
-  .nav>ul>li>a{font:700 1.75rem/1.1 var(--display);padding:.2rem 0;border-radius:0}
+  .nav>ul>li{padding:0;border-bottom:1px solid var(--line)}
+  .nav>ul>li>a{display:flex;align-items:center;justify-content:space-between;font:700 1.7rem/1.1 var(--display);padding:1rem 0;border-radius:0}
   .nav>ul>li>a:hover,.nav>ul>li:focus-within>a{background:transparent}
-  .nav>ul>li.has-sub>a{font:600 .98rem/1.2 var(--text);color:var(--slate);padding:0 0 .25rem}
   .nav>ul>li.is-here>a::before{display:none}
-  .has-sub>a::after{display:none}
+  /* Each group opens and closes on a tap, so the whole menu fits one screen */
+  .has-sub>a::after{width:.62rem;height:.62rem;margin:0 .35rem .25rem 0;opacity:.75;transition:transform .2s}
+  .has-sub.is-open>a::after{transform:translateY(.3rem) rotate(225deg)}
+  .nav>ul>li.has-sub.is-open>a{color:var(--blue)}
   .nav>ul>li.nav__help{order:-1}
   .nav>ul>li.nav__help>a:hover{background:transparent}
-  .sub{position:static;opacity:1;visibility:inherit;transform:none;border:0;box-shadow:none;padding:0;min-width:0;border-radius:0}
+  .sub{position:static;display:none;opacity:1;visibility:inherit;transform:none;border:0;box-shadow:none;padding:0 0 .9rem;min-width:0;border-radius:0}
+  .has-sub.is-open>.sub{display:block}
   .sub::before{display:none}
-  .sub a{padding:.42rem 0;font:700 1.5rem/1.15 var(--display);letter-spacing:.005em;color:var(--navy);border-radius:0}
+  .sub a{padding:.6rem 0 .6rem .15rem;font:600 1.15rem/1.25 var(--text);color:var(--navy);border-radius:0}
   .sub a:hover{background:transparent}
-  .sub small{font:400 .95rem/1.3 var(--text);letter-spacing:0;margin-top:.1rem}
+  .sub small{font:400 .92rem/1.3 var(--text);letter-spacing:0;margin-top:.05rem}
   .nav__cta{position:sticky;bottom:0;margin-top:auto;padding:.75rem 1.25rem calc(.75rem + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
   .nav__cta .btn{flex:1;min-height:3.25rem}
 }
@@ -246,13 +250,17 @@ a.out::after{content:"\00a0\2197";display:inline-block;font-size:.82em;line-heig
 /* Hero: the relay film plays behind the words, under a deep blue tint that is strongest where the words sit.
    The words are the back of the jersey set in type. On phones the film sits on top and the words follow below it,
    so nothing covers the picture. */
-.hero{--tint:9,24,84;position:relative;isolation:isolate;overflow:hidden;color:#fff;background:rgb(var(--tint));display:grid;grid-template-rows:auto 1fr;min-height:clamp(31rem,calc(100svh - 10.5rem),52rem)}
+.hero{--tint:9,24,84;position:relative;isolation:isolate;overflow:hidden;color:#fff;background:rgb(var(--tint));display:grid;min-height:clamp(31rem,calc(100svh - 10.5rem),52rem)}
 .hero__film{position:absolute;inset:0;z-index:-2}
 .hero__still,.hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 26%;filter:saturate(1.08) contrast(1.05)}
 .hero__video{opacity:0;transition:opacity .7s}
 .hero.is-playing .hero__video{opacity:1}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(var(--tint),.3) 0%,rgba(var(--tint),.05) 16%,rgba(var(--tint),.1) 34%,rgba(var(--tint),.62) 52%,rgba(var(--tint),.84) 67%,rgba(var(--tint),.95) 100%)}
-.hero__foot{width:100%;max-width:var(--wide);margin:0 auto;padding:1rem var(--gut) 0;display:flex;justify-content:flex-end}
+/* The caption and the pause button sit in the bottom corner, out of the way of the picture */
+.hero__foot{position:absolute;z-index:1;left:0;right:0;bottom:clamp(.9rem,2.4vh,1.5rem);width:100%;max-width:var(--wide);margin:0 auto;padding:0 var(--gut);display:flex;justify-content:flex-end;pointer-events:none}
+.hero__note{pointer-events:auto}
+/* On wide screens only the pause button shows. The caption stays for screen readers and shows on phones. */
+@media (min-width:901px){.hero__note{padding:.3rem;background:none}.hero__note p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.filmtoggle{background:rgba(var(--tint),.55)}}
 .hero__note{display:flex;align-items:center;gap:.85rem;padding:.3rem .35rem .3rem 1rem;border-radius:var(--pill);background:rgba(var(--tint),.66);font-size:.9rem;line-height:1.3;color:#E6ECFF}
 .hero__note p{margin:0}
 .filmtoggle{flex:none;display:inline-flex;align-items:center;gap:.45rem;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:var(--pill);padding:.38rem .85rem .38rem .45rem;font:600 .9rem/1 var(--text);cursor:pointer;transition:background .15s,color .15s}
@@ -271,24 +279,41 @@ a.out::after{content:"\00a0\2197";display:inline-block;font-size:.82em;line-heig
 .hero__text{font-size:clamp(1.2rem,1.7vw,1.5rem);line-height:1.4;font-weight:500;color:#fff;max-width:29rem;margin:0 0 1.05rem;text-wrap:balance}
 .hero__rule{font:800 clamp(2rem,3.1vw,2.85rem)/.98 var(--display);color:var(--gold);margin:0 0 1.5rem}
 .hero__rule span{display:block}
-.hero__cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.25rem}
+.hero__cta{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;margin-top:.25rem}
+.hero__more{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1.5px}
+.hero__more:hover{color:var(--gold)}
 /* Phones and upright tablets: the film on top, the words below it on jersey blue */
 @media (max-width:900px){
   .hero{display:block;min-height:0;background:radial-gradient(120% 60% at 10% 38%,#2D66F7 0%,rgba(45,102,247,0) 60%),radial-gradient(90% 60% at 100% 100%,#0832B4 0%,rgba(8,50,180,0) 62%),var(--blue)}
   .hero::before{display:none}
   .hero__film{position:relative;inset:auto;z-index:0;aspect-ratio:16/9;background:var(--navy)}
-  .hero__film::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:24%;background:linear-gradient(180deg,rgba(22,80,230,0),#1650E6);pointer-events:none}
-  .hero__foot{padding:.55rem var(--gut) 0}
+  .hero__film::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:38%;background:linear-gradient(180deg,rgba(22,80,230,0),rgba(22,80,230,.82) 62%,#1650E6);pointer-events:none}
+  .hero__foot{position:relative;bottom:auto;margin-top:-2.7rem;padding:0 var(--gut);min-height:2.7rem;align-items:center}
   .hero__note{width:100%;justify-content:space-between;background:none;padding:0;font-size:.88rem;color:#DCE4FF}
-  .hero__in{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:1.5rem;padding-top:1.5rem;padding-bottom:2.75rem}
+  .hero__in{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:1.25rem;padding-top:1.1rem;padding-bottom:2.75rem}
   .lockup{font-size:min(22.6vw,10.5rem)}
   .hero__text{margin-left:auto;margin-right:auto}
   .hero__cta{justify-content:center}
 }
 @media (max-width:760px){
-  .hero__film{aspect-ratio:1/1}
-  .hero__still,.hero__video{object-position:50% 50%}
+  .hero__film{aspect-ratio:4/3}
+  .hero__still,.hero__video{object-position:50% 18%}
 }
+
+/* One photograph edge to edge, with no frame */
+.bleed{margin:clamp(2.5rem,6vw,5rem) 0 0}
+.bleed img{width:100%;height:clamp(17rem,46vw,40rem);object-fit:cover;object-position:50% 30%}
+.bleed+.scene--relay{margin-top:0}
+
+/* Pope Leo and the bishops: a still, straight photograph and his words, with nothing around them */
+.recog{padding:clamp(1rem,3vw,2.5rem) 0 clamp(3.25rem,7vw,6rem)}
+.recog__in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(1.75rem,5.5vw,5.5rem);align-items:center}
+.recog figure{margin:0}
+.recog img{width:100%;border-radius:6px}
+.recog blockquote{margin:0}
+.recog blockquote p{font:italic 500 clamp(2.5rem,5.6vw,4.6rem)/1.06 var(--pray);color:var(--navy);margin:0 0 1.1rem;text-wrap:balance}
+.recog blockquote footer{color:var(--slate);max-width:30rem;margin-bottom:1.4rem;font-size:1.06rem;line-height:1.5}
+@media (max-width:820px){.recog__in{grid-template-columns:minmax(0,1fr)}.recog figure{max-width:30rem}}
 
 /* Mission and the team's numbers, as race bibs */
 .team{padding:clamp(3.25rem,7vw,6.5rem) 0 clamp(3rem,6vw,5.5rem)}
@@ -307,21 +332,32 @@ a.out::after{content:"\00a0\2197";display:inline-block;font-size:.82em;line-heig
 /* Start here: five lanes */
 .lanes{margin:0 var(--edge);border-radius:var(--r-l);background:var(--paper);padding:clamp(2.75rem,5.5vw,4.75rem) 0 clamp(1.75rem,3.5vw,3rem)}
 .lanes .h2{margin:0}
-.lanes__list{list-style:none;counter-reset:lane;margin:1.35rem 0 0;padding:0;border-top:3px solid var(--navy)}
+/* Five lanes, numbered like a track. Lane 1, joining, is the widest. */
+.lanes .wrap{counter-reset:lane}
+.lanes__lead{counter-increment:lane;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.2rem clamp(.9rem,2.4vw,1.9rem);margin:1.35rem 0 0;padding:clamp(1.3rem,2.8vw,2.1rem) clamp(1.1rem,2.6vw,2.2rem);border-radius:var(--r);background:var(--blue);color:#DCE5FF;text-decoration:none;transition:background .2s}
+.lanes__lead::before{content:counter(lane);grid-row:1/3;font:800 clamp(2.7rem,6.4vw,5rem)/.95 var(--display);color:var(--gold)}
+.lanes__lead b{grid-column:2;font:800 clamp(2.7rem,6.4vw,5rem)/.95 var(--display);color:#fff}
+.lanes__lead span{grid-column:2;font-size:clamp(1.1rem,1.6vw,1.3rem)}
+.lanes__lead .chip{grid-column:3;grid-row:1/3;--chip-bg:#fff;--chip-fg:var(--blue);transform:scale(1.35);margin-right:.4rem}
+.lanes__lead:hover{background:var(--blue-deep);color:#fff}
+.lanes__list{list-style:none;margin:.9rem 0 0;padding:0;border-top:3px solid var(--navy)}
 .lanes__list li{counter-increment:lane;border-bottom:1px solid #C5CEE6}
-.lanes a{display:grid;grid-template-columns:3rem minmax(0,1.15fr) minmax(0,1fr) auto;align-items:center;gap:.25rem 1rem;padding:1.05rem 1rem 1.1rem .35rem;margin:0 -.35rem;text-decoration:none;color:var(--slate);border-radius:var(--r-s);transition:background .22s,color .22s,padding .35s var(--ease)}
-.lanes a::before{content:counter(lane);font:800 2rem/1 var(--display);color:var(--route);text-align:center;transition:color .22s}
-.lanes b{font:800 clamp(1.95rem,3.7vw,3.2rem)/1 var(--display);color:var(--navy);transition:color .22s}
-.lanes a>span{font-size:1.06rem;line-height:1.35}
-.lanes a:hover{background:var(--blue);color:#fff;padding-left:1.1rem}
-.lanes a:hover b{color:#fff}
-.lanes a:hover::before{color:var(--gold)}
-.lanes a:hover .chip{--chip-bg:#fff;--chip-fg:var(--blue)}
+.lanes__list a{display:grid;grid-template-columns:3rem minmax(0,1.15fr) minmax(0,1fr) auto;align-items:center;gap:.25rem 1rem;padding:1rem 1rem 1.05rem .35rem;margin:0 -.35rem;text-decoration:none;color:var(--slate);border-radius:var(--r-s);transition:background .2s,color .2s}
+.lanes__list a::before{content:counter(lane);font:800 2rem/1 var(--display);color:var(--route);text-align:center;transition:color .2s}
+.lanes__list b{font:800 clamp(1.85rem,3.2vw,2.8rem)/1 var(--display);color:var(--navy);transition:color .2s}
+.lanes__list a>span{font-size:1.06rem;line-height:1.35}
+.lanes__list a:hover{background:var(--blue);color:#fff}
+.lanes__list a:hover b{color:#fff}
+.lanes__list a:hover::before{color:var(--gold)}
+.lanes__list a:hover .chip{--chip-bg:#fff;--chip-fg:var(--blue)}
 @media (max-width:700px){
-  .lanes a{grid-template-columns:2.1rem minmax(0,1fr) auto;padding-right:.5rem}
-  .lanes a::before{grid-row:1/3;align-self:start;padding-top:.15rem;font-size:1.7rem}
-  .lanes a>span{grid-column:2;grid-row:2;font-size:.98rem}
-  .lanes .chip{grid-column:3;grid-row:1/3}
+  .lanes__lead{padding:1.1rem .95rem 1.15rem;gap:.15rem .65rem}
+  .lanes__lead::before,.lanes__lead b{font-size:min(8.2vw,2.4rem)}
+  .lanes__lead .chip{transform:none;margin-right:0}
+  .lanes__list a{grid-template-columns:2.1rem minmax(0,1fr) auto;padding-right:.5rem}
+  .lanes__list a::before{grid-row:1/3;align-self:start;padding-top:.15rem;font-size:1.7rem}
+  .lanes__list a>span{grid-column:2;grid-row:2;font-size:.98rem}
+  .lanes__list .chip{grid-column:3;grid-row:1/3}
 }
 
 /* The message, and help */
@@ -436,20 +472,13 @@ a.out::after{content:"\00a0\2197";display:inline-block;font-size:.82em;line-heig
 @media (max-width:520px){.huddle__card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.huddle__card img{grid-row:auto;aspect-ratio:16/10;min-height:0}.huddle__count,.huddle__card b,.huddle__card>span:last-child{padding-left:1.15rem;padding-right:1.15rem}}
 
 /* What people say */
-.said{margin:0 var(--edge);border-radius:var(--r-l);background:var(--paper);padding:clamp(3rem,7vw,6.5rem) 0}
-.said__pope{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(1.75rem,5.5vw,5.5rem);align-items:center}
-.said__pope figure{margin:0;border-radius:var(--r-l);overflow:hidden;box-shadow:var(--shadow-lift);transform:rotate(-1.6deg)}
-.said__pope img{width:100%}
-.said__pope blockquote{margin:0}
-.said__pope blockquote p{font:800 clamp(3.7rem,9.6vw,8.4rem)/.88 var(--display);color:var(--navy);margin:0 0 1.2rem;letter-spacing:-.005em;text-wrap:balance}
-.said__pope footer{color:var(--slate);max-width:30rem;margin-bottom:1.4rem}
-.said__list{list-style:none;margin:clamp(2.75rem,5.5vw,4.5rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem}
+.said{margin:0 var(--edge);border-radius:var(--r-l);background:var(--paper);padding:clamp(2.5rem,5vw,4rem) 0}
+.said__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem}
 .said__list blockquote{margin:0;height:100%;background:#fff;border-radius:var(--r);padding:1.35rem 1.35rem 1.25rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.1rem;box-shadow:0 1px 2px rgba(10,22,64,.05)}
 .said__list p{font:italic 400 1.15rem/1.45 var(--pray);color:var(--navy);margin:0}
 .said__list footer{font-size:.93rem;color:var(--slate)}
 .said__list footer b{display:block;color:var(--ink)}
 @media (max-width:980px){.said__list{grid-template-columns:1fr 1fr}}
-@media (max-width:820px){.said__pope{grid-template-columns:minmax(0,1fr)}.said__pope figure{max-width:26rem}}
 @media (max-width:560px){.said__list{grid-template-columns:1fr}}
 
 /* Team updates */
@@ -478,6 +507,9 @@ a.out::after{content:"\00a0\2197";display:inline-block;font-size:.82em;line-heig
 /* The motto under a page title. The title itself always matches the link that led here. */
 .pagehead .deck{font:700 clamp(1.7rem,3.5vw,3rem)/1.02 var(--display);color:var(--blue);margin:.55rem 0 0;max-width:46rem;text-wrap:balance}
 .pagehead--blue .deck,.pagehead--navy .deck{color:var(--gold)}
+/* Pages of prayer open quietly: white, with the motto in the reading face */
+.pagehead--quiet{background:#fff;border-bottom:1px solid var(--line);border-radius:0;margin-left:0;margin-right:0;padding-bottom:clamp(1.75rem,4vw,3rem)}
+.pagehead .deck--pray{font:italic 500 clamp(1.45rem,2.7vw,2.15rem)/1.25 var(--pray);color:var(--navy);margin-top:.8rem}
 .pagehead .lede{margin:1.1rem 0 0}
 .pagehead .hero__cta{margin-top:1.6rem}
 .pagehead--tight{margin-bottom:clamp(1.75rem,3.5vw,2.75rem)}
@@ -655,6 +687,21 @@ article.wrap.prose>*{max-width:46rem}
 .creed__letter{display:grid;place-items:center;width:4.6rem;height:4.6rem;border-radius:50%;background:var(--blue);font:800 3.1rem/1 var(--display);color:#fff}
 .creed__lines p{font:italic 1.28rem/1.55 var(--pray);margin:0;color:var(--ink)}
 .creed__inter{color:var(--slate);font-size:1rem}
+.creed__print{margin:1.5rem 0 0}
+/* Printing the Creed page gives the Creed alone, in black on white */
+@media print{
+  .creedpage .proposal,.creedpage .helpbar,.creedpage .masthead,.creedpage .foot,.creedpage .onward,.creedpage main>section:not(.creed),.creedpage .pagehead .eyebrow,.creedpage .creed__print,.creedpage .creed__card{display:none!important}
+  .creedpage .pagehead{background:none!important;margin:0;padding:0 0 .6rem;border-radius:0}
+  .creedpage .pagehead h1{color:#000!important;font-size:30pt}
+  .creedpage .pagehead .deck{color:#000!important;font-size:14pt}
+  .creedpage .creed{max-width:none;padding:0}
+  .creedpage .creed__open,.creedpage .creed__close,.creedpage .creed__lines p{color:#000;font-size:13pt}
+  .creedpage .creed__lines{margin:.6rem 0}
+  .creedpage .creed__lines li{grid-template-columns:3rem 1fr;padding:.5rem 0;break-inside:avoid}
+  .creedpage .creed__letter{width:2.5rem;height:2.5rem;font-size:20pt;background:none!important;color:#000!important;border:1.5px solid #000}
+  .creedpage .creed__inter{color:#000;font-size:10.5pt}
+  .creedpage .pre{opacity:1!important}
+}
 @media (max-width:520px){.creed__lines li{grid-template-columns:3.4rem 1fr;gap:.9rem;align-items:start}.creed__letter{width:3.2rem;height:3.2rem;font-size:2.2rem}}
 .morefaith{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
 .morefaith a{display:block;background:var(--paper);border-radius:var(--r);padding:1.3rem 1.4rem;text-decoration:none;color:var(--slate);transition:background .2s,color .2s}
@@ -755,12 +802,8 @@ article.wrap.prose>*{max-width:46rem}
 .ylist__q input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px var(--sky-2)}
 .ylist__year{display:none}
 .ylist__year select{width:100%;font:inherit;font-weight:600;padding:.85rem 1.1rem;border:1.5px solid #B8C2DD;border-radius:var(--pill);background:#fff;color:var(--ink)}
-.ylist__linked{display:inline-flex;align-items:center;gap:.6rem;cursor:pointer;font-weight:600;color:var(--navy);padding:.7rem 1.1rem .7rem .8rem;border:1.5px solid #B8C2DD;border-radius:var(--pill);background:#fff;-webkit-user-select:none;user-select:none}
-.ylist__linked input{-webkit-appearance:none;appearance:none;margin:0;width:2.5rem;height:1.45rem;border-radius:var(--pill);background:#B8C2DD;position:relative;cursor:pointer;transition:background .2s}
-.ylist__linked input::after{content:"";position:absolute;left:.18rem;top:.18rem;width:1.09rem;height:1.09rem;border-radius:50%;background:#fff;transition:transform .25s var(--ease)}
-.ylist__linked input:checked{background:var(--blue)}
-.ylist__linked input:checked::after{transform:translateX(1.05rem)}
-.ylist__linked:has(input:checked){border-color:var(--blue);background:var(--sky)}
+.ylist__kinds{flex:0 0 auto}
+.ylist__kinds button[hidden]{display:none}
 .yrail{display:grid;grid-template-columns:auto repeat(var(--n),minmax(0,1fr));gap:0 .25rem;align-items:end;margin:1.6rem 0 0;border-bottom:3px solid var(--navy)}
 .yrail button{-webkit-appearance:none;appearance:none;border:0;background:transparent;cursor:pointer;margin:0;padding:.3rem 0 .5rem;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.25rem;font:700 1.05rem/1 var(--display);color:var(--navy);min-width:0;position:relative;border-radius:var(--r-s) var(--r-s) 0 0;transition:background .15s}
 .yrail button:hover{background:var(--sky)}
@@ -810,7 +853,7 @@ article.wrap.prose>*{max-width:46rem}
   .yrail{display:none}
   .ylist__year{display:block;flex:1 1 100%}
   .ylist__q{flex:1 1 100%}
-  .ylist__linked{flex:1 1 100%;justify-content:space-between;flex-direction:row-reverse}
+  .ylist__kinds{flex:1 1 100%}
   .flist li>a,.flist li>div{grid-template-columns:minmax(0,1fr) auto;gap:.05rem .8rem;padding:.75rem .7rem}
   .flist__date,.flist li b,.flist__t{grid-column:1}
   .flist__go,.flist__x{grid-column:2;grid-row:1/4;min-width:0}
@@ -940,7 +983,7 @@ article.wrap.prose>*{max-width:46rem}
 }
 
 /* ---------- Motion ---------- */
-/* One load moment on the home page and one drawing on the map. Small answers to hover elsewhere. */
+/* Three moments only: the home hero as it loads, the race bibs, and the relay map drawing itself. Small answers to hover elsewhere. */
 @media (prefers-reduced-motion:no-preference){
   .pre{opacity:0}
   .pre:not(.in){pointer-events:none}   /* nothing unseen can be tapped */
@@ -954,15 +997,11 @@ article.wrap.prose>*{max-width:46rem}
   @supports (animation-timeline:scroll()){
     .masthead__bar{animation:progress linear both;animation-timeline:scroll(root block)}
   }
-  @supports (animation-timeline:view()){
-    .scene__photo img,.said__pope img,.framed:not(:has(figcaption)) img{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
-  }
 }
 @keyframes rise{from{opacity:0;transform:translateY(22px)}}
 @keyframes bib-in{from{opacity:0;transform:translateY(34px) rotate(-5deg)}}
 @keyframes beat{0%{box-shadow:0 0 0 0 rgba(255,200,61,.65)}70%,100%{box-shadow:0 0 0 .5rem rgba(255,200,61,0)}}
 @keyframes progress{to{transform:scaleX(1)}}
-@keyframes settle{from{transform:scale(1.12)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* Moving between pages: a quick cross-fade, with the header holding still */
@@ -1094,7 +1133,7 @@ article.wrap.prose>*{max-width:46rem}
 .joinsteps b{display:block;font:800 1.6rem/1.1 var(--display);color:var(--navy);padding-top:.2rem}
 .joinsteps span{display:block;color:var(--slate);font-size:.98rem;margin:.25rem 0 .5rem}
 .joinsteps .arrow{font-size:1.1rem}
-@media (max-width:900px){.joinwrap{grid-template-columns:minmax(0,1fr)}.joinwrap__side{position:static}}
+@media (max-width:900px){.joinwrap{grid-template-columns:minmax(0,1fr)}.joinwrap__side{position:static;order:-1}}
 .gf{gap:1.35rem}
 .gf__field{border:0;margin:0;padding:0;min-width:0}
 .gf__field[hidden]{display:none}
@@ -1203,7 +1242,9 @@ article.wrap.prose>*{max-width:46rem}
 .factspage h2:nth-of-type(2)~.factwall .fact__n{color:var(--route)}
 
 /* Find a chapter */
-.finder{margin-top:clamp(2.5rem,5vw,4rem)}
+.finder{margin-top:0;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.finder__all{margin:1rem 0 0}
+.finder__list[hidden]{display:none}
 .finder__head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 2rem;margin-bottom:.75rem}
 .finder__head .h2{margin:0}
 .finder__q{flex:0 1 24rem}
@@ -1215,7 +1256,7 @@ article.wrap.prose>*{max-width:46rem}
 .finder__list i{font-style:normal;font-size:.95rem;background:var(--paper);border-radius:4px;padding:.2rem .55rem}
 .finder__list i[hidden]{display:none}
 .finder__list li.is-wide{grid-template-columns:minmax(0,1fr);gap:.3rem}
-.finder__list li.is-wide b{font-size:1.2rem}
+.finder__list li.is-wide b{font-size:1.3rem}
 
 /* ---------- Pieces read from WordPress and shown inside the designed pages ---------- */
 .smallpic{margin:1.4rem 0 0;max-width:18.5rem}

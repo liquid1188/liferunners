@@ -49,7 +49,7 @@ permalink: /about/
   <p class="eyebrow">History</p>
   <h2 class="h2">From 12 teammates to {{ live.stats[0].number }}.</h2>
   <ol class="timeline">
-    {% for y in live.history %}<li data-reveal><span class="timeline__year">{{ y.year }}</span><p>{{ y.html | safe }}</p></li>{% endfor %}
+    {% for y in live.history %}<li><span class="timeline__year">{{ y.year }}</span><p>{{ y.html | safe }}</p></li>{% endfor %}
   </ol>
   {% if live.historyPics | length %}
   <div class="histpics">

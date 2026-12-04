@@ -5,11 +5,11 @@ description: "Pray the LIFE Runners Creed to end abortion and heal wounds, for P
 permalink: /creed/
 bodyClass: creedpage
 ---
-<header class="pagehead pagehead--navy">
+<header class="pagehead pagehead--quiet">
   <div class="wrap">
-    <p class="eyebrow eyebrow--light">Faith</p>
+    <p class="eyebrow">Faith</p>
     <h1>LIFE Runners Creed</h1>
-    <p class="deck">Pray to end abortion and heal wounds, for PEACE.</p>
+    <p class="deck deck--pray">Pray to end abortion and heal wounds, for PEACE.</p>
   </div>
 </header>
 
@@ -17,12 +17,13 @@ bodyClass: creedpage
   <p class="creed__open">{{ creed.opening }}</p>
   <ol class="creed__lines">
     {% for l in creed.lines %}
-    <li data-reveal><span class="creed__letter" aria-hidden="true">{{ l.letter }}</span><p>{{ l.text }}</p></li>
+    <li><span class="creed__letter" aria-hidden="true">{{ l.letter }}</span><p>{{ l.text }}</p></li>
     {% endfor %}
   </ol>
   <p class="creed__close">{{ creed.closing }}</p>
   <p class="creed__inter">{{ creed.intercessions }}</p>
   {% if live.creed.card %}<p class="creed__card muted">{{ live.creed.card | safe }}.</p>{% endif %}
+  <p class="creed__print"><button type="button" class="btn btn--ghost" data-print hidden>Print the Creed</button></p>
 </section>
 
 <section class="band band--paper">

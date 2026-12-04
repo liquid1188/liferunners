@@ -51,7 +51,7 @@ bodyClass: relay
 <section class="wrap">
   <h2 class="h2">How to run the Relay</h2>
   <ol class="relaysteps">
-    {% for s in relay.steps %}<li data-reveal><span>{{ loop.index }}</span><h3>{{ s.title }}</h3><p>{% if s.html %}{{ s.html | safe }}{% else %}{{ s.text }}{% endif %}</p></li>{% endfor %}
+    {% for s in relay.steps %}<li><span>{{ loop.index }}</span><h3>{{ s.title }}</h3><p>{% if s.html %}{{ s.html | safe }}{% else %}{{ s.text }}{% endif %}</p></li>{% endfor %}
   </ol>
 </section>
 
@@ -60,7 +60,7 @@ bodyClass: relay
     <h2 class="h2">Kickoffs and finish</h2>
     <ol class="legs">
       {% for k in relay.kickoffs %}
-      <li class="legs__item legs__item--{{ k.leg | lower }}" data-reveal>
+      <li class="legs__item legs__item--{{ k.leg | lower }}">
         <p class="legs__tag">{{ k.leg }}</p>
         <h3>{{ k.where }}</h3>
         <p class="legs__when">{{ k.when }}</p>

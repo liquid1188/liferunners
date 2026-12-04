@@ -51,7 +51,7 @@ permalink: /give/
     <h2 class="h2">Monthly giving levels and gifts</h2>
     <p class="muted">{{ give.monthlyNote }}</p>
     <ol class="levels">
-      {% for l in give.levels %}<li data-reveal><span class="levels__amt">{{ l.amount }}<small>/month</small></span><h3>{{ l.name }}</h3><p>{{ l.gifts }}</p></li>{% endfor %}
+      {% for l in give.levels %}<li><span class="levels__amt">{{ l.amount }}<small>/month</small></span><h3>{{ l.name }}</h3><p>{{ l.gifts }}</p></li>{% endfor %}
     </ol>
     <a class="btn btn--blue" href="#give-online">Set up monthly giving<span class="chip" aria-hidden="true"></span></a>
   </div>

@@ -28,7 +28,21 @@
     var menu = function (open) {
       nav.style.setProperty('--top', mast.getBoundingClientRect().bottom + 'px');
       btn.setAttribute('aria-expanded', String(open)); d.body.classList.toggle('nav-open', open);
+      /* While the menu is open, the page behind it is out of reach of the keyboard and screen readers */
+      all('main, .foot, .helpbar, .proposal').forEach(function (el) { el.inert = open; });
     };
+    /* On phones and tablets each menu group opens and closes on a tap. The group you are in starts open. */
+    var panel = matchMedia('(max-width: 1120px)');
+    all('.has-sub > a', nav).forEach(function (a) {
+      var li = a.parentNode;
+      if (li.classList.contains('is-here')) li.classList.add('is-open');
+      a.addEventListener('click', function (e) {
+        if (!panel.matches) return;
+        e.preventDefault(); e.stopPropagation();
+        var open = !li.classList.contains('is-open');
+        li.classList.toggle('is-open', open); a.setAttribute('aria-expanded', String(open));
+      });
+    });
     btn.addEventListener('click', function () { menu(btn.getAttribute('aria-expanded') !== 'true'); });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && d.body.classList.contains('nav-open')) { menu(false); btn.focus(); } });
@@ -76,22 +90,22 @@
     }, { threshold: 0.4 }).observe(m);
   });
 
-  /* Lists by year (talks, media): pick a year, search by keyword, or show only rows with a link */
+  /* Lists by year (talks, media): pick a year, search by keyword, or show only video, audio or articles */
   all('[data-ylist]').forEach(function (w) {
     var gs = all('.ygroup', w), rail = all('.yrail button', w), ys = w.querySelector('[data-year]'), q = w.querySelector('[data-q]'),
-      lk = w.querySelector('[data-linked]'), c = w.querySelector('[data-count]'), more = w.querySelector('[data-more]'), none = w.querySelector('[data-none]'),
+      kinds = all('[data-kind]', w), kind = '', c = w.querySelector('[data-count]'), more = w.querySelector('[data-more]'), none = w.querySelector('[data-none]'),
       one = w.dataset.one, many = w.dataset.many, year = '', limit = 40;
     gs.forEach(function (g) {
       g._li = all('li', g); g._n = g.querySelector('[data-n]'); g._w = g.querySelector('[data-w]');
-      g._li.forEach(function (li) { li._t = li.textContent.toLowerCase(); li._l = li.hasAttribute('data-k'); li._x = li.hasAttribute('data-x'); });
+      g._li.forEach(function (li) { li._t = li.textContent.toLowerCase(); li._k = li.getAttribute('data-k') || ''; li._x = li.hasAttribute('data-x'); });
     });
     var say = function (n) { return n + ' ' + (n === 1 ? one : many); };
     var run = function () {
-      var words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean), only = !!(lk && lk.checked), n = 0, rows = 0, shown = 0, per = {}, total = 0, cap = year ? 1e9 : limit;
+      var words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean), n = 0, rows = 0, shown = 0, per = {}, total = 0, cap = year ? 1e9 : limit;
       gs.forEach(function (g) {
         var y = g.dataset.y, m = 0, vis = 0, on = !year || y === year;
         g._li.forEach(function (li) {
-          var ok = (!only || li._l) && words.every(function (x) { return li._t.indexOf(x) > -1; });
+          var ok = (!kind || li._k === kind) && words.every(function (x) { return li._t.indexOf(x) > -1; });
           if (ok && !li._x) m++;                       /* a cancelled event stays on the list but is not counted */
           if (ok && on) { rows++; if (!li._x) n++; var v = shown < cap; li.hidden = !v; if (v) { shown++; vis++; } } else li.hidden = true;
         });
@@ -104,14 +118,22 @@
         if (y) { nn.textContent = per[y]; b.classList.toggle('is-empty', !per[y]); b.setAttribute('aria-label', y + ', ' + say(per[y])); } else nn.textContent = total;
       });
       if (ys) ys.value = year;
-      c.textContent = say(n) + (year ? ' in ' + year : '') + (only ? ' you can open' : '') + (words.length ? ' for “' + q.value.trim() + '”' : '');
+      c.textContent = say(n) + (year ? ' in ' + year : '') + ({ video: ' with video', audio: ' with audio', read: ' with an article' }[kind] || '') + (words.length ? ' for “' + q.value.trim() + '”' : '');
       none.hidden = rows > 0; more.hidden = rows <= shown;
     };
     var pick = function (y) { year = y; limit = 40; run(); };
     rail.forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.y === year ? '' : b.dataset.y); }); });
     if (ys) ys.addEventListener('change', function () { pick(ys.value); });
     q.addEventListener('input', function () { limit = 40; run(); });
-    if (lk) lk.addEventListener('change', function () { limit = 40; run(); });
+    kinds.forEach(function (b) {
+      var k = b.dataset.kind, nn = b.querySelector('[data-kn]');
+      if (k) { var cnt = 0; gs.forEach(function (g) { g._li.forEach(function (li) { if (li._k === k) cnt++; }); }); if (!cnt) b.hidden = true; else if (nn) nn.textContent = cnt; }
+      b.addEventListener('click', function () {
+        kind = k; limit = 40;
+        kinds.forEach(function (o) { var on = o === b; o.classList.toggle('is-on', on); o.setAttribute('aria-pressed', String(on)); });
+        run();
+      });
+    });
     more.addEventListener('click', function () { limit += 80; run(); });
     run();
     if (hasIO && !reduce) {
@@ -181,18 +203,29 @@
   });
 
   /* Chapters: find one by state, city, or nation */
+  /* Print button (the Creed page) */
+  all('[data-print]').forEach(function (b) { b.hidden = false; b.addEventListener('click', function () { window.print(); }); });
+
+  /* Chapter finder: the list stays folded until someone types a place or asks for all of it */
   all('[data-finder]').forEach(function (w) {
-    var rows = all('.finder__list li', w), q = w.querySelector('[data-q]'), none = w.querySelector('[data-none]');
+    var rows = all('.finder__list li', w), list = w.querySelector('.finder__list'), q = w.querySelector('[data-q]'),
+      none = w.querySelector('[data-none]'), allBtn = w.querySelector('[data-all]'), open = false;
     rows.forEach(function (li) { li._p = li.dataset.place.toLowerCase(); li._i = all('i', li); li._i.forEach(function (i) { i._t = i.textContent.toLowerCase(); }); });
-    q.addEventListener('input', function () {
+    var show = function () {
       var t = q.value.trim().toLowerCase(), n = 0;
       rows.forEach(function (li) {
         var whole = !t || li._p.indexOf(t) > -1, any = false;
         li._i.forEach(function (i) { var ok = whole || i._t.indexOf(t) > -1; i.hidden = !ok; if (ok) any = true; });
         li.hidden = !any; if (any) n++;
       });
+      list.hidden = !t && !open;
       none.hidden = n > 0;
-    });
+      if (allBtn) { allBtn.hidden = !!t; allBtn.setAttribute('aria-expanded', String(open)); allBtn.textContent = open ? 'Hide the list' : 'Show all chapters'; }
+    };
+    q.addEventListener('input', show);
+    if (allBtn) allBtn.addEventListener('click', function () { open = !open; show(); });
+    /* A link straight to the list, such as /chapters/#find from the menu, still starts folded. */
+    show();
   });
 
   /* Help page on phones: once the big numbers scroll away, keep the two 24 hour lines one tap away */

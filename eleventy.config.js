@@ -45,6 +45,9 @@ export default function (eleventyConfig) {
     if (/liferunners\.org/.test(u)) return { kind: "open", verb: "Open page" };
     return { kind: "read", verb: "Read article" };
   });
+  // "TX" -> "Texas", so the chapter list reads plainly for visitors from other countries. Anything else is left as it is.
+  const STATES = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "District of Columbia", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming", MEX: "Mexico" };
+  eleventyConfig.addFilter("placeName", (p) => STATES[String(p || "").trim()] || p);
   // Newest first, by a date written like "4 Dec 2025". Items without a date keep their place at the end.
   eleventyConfig.addFilter("newest", (list) => {
     const when = (i) => Date.parse(String((i && i.date) || "").replace(/(\d+)(st|nd|rd|th)/, "$1")) || 0;
