@@ -97,7 +97,7 @@
       <p class="foot__slogan">{{ site.slogan }}</p>
       <p class="foot__addr">LIFE Runners, {{ site.mailing }} · <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
     </div>
-    <ul class="foot__social">{% for s in site.social %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.label }}</a></li>{% endfor %}</ul>
+    <ul class="foot__social">{% for s in site.social %}<li><a class="foot__soc foot__soc--{{ s.label | lower }}" href="{{ s.url }}" target="_blank" rel="noopener">{% set brand = s.label %}{% include "brandmark.njk" %}<span>{{ s.label }}</span></a></li>{% endfor %}</ul>
   </div>
   <div class="foot__base">
     <p>© {{ "now" | year }} LIFE Runners. Gifts are tax-deductible. {% for t in site.trust %}<a href="{{ t.url }}" target="_blank" rel="noopener">{{ t.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>

@@ -108,3 +108,5 @@ A running list for the email to Pat, so he is told every change to his content. 
 - His SiteGround login, or a call at launch, to move the domain to the new site with his email kept working.
 - Newer race or relay clips for the home page film.
 - The 26 dead links on the Media page and 3 on Dr. Pat. Keep them listed, or take them off.
+- Home and Photos. A card invites people to follow @liferunners413 on Instagram and tag jersey photos #RememberTheUnborn and @liferunners413. Footer social links now show the Facebook, Instagram, and YouTube logos.
+- Question for Pat. News stories from 2019 cite an X (Twitter) account, @LIFERunners1. His site does not link it. Is it still used, and should the site link it.

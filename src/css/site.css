@@ -1638,3 +1638,21 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
 .is-pickable .legpanel+.legpanel{margin-top:0}
 .legpanel.is-off{visibility:hidden}
 .is-pickable .relaygrid,.relaygrid:has(.legpanels){align-items:start}
+/* Instagram follow card */
+.igcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1.1rem 1.4rem;margin-top:clamp(1.75rem,4vw,2.5rem);background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.2rem 1.4rem;box-shadow:var(--shadow)}
+.igcard__logo{display:grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:1rem;color:#fff;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);flex:none}
+.igcard__logo .ig-mark{width:1.8rem;height:1.8rem}
+.igcard h3{margin:0 0 .2rem;font-size:1.35rem}
+.igcard h3 a{color:var(--navy);text-decoration:none}
+.igcard h3 a:hover{color:var(--blue)}
+.igcard p{margin:0;color:var(--slate)}
+.igcard p b{color:var(--navy);font-weight:600}
+.igcard__btn{white-space:nowrap}
+@media (max-width:760px){.igcard{grid-template-columns:auto minmax(0,1fr)}.igcard__btn{grid-column:1/-1;justify-self:start}}
+.photoig .igcard{margin-top:clamp(1.5rem,4vw,2.5rem)}
+/* Footer: social links with each network's own logo */
+.foot__social a.foot__soc{display:inline-flex;align-items:center;gap:.55rem;padding:.4rem .95rem .4rem .4rem}
+.foot__soc .brandmark{width:1.9rem;height:1.9rem;padding:.38rem;box-sizing:border-box;border-radius:50%;background:#fff;flex:none}
+.foot__soc--facebook .brandmark{color:#0866FF}
+.foot__soc--youtube .brandmark{color:#FF0000}
+.foot__soc--instagram .brandmark{color:#fff;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}

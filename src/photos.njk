@@ -14,6 +14,9 @@ permalink: /photos/
     {% for r in ["race-2024portland","race-2022memphis","race-2018-long-beach","race-2021indi","race-2023crazyhorse","race-2017-pensacola"] %}<li><img src="/images/{{ r }}.webp" alt="" loading="lazy"></li>{% endfor %}
   </ul>
 </header>
+<section class="wrap photoig">
+  {% set igCompact = true %}{% include "igcard.njk" %}{% set igCompact = false %}
+</section>
 <section class="wrap joinwrap joinwrap--one">
   <div class="joinwrap__form">
     {% set gf = forms.photos %}{% set submitLabel = "Submit" %}{% set doneUrl = "" %}{% set liveUrl = site.photosUrl %}

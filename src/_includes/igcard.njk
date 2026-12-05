@@ -1,0 +1,10 @@
+{# Follow and tag on Instagram. The team's main account is @liferunners413 (linked from Pat's own site). #}
+{% set ig = site.social | selectattr("label", "equalto", "Instagram") | first %}
+<aside class="igcard{% if igCompact %} igcard--compact{% endif %}">
+  <a class="igcard__logo" href="{{ ig.url }}" target="_blank" rel="noopener" aria-label="LIFE Runners on Instagram">{% include "instagram.svg.njk" %}</a>
+  <div class="igcard__text">
+    <h3>Follow <a href="{{ ig.url }}" target="_blank" rel="noopener">@liferunners413</a></h3>
+    <p>Wearing the jersey? Tag your photos <b>#RememberTheUnborn</b> and <b>@liferunners413</b> so the team can share them.</p>
+  </div>
+  <a class="btn btn--blue igcard__btn" href="{{ ig.url }}" target="_blank" rel="noopener">Follow on Instagram</a>
+</aside>
