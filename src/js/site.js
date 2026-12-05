@@ -94,7 +94,7 @@
   all('.legpanels').forEach(function (box) {
     var scope = box.closest('section') || d, picks = all('[data-pick]', scope), panels = all('[data-leg]', box);
     var show = function (leg) {
-      panels.forEach(function (p) { p.hidden = p.dataset.leg !== leg; });
+      panels.forEach(function (p) { var off = p.dataset.leg !== leg; p.classList.toggle('is-off', off); p.setAttribute('aria-hidden', off ? 'true' : 'false'); });
       picks.forEach(function (b) { var on = b.dataset.pick === leg; b.classList.toggle('is-on', on); if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     };
     picks.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.pick); }); });

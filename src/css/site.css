@@ -1632,3 +1632,9 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
 .xmap__label--link{pointer-events:auto;text-decoration:none;cursor:pointer;transition:background .15s}
 .xmap__label--link:hover,.xmap__label--link:focus-visible{background:var(--route);color:#fff}
 .xmap__label--link:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* Relay: the leg cards share one spot, sized to the tallest, so nothing on the page moves when a city is picked */
+.is-pickable .legpanels{display:grid}
+.is-pickable .legpanel{grid-area:1/1;margin:0}
+.is-pickable .legpanel+.legpanel{margin-top:0}
+.legpanel.is-off{visibility:hidden}
+.is-pickable .relaygrid,.relaygrid:has(.legpanels){align-items:start}
