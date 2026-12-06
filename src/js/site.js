@@ -317,3 +317,35 @@
     });
   }
 })();
+/* Facts of Life: pack the cards into even columns so every column ends on the same line */
+(function () {
+  var walls = document.querySelectorAll('.factwall');
+  if (!walls.length) return;
+  walls.forEach(function (wall) {
+    var cards = Array.prototype.slice.call(wall.children);
+    wall.classList.add('factwall--packed');
+    var last = 0;
+    function pack() {
+      var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      var n = Math.max(1, Math.min(3, Math.floor((wall.clientWidth + rem) / (17 * rem + rem))));
+      if (n === last && wall.dataset.packed) return;
+      last = n; wall.dataset.packed = '1';
+      wall.innerHTML = '';
+      var cols = [], lists = [], h = [];
+      for (var i = 0; i < n; i++) {
+        var li = document.createElement('li'); li.className = 'factcol';
+        var ul = document.createElement('ul'); ul.className = 'factcol__list';
+        li.appendChild(ul); wall.appendChild(li); cols.push(li); lists.push(ul); h.push(0);
+      }
+      wall.classList.add('factwall--packing');
+      cards.forEach(function (c) {
+        var k = h.indexOf(Math.min.apply(null, h));
+        lists[k].appendChild(c); h[k] += c.offsetHeight + rem;
+      });
+      wall.classList.remove('factwall--packing');
+    }
+    pack();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { last = 0; pack(); });
+    var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(pack, 150); });
+  });
+})();
