@@ -65,5 +65,7 @@
   "wpBase": "https://www.liferunners.org",
   "formsLive": false,
   "giveLive": false,
-  "giveFormUrl": "https://www.iatspayments.com/AURA/AURA.aspx?PID=PA0D014AA97E1A2FA7"
+  "giveFormUrl": "https://www.iatspayments.com/AURA/AURA.aspx?PID=PA0D014AA97E1A2FA7",
+  "previewUrl": "https://liquid1188.github.io/liferunners",
+  "gaId": ""
 }

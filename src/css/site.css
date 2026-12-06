@@ -1744,3 +1744,14 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
 .story details[open] summary{margin-bottom:.4rem}
 .story__body p{margin:0 0 .7rem;font-size:1rem;line-height:1.6}
 .story__body p:last-child{margin-bottom:0}
+
+/* Devotion of the day, under We Pray */
+.dod{display:grid;gap:.25rem;margin-top:1.6rem;padding:1.1rem 1.3rem;border-left:3px solid var(--gold);background:var(--paper);border-radius:0 var(--r) var(--r) 0;text-decoration:none;color:var(--ink);max-width:32rem;transition:background .2s}
+.dod:hover{background:var(--sky)}
+.dod__tag{font:700 .78rem/1 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--route)}
+.dod__h{font:italic 500 1.3rem/1.25 var(--pray);color:var(--navy)}
+.dod__by{font-size:.92rem;color:var(--slate)}
+.dod__more{display:inline-flex;align-items:center;gap:.35rem;margin-top:.35rem;font:700 1rem/1 var(--display);color:var(--blue)}
+.dod__more::after{content:"";width:1em;height:1em;background:currentColor;-webkit-mask:var(--i-arrow) center/100% no-repeat;mask:var(--i-arrow) center/100% no-repeat}
+.notfound__search{max-width:32rem;margin:1.2rem 0 .8rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

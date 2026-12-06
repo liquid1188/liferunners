@@ -6,9 +6,24 @@
 <title>{% if title and page.url != "/" %}{{ title }} · {% endif %}{{ site.name }}{% if page.url == "/" %} · {{ site.tagline }}{% endif %}</title>
 <meta name="description" content="{{ description or live.description }}"{% if description %} data-pagefind-meta="description[content]"{% endif %}>
 {% if site.setupMode %}<meta name="robots" content="noindex, nofollow">{% endif %}
+{%- set absBase = site.previewUrl if site.setupMode else site.url -%}
+{%- set shareImg = "/images/share/" + (headPic | replace(".webp", ".jpg") if headPic else "default.jpg") -%}
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:type" content="{{ 'article' if post else 'website' }}">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:url" content="{{ absBase }}{{ page.url }}">
 <meta property="og:title" content="{{ title or site.name }}">
 <meta property="og:description" content="{{ description or live.description }}">
-<meta property="og:image" content="/images/relay-finish-hill-1280.webp">
+<meta property="og:image" content="{{ absBase }}{{ shareImg }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ headAlt or 'LIFE Runners teammates in REMEMBER The Unborn jerseys' }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ title or site.name }}">
+<meta name="twitter:description" content="{{ description or live.description }}">
+<meta name="twitter:image" content="{{ absBase }}{{ shareImg }}">
+{% if site.gaId and not site.setupMode %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.gaId }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","{{ site.gaId }}");</script>{% endif %}
 <meta name="theme-color" content="#0C44DE">
 <link rel="icon" href="/images/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">

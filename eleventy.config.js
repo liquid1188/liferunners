@@ -288,6 +288,24 @@ export default function (eleventyConfig) {
       return inR2.has(key) ? `${MEDIA_BASE}/${path}` : all;
     });
   });
+  // Devotion of the day: one devotion from Pat's archive, a different one each day (the site rebuilds every morning)
+  eleventyConfig.addFilter("devotionOfDay", (list) => {
+    const all = (list || []).filter((d) => d && d.path && d.title);
+    if (!all.length) return null;
+    const day = Math.floor(new Date(new Date().toLocaleString("en-US", { timeZone: "America/Chicago" })).getTime() / 864e5);
+    const d = all[(day * 7919) % all.length];
+    const m = d.title.match(/^(.*?)\s+by\s+(.+)$/i);
+    return { ...d, head: m ? m[1] : d.title, author: d.by || (m ? m[2] : "") };
+  });
+  // After each build, list every real page in sitemap.xml for Google (pages that only forward to a new address are left out)
+  eleventyConfig.on("eleventy.after", async ({ dir, results }) => {
+    const fs = await import("node:fs");
+    const site = JSON.parse(fs.readFileSync("src/_data/site.json", "utf8"));
+    const urls = results.filter((r) => r.url && r.outputPath && r.outputPath.endsWith(".html") && !/http-equiv="refresh"/i.test(r.content) && !r.url.startsWith("/admin") && r.url !== "/404.html")
+      .map((r) => r.url).sort();
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${site.url}${u}</loc></url>`).join("\n")}\n</urlset>\n`;
+    fs.writeFileSync(`${dir.output}/sitemap.xml`, xml);
+  });
   eleventyConfig.addGlobalData("buildId", () => Date.now().toString(36));
 
   return {

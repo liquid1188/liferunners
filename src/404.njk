@@ -1,0 +1,32 @@
+---
+layout: base.njk
+title: Page not found
+description: "This page is not on the site. Search for it, or start from the home page."
+permalink: /404.html
+eleventyExcludeFromCollections: true
+---
+{# Shown for any address the site does not have. Old WordPress photo pages (an address one level under a page) are
+   sent on to the page they belonged to, so old links from search results and posts still land somewhere useful. #}
+<header class="pagehead pagehead--tight">
+  <div class="wrap">
+    <h1>Page not found</h1>
+    <p class="lede">This page may have moved when the site was rebuilt. Search for it, or start from the home page.</p>
+    <form class="tf__search notfound__search" action="/search/" role="search">
+      <label class="sr-only" for="nf-q">Search the site</label>
+      <input id="nf-q" name="q" type="search" placeholder="Search the site">
+      <button class="btn btn--blue" type="submit">Search</button>
+    </form>
+    <p><a class="arrow" id="nf-home" href="/">Go to the home page</a></p>
+  </div>
+</header>
+<script>
+(function () {
+  var home = document.getElementById("nf-home"), base = new URL(home.href).pathname;
+  var path = location.pathname;
+  if (path.indexOf(base) !== 0) return;
+  var rest = path.slice(base.length).replace(/\/+$/, "");
+  var parts = rest.split("/").filter(Boolean);
+  if (parts.length >= 2 && !/\.\w{2,5}$/.test(rest)) { location.replace(base + parts.slice(0, -1).join("/") + "/"); return; }
+  var q = document.getElementById("nf-q"); if (parts.length) q.value = decodeURIComponent(parts[parts.length - 1]).replace(/[-_]+/g, " ").replace(/\.\w+$/, "");
+})();
+</script>

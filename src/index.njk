@@ -152,6 +152,13 @@ bodyClass: home
         <p class="scene__p">{{ w[2].text }}</p>
         <blockquote class="scene__creed"><p>{{ creed.opening }}</p><footer>LIFE Runners Creed</footer></blockquote>
         <div class="scene__cta"><a class="btn btn--blue" href="{{ w[2].link }}">{{ w[2].linkText }}<span class="chip" aria-hidden="true"></span></a></div>
+        {% set dod = wp.devotions | devotionOfDay %}{% if dod %}
+        <a class="dod" href="{{ dod.path }}">
+          <span class="dod__tag">Today’s devotion</span>
+          <b class="dod__h">{{ dod.head }}</b>
+          {% if dod.author %}<span class="dod__by">{{ dod.author }}</span>{% endif %}
+          <span class="dod__more">Read today’s devotion</span>
+        </a>{% endif %}
       </div>
     </div>
     {# The chapter counts are on the Chapters page, where Pat has them. Here the team counter above is the one number. #}

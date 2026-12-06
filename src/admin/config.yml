@@ -48,6 +48,7 @@ collections:
           - { name: social, label: Social links, widget: list, fields: [{ name: label, label: Name }, { name: url, label: Link }] }
           - { name: trust, label: Charity ratings, widget: list, fields: [{ name: label, label: Label }, { name: url, label: Link }] }
           - { name: setupMode, label: "Hide from search engines (turn off at launch)", widget: boolean }
+          - { name: gaId, label: "Google Analytics ID (starts with G-)", required: false, hint: "Visitor counts start once this is filled in and the site is launched." }
           - { name: web3formsKey, label: "Contact form key (Web3Forms)", required: false }
           - { name: wpBase, label: "WordPress address (where updates, devotions, and forms come from)" }
           - { name: formsLive, label: "Join and photo forms send to WordPress (turn on at launch)", widget: boolean, required: false }
