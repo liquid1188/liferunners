@@ -1803,3 +1803,13 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
   .pre--soft.in{opacity:1;transform:none;animation:none;transition:opacity .6s var(--ease) var(--stagger,0ms),transform .6s var(--ease) var(--stagger,0ms)}
 }
 #represent .repchunk .outreach{border-top:0;padding-top:0}
+
+/* Phones and tablets: search sits in the top bar beside Join, not inside the menu */
+.masthead__search{display:none}
+@media (max-width:1120px){
+  .masthead__search{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;margin-left:auto;border-radius:50%;color:var(--navy)}
+  .masthead__search:hover{background:var(--sky)}
+  .masthead__search i{width:1.35rem;height:1.35rem;background:currentColor;-webkit-mask:var(--i-search) center/100% no-repeat;mask:var(--i-search) center/100% no-repeat}
+  .masthead__search+.masthead__join{margin-left:.35rem}
+  .nav>ul>li.nav__search{display:none}
+}
