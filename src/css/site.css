@@ -1726,4 +1726,3 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
 .ways__step p{margin:0;font-size:.98rem;line-height:1.5}
 .ways__step--1{grid-area:s1}.ways__step--2{grid-area:s2}.ways__step--3{grid-area:s3}.ways__step--4{grid-area:s4}.ways__step--5{grid-area:s5}.ways__step--6{grid-area:s6}
 @media (max-width:820px){.ways__grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"ph" "s1" "s2" "s3" "s4" "s5" "s6"}.ways__photo{width:11rem;justify-self:center}}
-.elitegear__pics figure svg{display:block;width:100%;max-width:400px;height:auto;margin:0 auto}
