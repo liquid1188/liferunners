@@ -157,6 +157,21 @@ collections:
           - { name: history, label: History, widget: list, summary: "{{fields.year}}", fields: [{ name: year, label: Year }, { name: text, label: Text }] }
           - { name: impactYear, label: Impact year }
           - { name: impact, label: Impact list, widget: list }
+      - name: milestones
+        label: "Milestones (backup copy)"
+        file: src/_data/milestones.json
+        description: "The About page reads the Milestones list on the WordPress history page first. This copy is used only when that list is missing."
+        fields:
+          - { name: note, label: Note, widget: hidden }
+          - name: items
+            label: Milestones
+            widget: list
+            summary: "{{year}}"
+            fields:
+              - { name: year, label: Year }
+              - { name: html, label: "What happened", widget: text, hint: "Wrap words in <b> and </b> to make them bold." }
+              - { name: img, label: Photo, widget: image, required: false }
+              - { name: alt, label: "Photo description", required: false }
       - name: leaders
         label: Leaders and bishops
         file: src/_data/leaders.json

@@ -55,7 +55,7 @@ permalink: /about/
   <div class="milestones">
     <h3>Milestones</h3>
     <ol>
-      {% for m in milestones.items %}<li><span class="milestones__year">{{ m.year }}</span><p>{{ m.html | safe }}</p><img src="{{ m.img }}" alt="{{ m.alt }}" width="120" height="120" loading="lazy"></li>{% endfor %}
+      {% for m in live.milestones %}<li><span class="milestones__year">{{ m.year }}</span><p>{{ m.html | safe }}</p>{% if m.img %}<img src="{{ m.img }}" alt="{{ m.alt }}" width="120" height="120" loading="lazy">{% endif %}</li>{% endfor %}
     </ol>
     {% if live.historyPics | length %}<p class="dl">Original graphics for flyers and posts: {% for p in live.historyPics %}<a href="{{ p.full }}" target="_blank" rel="noopener" download>part {{ loop.index }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
   </div>

@@ -5,10 +5,12 @@ import fs from "node:fs";
 import wpData from "./wp.js";
 import { fetchWordPress } from "../../lib/wpfetch.js";
 import { plain } from "../../lib/wpclean.js";
+import { parseMilestones } from "../../lib/milestones.js";
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL(f, import.meta.url), "utf8"));
 const commas = (n) => String(n).replace(/[^\d]/g, "").replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 const strip = (h) => plain(String(h || "")).trim();
+
 
 let built;
 export default function () { return (built = built || build()); }
@@ -79,8 +81,15 @@ async function build() {
 
   // History: one line per year, with Pat's links, plus the two history pictures above his list
   let history = about.history.map((y) => ({ year: y.year, html: y.text })), historyPics = [];
+  let milestones = read("./milestones.json").items;
   {
-    const html = cleanOf("history");
+    const full = cleanOf("history");
+    // Pat's "Milestones" list, if he has added one under a Milestones heading, is read separately below
+    const cut = full.search(/<h[2-6][^>]*>[^<]*milestones/i);
+    const html = cut >= 0 ? full.slice(0, cut) : full;
+    const msHtml = cut >= 0 ? full.slice(cut) : "";
+    const ms = parseMilestones(msHtml);
+    if (ms.length >= 3) { milestones = ms; from.milestones = true; }
     const items = [...html.matchAll(/<li>\s*(?:<strong>)?\s*(\d{4})\s*:?\s*(?:<\/strong>)?\s*:?\s*([\s\S]*?)<\/li>/g)].map((m) => ({ year: m[1], html: m[2].trim() }));
     if (items.length >= 10) { history = items; from.history = true; }
     historyPics = [...html.matchAll(/<a href="([^"]+\.(?:jpe?g|png|webp))"[^>]*>\s*<img src="([^"]+)"/gi)].map((m) => ({ full: m[1], src: m[2] }));
@@ -151,5 +160,5 @@ async function build() {
   const helpImg = (cleanOf("help").match(/<img src="([^"]+)"/) || [])[1] || "";
   const outreachPic = helpImg ? { src: helpImg, full: (rawOf("help").match(/<a[^>]+href="([^"]+\.(?:jpe?g|png|webp))"[^>]*>\s*<img/i) || [])[1] || helpImg } : null;
 
-  return { from, stats, statsAsOf, description, chapters: chapterCounts, bishops, history, historyPics, impact, banquet, creed, patron, outreachPic, nations, represent: represent.filter((c) => c.html) };
+  return { from, stats, statsAsOf, description, chapters: chapterCounts, bishops, history, historyPics, milestones, impact, banquet, creed, patron, outreachPic, nations, represent: represent.filter((c) => c.html) };
 }
