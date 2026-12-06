@@ -11,21 +11,22 @@ headAlt: "LIFE Runners in blue REMEMBER The Unborn shirts marching together at t
     <h1>Join the Team</h1>
     <p class="deck">Running optional. Jersey required.</p>
     <p class="lede">{{ live.stats[0].number }} teammates in {{ live.stats[2].number }} cities across {{ live.stats[1].number }} nations, ages .1 to 101, All In Christ for Pro-Life.</p>
+    <p><a class="btn btn--white" href="#signup">Start signup<span class="chip" aria-hidden="true"></span></a></p>
   </div>
   {% include "headpic.njk" %}
 </header>
 
 <section class="wrap joinwrap">
   <div class="joinwrap__form">
-    <h2 class="h2">Sign up</h2>
-    <p class="lede">Register for monthly team updates and text updates.</p>
+    <h2 class="h2" id="signup">Sign up</h2>
+    <p class="lede">Register for monthly team updates and text updates. The form asks whether you have ordered your jersey, so <a href="https://stores.inksoft.com/liferunners/shop/home" target="_blank" rel="noopener">order it in the team store</a> first, then come back and finish here.</p>
     {% set gf = forms.join %}{% set submitLabel = "Join the Team" %}{% set doneUrl = "/join/welcome/" | htmlBaseUrl %}{% set liveUrl = site.joinUrl %}
     {% include "gform.njk" %}
   </div>
   <aside class="joinwrap__side">
     <ol class="joinsteps">
-      <li><b>Sign up</b><span>Register for monthly team updates and text updates.</span></li>
       <li><b>Get your jersey</b><span>Order the blue “REMEMBER The Unborn” jersey, plus jackets, signs, and gear for your chapter.</span><a class="arrow" href="/gear/">See the gear</a></li>
+      <li><b>Sign up</b><span>Register for monthly team updates and text updates.</span></li>
       <li><b>Wear your witness</b><span>Wear it on the 1st Wednesday of each month and everywhere else: church, school, work, the grocery store, races. Post and share.</span><a class="arrow" href="/creed/">Pray the Creed</a></li>
     </ol>
     <figure class="framed"><img src="/images/race-banner-1280.webp" alt="A REMEMBER The Unborn banner held above the start of a city race" width="1280" height="960" loading="lazy"></figure>
