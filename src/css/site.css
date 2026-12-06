@@ -1855,3 +1855,8 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
 .racecard__img img[src*="race-2015-"]{scale:1.45}
 .racecard__img img[src*="race-2019-"]{scale:1.3}
 @media (min-width:1500px){.hero__in{max-width:100rem}}
+/* Header logo: the wide cross-and-dove mark */
+.brand img{width:214px}
+.masthead.is-stuck .brand img{width:178px}
+@media (max-width:600px){.brand img{width:158px}.masthead.is-stuck .brand img{width:140px}}
+@media (max-width:360px){.brand img{width:124px}.masthead.is-stuck .brand img{width:116px}}
