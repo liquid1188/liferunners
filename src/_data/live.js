@@ -89,7 +89,13 @@ async function build() {
     const html = cut >= 0 ? full.slice(0, cut) : full;
     const msHtml = cut >= 0 ? full.slice(cut) : "";
     const ms = parseMilestones(msHtml);
-    if (ms.length >= 3) { milestones = ms; from.milestones = true; }
+    // Pat's list adds to the saved milestones: a year he lists replaces that year, a new year is added, nothing else is removed
+    if (ms.length) {
+      const byYear = new Map(milestones.map((m) => [m.year, m]));
+      for (const m of ms) byYear.set(m.year, { ...m, img: m.img || byYear.get(m.year)?.img || "", alt: m.img ? m.alt : (byYear.get(m.year)?.alt || m.alt) });
+      milestones = [...byYear.values()].sort((x, y) => x.year.localeCompare(y.year));
+      from.milestones = true;
+    }
     const items = [...html.matchAll(/<li>\s*(?:<strong>)?\s*(\d{4})\s*:?\s*(?:<\/strong>)?\s*:?\s*([\s\S]*?)<\/li>/g)].map((m) => ({ year: m[1], html: m[2].trim() }));
     if (items.length >= 10) { history = items; from.history = true; }
     historyPics = [...html.matchAll(/<a href="([^"]+\.(?:jpe?g|png|webp))"[^>]*>\s*<img src="([^"]+)"/gi)].map((m) => ({ full: m[1], src: m[2] }));
