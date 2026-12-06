@@ -1656,3 +1656,13 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
 .foot__soc--facebook .brandmark{color:#0866FF}
 .foot__soc--youtube .brandmark{color:#FF0000}
 .foot__soc--instagram .brandmark{color:#fff;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+
+/* Home page relay map: same pick-a-city behavior as the Relay page, on the navy band */
+.scene--relay:not(.scene--course) .pickhint{color:#C9D3F2}
+.scene--relay:not(.scene--course) .kick--pick button:hover{background:rgba(255,255,255,.1)}
+.scene--relay:not(.scene--course) .kick--pick button.is-on{background:rgba(255,255,255,.14)}
+.scene--relay:not(.scene--course) .legpanel{color:var(--ink,#13203d)}
+.scene--relay:not(.scene--course) .kick--pick button{color:#fff}
+.scene--relay:not(.scene--course) .kick--pick button b{color:var(--gold)}
+.scene--relay:not(.scene--course) .kick--pick button span:last-child{color:#E3E9FF}
+.scene--relay:not(.scene--course) .kick--pick button.is-on{box-shadow:inset 4px 0 0 var(--gold)}

@@ -118,14 +118,25 @@ bodyClass: home
         <p class="scene__p">{{ w[1].text }}</p>
       </header>
       <div class="relaygrid__map">
-        {% include "crossmap.njk" %}
-        <p class="scene__cap"><b>{{ relay.miles }} miles, four routes, one cross.</b> A simple drawing of the course. <a href="/relay/#course">See the course on the Relay page</a></p>
+        {% set xmapPick = true %}{% include "crossmap.njk" %}
+        <p class="scene__cap"><b>{{ relay.miles }} miles, four routes, one cross.</b></p>
       </div>
       <div class="relaygrid__body">
         <p class="scene__when"><b>{{ relay.title }}</b>{{ relay.dates }}</p>
-        <ol class="kick" data-kick>
-          {% for k in relay.kickoffs %}<li style="--i:{{ loop.index0 }}"><b>{{ k.leg }}</b><span>{{ k.where }}</span><span>{{ k.when }}</span></li>{% endfor %}
+        <p class="pickhint">Select a city on the map or below to see its leg.</p>
+        <ol class="kick kick--pick" data-kick>
+          {% for k in relay.kickoffs %}<li style="--i:{{ loop.index0 }}"><button type="button" data-pick="{{ k.leg | lower }}" aria-controls="leg-{{ k.leg | lower }}"><b>{{ k.leg }}</b><span>{{ k.where }}</span><span>{{ k.when }}</span></button></li>{% endfor %}
         </ol>
+        <div class="legpanels" aria-live="polite">
+          {% for k in relay.kickoffs %}
+          <article class="legpanel legpanel--{{ k.leg | lower }}" id="leg-{{ k.leg | lower }}" data-leg="{{ k.leg | lower }}">
+            <p class="legs__tag">{{ k.leg }}</p>
+            <h3>{{ k.where }}</h3>
+            <p class="legs__when">{{ k.when }}</p>
+            <p>{{ k.text }}</p>
+          </article>
+          {% endfor %}
+        </div>
         <div class="scene__cta"><a class="btn btn--white" href="{{ w[1].link }}">{{ w[1].linkText }}<span class="chip" aria-hidden="true"></span></a></div>
       </div>
     </div>
