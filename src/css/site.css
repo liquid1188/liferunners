@@ -1813,3 +1813,11 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
   .masthead__search+.masthead__join{margin-left:.35rem}
   .nav>ul>li.nav__search{display:none}
 }
+
+.milestones-band .milestones{margin-top:0}
+.milestones-band .milestones ol{margin-top:1.2rem}
+@media (min-width:1001px){.criteria-card{position:sticky;top:6.5rem}}
+.beatt__sub{font:600 1rem/1 var(--text);color:var(--slate);letter-spacing:0}
+/* Heroes: stories of very different lengths, so the cards stack in columns with no gaps */
+.herocards{display:block;columns:3 20rem;column-gap:1.1rem}
+.herocard{break-inside:avoid;margin:0 0 1.1rem;display:block}

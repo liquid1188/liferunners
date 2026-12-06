@@ -89,9 +89,9 @@ permalink: /chapters/
   </aside>
   {% macro champs(title, list) %}<h3>{{ title }}</h3>
     <ul>{% for c in list %}<li><span>{{ c.name }}{% if c.fb %} <a class="champs__fb" href="{{ c.fb }}" target="_blank" rel="noopener" aria-label="{{ c.name }} on Facebook">Facebook</a>{% endif %}</span><span class="champs__yr">{{ c.since }}</span></li>{% endfor %}</ul>{% endmacro %}
-  <div>{{ champs("Champion cities", live.chapters.champions.cities) }}</div>
-  <div>{{ champs("Champion schools", live.chapters.champions.schools) }}
+  <div>{{ champs("Champion cities", live.chapters.champions.cities) }}
     {{ champs("Champion international", live.chapters.champions.international) }}</div>
+  <div>{{ champs("Champion schools", live.chapters.champions.schools) }}</div>
   </div>
 </section>
 
@@ -143,7 +143,7 @@ permalink: /chapters/
         <p class="muted small">Copy this into your parish bulletin and fill in the highlighted part.</p>
       </div>
       <div>
-        <h3>Be-attitudes <span class="muted">(code of conduct)</span></h3>
+        <h3 class="repchunk__h">Be-attitudes <span class="beatt__sub">(code of conduct)</span></h3>
         <ol class="beatt">{% for b in chapters.beattitudes %}<li><b>{{ b[0] }}</b> {{ b[1] }}</li>{% endfor %}</ol>
       </div>
     </div>

@@ -53,16 +53,21 @@ permalink: /about/
   <h2 class="h2">From 12 teammates to {{ live.stats[0].number }}.</h2>
   {{ live.history | growthChart(live.stats[0].number, live.statsAsOf) | safe }}
   <ol class="timeline">
-    {% for y in live.history %}<li><span class="timeline__year">{{ y.year }}</span><p>{{ y.html | safe }}</p></li>{% endfor %}
+    {% for y in live.history | sort(false, false, "year") %}<li><span class="timeline__year">{{ y.year }}</span><p>{{ y.html | safe }}</p></li>{% endfor %}
   </ol>
-  <div class="milestones">
-    <h3>Milestones</h3>
+</section>
+
+<section id="milestones" class="band band--paper milestones-band">
+  <div class="wrap milestones">
+    <p class="eyebrow">Milestones</p>
+    <h2 class="h2">The story, 2006 to today</h2>
     <ol>
       {% for m in live.milestones %}<li><span class="milestones__year">{{ m.year }}</span><p>{{ m.html | safe }}</p>{% if m.img %}<img src="{{ m.img }}" alt="{{ m.alt }}" width="120" height="120" loading="lazy">{% endif %}</li>{% endfor %}
     </ol>
     {% if live.historyPics | length %}<p class="dl">Original graphics for flyers and posts: {% for p in live.historyPics %}<a href="{{ p.full }}" target="_blank" rel="noopener" download>part {{ loop.index }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
   </div>
 </section>
+
 
 <section id="impact" class="band band--paper">
   <div class="wrap">
