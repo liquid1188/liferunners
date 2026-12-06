@@ -279,4 +279,41 @@
   if (callbar && calls && hasIO) {
     new IntersectionObserver(function (es) { var e = es[0]; callbar.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < 0); }).observe(calls);
   }
+
+  /* A little life as the page scrolls: cards and rows rise into view in turn, big numbers count up once, and the growth line draws itself */
+  if (hasIO && !reduce) {
+    var cards = '.lanes li, .story, .herocard, .ryear, .milestones li, .dod, .huddle__cards > *, .said li, .repcards li, .fact, .ways__step, .tips > div, .repchunk, .scene__photo, .pacetable, .shop__grid li, .tf__results li, .recog figure, .legs li';
+    var rise = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rise.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    all(cards).forEach(function (el) {
+      if (el.hasAttribute('data-reveal') || el.getBoundingClientRect().top < innerHeight * 0.9) return;
+      var sib = 0, p = el.previousElementSibling; while (p && sib < 5) { sib++; p = p.previousElementSibling; }
+      el.style.setProperty('--stagger', (sib * 70) + 'ms');
+      el.classList.add('pre', 'pre--soft'); rise.observe(el);
+    });
+    var count = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; count.unobserve(e.target);
+        var el = e.target, full = el.textContent, m = full.match(/^(\D*?)([\d,]*\.?\d+)(.*)$/s);
+        if (!m) return;
+        var end = parseFloat(m[2].replace(/,/g, '')), dec = (m[2].split('.')[1] || '').length, comma = m[2].indexOf(',') > -1, t0 = null, dur = Math.min(1600, 700 + end / 40);
+        el.setAttribute('aria-label', full.trim());
+        var fmt = function (v) { var x = v.toFixed(dec); if (comma) x = Number(x).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }); return m[1] + x + m[3]; };
+        var step = function (ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / dur), ease = 1 - Math.pow(1 - k, 3); el.textContent = fmt(end * ease); if (k < 1) requestAnimationFrame(step); else el.textContent = full; };
+        el.textContent = fmt(0); requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    all('.bib__num, .message__num, .fact__n').forEach(function (el) { if (/\d/.test(el.textContent)) count.observe(el); });
+    all('.grow__plot, svg .grow__line').slice(0, 1).forEach(function () {
+      var line = d.querySelector('.grow__line'), area = d.querySelector('.grow__area');
+      if (!line || !line.getTotalLength) return;
+      var len = line.getTotalLength(); line.style.strokeDasharray = len; line.style.strokeDashoffset = len; if (area) area.style.opacity = 0;
+      new IntersectionObserver(function (es, o) {
+        if (!es[0].isIntersecting) return; o.disconnect();
+        line.style.transition = 'stroke-dashoffset 1.8s cubic-bezier(.3,.7,.2,1)'; line.style.strokeDashoffset = 0;
+        if (area) { area.style.transition = 'opacity 1.2s ease .9s'; area.style.opacity = ''; }
+      }, { threshold: 0.4 }).observe(line.ownerSVGElement || line);
+    });
+  }
 })();

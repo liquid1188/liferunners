@@ -21,6 +21,10 @@
           "url": "/lives-saved/"
         },
         {
+          "label": "Facts of Life",
+          "url": "/facts/"
+        },
+        {
           "label": "Pro-Life Heroes",
           "url": "/heroes/"
         }
@@ -49,10 +53,6 @@
         {
           "label": "Training",
           "url": "/training/"
-        },
-        {
-          "label": "Facts of Life",
-          "url": "/facts/"
         }
       ]
     },

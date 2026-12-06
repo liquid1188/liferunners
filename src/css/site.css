@@ -302,7 +302,7 @@ a.out::after,.out__end::after{content:"\00a0\2197";display:inline-block;font-siz
 .lockup__2{font-weight:700;font-size:.938em}
 .lockup__3{font-weight:600;font-size:.3em;line-height:1;margin-top:.55em;letter-spacing:.02em}
 .hero__words{padding-bottom:.35rem}
-.hero__tag{font:600 1.05rem/1.2 var(--text);color:#E1E8FF;margin:0 0 .9rem}
+.herocard__tag{font:600 1.05rem/1.2 var(--text);color:#E1E8FF;margin:0 0 .9rem}
 .hero__tag::before{content:"";display:inline-block;vertical-align:middle;width:1.5rem;height:3px;border-radius:2px;background:var(--gold);margin:-.15em .6rem 0 0}
 .hero__text{font-size:clamp(1.2rem,1.7vw,1.5rem);line-height:1.4;font-weight:500;color:#fff;max-width:29rem;margin:0 0 1.05rem;text-wrap:balance}
 .hero__rule{font:800 clamp(2rem,3.1vw,2.85rem)/.98 var(--display);color:var(--gold);margin:0 0 1.5rem}
@@ -1688,7 +1688,7 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
   .hero__film{aspect-ratio:3/2}
   .hero__in{gap:.9rem;padding-top:.8rem;padding-bottom:2.25rem}
   .lockup{font-size:min(20.5vw,10.5rem)}
-  .hero__tag{margin-bottom:.55rem}
+  .herocard__tag{margin-bottom:.55rem}
   .hero__text{font-size:1.1rem;margin-bottom:.8rem}
   .hero__rule{margin-bottom:1.1rem}
 }
@@ -1761,3 +1761,45 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
 .wpc__gallery figcaption{font-size:.82rem;margin-top:.35rem;color:var(--slate)}
 @media (max-width:600px){.wpc__gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wpc__gallery img{object-position:center 22%}
+
+/* Wide WordPress pages built as cards (Relay History, Pro-Life Heroes, Lives Saved) */
+.wpc--wide,.wpc--stories{max-width:var(--wide)}
+.wpc--wide>*,.wpc--stories>*{max-width:none}
+.btn--sm{padding:.45rem .95rem;font-size:.95rem;min-height:2.5rem}
+/* Relay History timeline */
+.ryears{list-style:none;margin:0;padding:0 0 0 1.6rem;border-left:3px solid var(--sky);display:grid;gap:1.4rem}
+.ryear{position:relative;background:var(--paper);border-radius:var(--r);padding:1.3rem 1.5rem}
+.ryear::before{content:"";position:absolute;left:calc(-1.6rem - 9px);top:1.7rem;width:15px;height:15px;border-radius:50%;background:var(--route);box-shadow:0 0 0 4px #fff}
+.ryear__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem}
+.ryear__y{font:800 clamp(1.9rem,3.6vw,2.6rem)/1 var(--display);color:var(--navy)}
+.ryear__d{font:600 1rem/1.2 var(--text);color:var(--route)}
+.ryear__note{margin:.6rem 0 0;max-width:46rem;line-height:1.6}
+.ryear__links{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 0}
+.ryear__list{margin-top:.9rem;border-top:1px solid var(--line);padding-top:.7rem}
+.ryear__list summary{cursor:pointer;font:700 1.05rem/1 var(--display);color:var(--blue);min-height:2.4rem;display:flex;align-items:center}
+.ryear__list p{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 0}
+.chipl{display:inline-block;padding:.32rem .7rem;border-radius:var(--pill);background:#fff;border:1px solid var(--line);font-size:.9rem;text-decoration:none;color:var(--ink)}
+.chipl:hover{border-color:var(--blue);color:var(--blue)}
+.chipl.out::after,.chipl::after{display:none}
+/* Pro-Life Heroes */
+.herocards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:1.1rem;align-items:start}
+.herocard{background:var(--paper);border-radius:var(--r);padding:1.3rem 1.4rem;border-top:4px solid var(--gold)}
+.herocard__tag{margin:0 0 .3rem;font:700 .74rem/1 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+.herocard h3{font:700 1.5rem/1.1 var(--display);color:var(--navy);margin:0 0 .6rem}
+.herocard h3 span{font:600 .95rem/1 var(--text);color:var(--route);margin-left:.25rem}
+.herocard blockquote{margin:0;font:italic 500 1.02rem/1.55 var(--pray);color:var(--ink)}
+.herocard__by{margin:.8rem 0 0;font-size:.9rem;color:var(--slate)}
+@media (min-width:1000px){.stories{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* How chapters represent: each part in its own white panel so the sections read apart */
+#represent .repchunk{background:#fff;border-radius:var(--r-l);padding:clamp(1.3rem,3vw,2.2rem);margin-top:clamp(1.4rem,3vw,2rem);box-shadow:0 1px 0 var(--line)}
+#represent .repchunk__h{font:800 clamp(1.6rem,3vw,2.2rem)/1.05 var(--display);color:var(--navy);margin:0 0 1.1rem;padding-bottom:.7rem;border-bottom:3px solid var(--route);display:inline-block}
+#represent .repchunk .tips>div{background:var(--paper)}
+#represent .repchunk .ways{margin-top:0}
+#represent .repchunk.outreach-block{border-top:0;padding-top:clamp(1.3rem,3vw,2.2rem)}
+
+@media (prefers-reduced-motion:no-preference){
+  .pre--soft{opacity:0;transform:translateY(16px)}
+  .pre--soft.in{opacity:1;transform:none;animation:none;transition:opacity .6s var(--ease) var(--stagger,0ms),transform .6s var(--ease) var(--stagger,0ms)}
+}
+#represent .repchunk .outreach{border-top:0;padding-top:0}

@@ -211,6 +211,40 @@ export default function (eleventyConfig) {
     const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
     return (intro ? `<h2 class="stories__intro">${intro}</h2>` : "") + `<ul class="stories">` + cards.map((c) => `<li class="story"><h3>${c.title}</h3>` + (c.short ? `<div class="story__body">${c.body}</div>` : `<p class="story__sum">${esc(c.summary)}</p><details><summary>Read the story</summary><div class="story__body">${c.body}</div></details>`) + `</li>`).join("") + `</ul>`;
   });
+  // Relay History: each year Pat lists becomes a card with its dates, a short note, buttons for press, photos and video,
+  // and the long lists of state photos and videos as small link chips. If the page changes shape, it is shown as written.
+  eleventyConfig.addFilter("relayyears", (html) => {
+    const src = String(html || "");
+    const re = /<p>\s*<strong>\s*((?:\d{4}(?:,\s*)?)+)\s+RELAYS?\s*\(([^)]*)\):?\s*<\/strong>/gi;
+    const marks = [...src.matchAll(re)];
+    if (marks.length < 2) return src;
+    const chip = (s) => s.replace(/<a ([^>]*)>([\s\S]*?)<\/a>/g, '<a class="chipl" $1>$2</a>');
+    const cards = marks.map((m, i) => {
+      const end = i + 1 < marks.length ? marks[i + 1].index : src.length;
+      let body = "<p>" + src.slice(m.index + m[0].length, end);
+      const lists = [];
+      body = body.replace(/<li>\s*<strong>\s*([^<:]+):?\s*<\/strong>\s*:?([\s\S]*?)<\/li>/g, (_, k, v) => { lists.push([k.trim(), v]); return ""; })
+                 .replace(/<br>\s*<strong>\s*\*?\s*([^<:]+):?\s*<\/strong>\s*:?([\s\S]*?)<\/p>/g, (_, k, v) => { lists.push([k.trim(), v]); return "</p>"; })
+                 .replace(/<\/?ul>/g, "");
+      const first = (body.match(/<p>([\s\S]*?)<\/p>/) || [, ""])[1];
+      const links = [...first.matchAll(/<a ([^>]*)>([\s\S]*?)<\/a>/g)].map((a) => `<a class="btn btn--ghost btn--sm" ${a[1]}>${a[2].trim()}</a>`);
+      const note = first.replace(/<a [^>]*>[\s\S]*?<\/a>\.?/g, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+      const years = m[1].split(/,\s*/).filter(Boolean);
+      const label = years.length > 1 ? `${years[years.length - 1]} to ${years[0]}` : years[0];
+      return `<li class="ryear"><div class="ryear__head"><b class="ryear__y">${label}</b><span class="ryear__d">${m[2].trim()}</span></div>` +
+        (note ? `<p class="ryear__note">${note}</p>` : "") + (links.length ? `<p class="ryear__links">${links.join("")}</p>` : "") +
+        lists.map(([k, v]) => `<details class="ryear__list"><summary>${k.replace(/^\*\s*/, "")} by state and leg</summary><p>${chip(v.replace(/\s*[,.]\s*(?=<a|$)/g, " ").replace(/\s+and\s+/g, " ").replace(/\(\s*(<a[\s\S]*?<\/a>)\s*\)/g, "$1"))}</p></details>`).join("") + `</li>`;
+    });
+    return `<ol class="ryears">${cards.join("")}</ol>`;
+  });
+  // Pro-Life Heroes: each hero becomes a card with name, state, who remembers them, and their words. "+" marks those who have died.
+  eleventyConfig.addFilter("heroes", (html) => {
+    const src = String(html || "");
+    const items = [...src.matchAll(/<p>\s*(\+?)\s*<strong>\s*(\+?)\s*([^<(]+?)\s*(?:\(([^)]+)\))?\s*<\/strong>\s*(?:&#8211;|–|-)?\s*by\s+([^<]+?)<br>\s*([\s\S]*?)<\/p>/g)].map((m) => [m[0], m[1] || m[2], m[3], m[4], m[5], m[6]]);
+    if (items.length < 3) return src;
+    const intro = (src.match(/<p>\s*\*\s*living and deceased[^<]*<\/p>/i) || [""])[0];
+    return `<ul class="herocards">` + items.map((m) => `<li class="herocard"><p class="herocard__tag">${m[1] ? "In memory" : "Living hero"}</p><h3>${m[2].trim()}${m[3] ? ` <span>${m[3]}</span>` : ""}</h3><blockquote>${m[5].trim()}</blockquote><p class="herocard__by">Shared by ${m[4].trim()}</p></li>`).join("") + `</ul>`;
+  });
   eleventyConfig.addFilter("held", (items) => (items || []).filter((i) => !i.cancelled));
   // Never break "Pro-Life", "life-saving" or "A-Cross" across two lines. Text only; tags, scripts and attributes are left alone.
   eleventyConfig.addTransform("keepTogether", function (content) {

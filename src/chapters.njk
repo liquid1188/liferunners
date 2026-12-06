@@ -100,10 +100,12 @@ permalink: /chapters/
     <p class="eyebrow">Represent</p>
     <h2 class="h2">How chapters represent</h2>
     {% if live.represent | length %}<ul class="repcards">{% for c in live.represent %}<li><h3>{{ c.title }}</h3><p>{{ c.html | safe }}</p>{% if c.link %}<a class="arrow" href="{{ c.link.href }}">{{ c.link.text }}</a>{% endif %}</li>{% endfor %}</ul>{% endif %}
-    <h3 class="tips__h">A huddle run or walk</h3>
+    <div class="repchunk">
+    <h3 class="repchunk__h">A huddle run or walk</h3>
     <div class="tips">{% for t in chapters.runTips %}<div><h3>{{ t.title }}</h3><p>{{ t.text }}</p></div>{% endfor %}</div>
-    <div class="outreach-block" id="outreach">
-      <h3>{{ help.outreach.title }}</h3>
+    </div>
+    <div class="repchunk outreach-block" id="outreach">
+      <h3 class="repchunk__h">{{ help.outreach.title }}</h3>
       <div class="outreach">
         <div>
           <h3>Audiences <small>({{ help.outreach.audiences | length }})</small></h3>
@@ -118,6 +120,8 @@ permalink: /chapters/
           <ol class="numbered">{% for s in help.outreach.steps %}<li>{{ s }}</li>{% endfor %}</ol>
         </div>
       </div>
+    </div>
+    <div class="repchunk">
       <div class="ways">
         <h3 class="ways__h">{{ outreachWays.title }}</h3>
         <div class="ways__grid">
@@ -130,7 +134,7 @@ permalink: /chapters/
     </div>
 
 
-    <div class="twocol twocol--top">
+    <div class="repchunk twocol twocol--top">
       <div class="prose">
         <h3>Growing your chapter</h3>
         <p>{{ chapters.growing }}</p>

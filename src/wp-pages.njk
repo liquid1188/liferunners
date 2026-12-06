@@ -16,8 +16,8 @@ eleventyComputed:
     <h1>{{ wpage.title }}</h1>
   </div>
 </header>
-<article class="wrap wpc wpc--page">
-{{ wpage.html | safe }}
+<article class="wrap wpc wpc--page{% if wpage.slug == 'historyrelay' %} wpc--wide{% elif wpage.slug == 'heroes' %} wpc--wide{% endif %}">
+{% if wpage.slug == "historyrelay" %}{{ wpage.html | relayyears | safe }}{% elif wpage.slug == "heroes" %}{{ wpage.html | heroes | safe }}{% else %}{{ wpage.html | safe }}{% endif %}
 {% if wpage.slug == "elitechapter" and wp.page.guidelines %}
 <h2 id="guidelines">{{ wp.page.guidelines.title }}</h2>
 {{ wp.page.guidelines.html | safe }}
