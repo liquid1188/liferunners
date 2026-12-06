@@ -64,7 +64,7 @@ bodyClass: home
 
 <nav class="lanes" id="start" aria-labelledby="lanes-h">
   <div class="wrap">
-    <h2 class="h2" id="lanes-h">Start here</h2>
+    <h2 class="h2" id="lanes-h">Find your place on the team</h2>
     <a class="lanes__lead" href="/join/"><b>Join the Team</b><span>Wear your witness!</span><i class="chip" aria-hidden="true"></i></a>
     <ul class="lanes__list">
       <li><a href="/gear/"><b>Get the jersey</b><span>Shirts, jackets, signs, and gear.</span><i class="chip" aria-hidden="true"></i></a></li>
@@ -90,7 +90,7 @@ bodyClass: home
         <h3><a href="/help/">{{ help.title }}<i class="chip" aria-hidden="true"></i></a></h3>
         <p>{{ help.lede | lastClause | safe }}</p>
       </div>
-      <div class="message__tels">{% for t in help.hotlines | head(2) %}<a class="tel" href="tel:{{ t.tel }}">{% include "phone.njk" %}{{ t.number }}</a>{% endfor %}</div>
+      <div class="message__tels">{% for t in help.hotlines | head(2) %}<a class="tel" href="tel:{{ t.tel }}">{% include "phone.njk" %}<span class="tel__t"><small>{{ t.label.split(" · ")[0] }}</small>{{ t.number }}</span></a>{% endfor %}</div>
     </div>
   </div>
 </section>
@@ -179,6 +179,7 @@ bodyClass: home
     <ul class="said__list">
       {% for t in h.testimonials %}<li><blockquote><p>“{{ t.quote }}”</p><footer><b>{{ t.name }}</b>{{ t.role }}</footer></blockquote></li>{% endfor %}
     </ul>
+    <p class="said__more"><a class="arrow" href="/lives-saved/">Stories of lives saved</a></p>
   </div>
 </section>
 

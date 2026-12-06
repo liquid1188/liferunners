@@ -1,154 +1,158 @@
 {
- "main": [
-  {
-   "label": "About",
-   "url": "/about/",
-   "children": [
+  "main": [
     {
-     "label": "Mission and jersey",
-     "url": "/about/"
+      "label": "About",
+      "url": "/about/",
+      "children": [
+        {
+          "label": "Mission and jersey",
+          "url": "/about/"
+        },
+        {
+          "label": "History and impact",
+          "url": "/about/#history"
+        },
+        {
+          "label": "Leaders and bishops",
+          "url": "/leaders/"
+        },
+        {
+          "label": "Lives saved",
+          "url": "/lives-saved/"
+        },
+        {
+          "label": "Pro-Life Heroes",
+          "url": "/heroes/"
+        }
+      ]
     },
     {
-     "label": "History and impact",
-     "url": "/about/#history"
+      "label": "Chapters",
+      "url": "/chapters/",
+      "children": [
+        {
+          "label": "Find a chapter",
+          "url": "/chapters/#find"
+        },
+        {
+          "label": "Start a chapter",
+          "url": "/chapters/#start"
+        },
+        {
+          "label": "City and school chapters",
+          "url": "/chapters/#city"
+        },
+        {
+          "label": "Elite chapter",
+          "url": "/chapters/elite/"
+        },
+        {
+          "label": "Training",
+          "url": "/training/"
+        },
+        {
+          "label": "Facts of Life",
+          "url": "/facts/"
+        }
+      ]
     },
     {
-     "label": "Leaders and bishops",
-     "url": "/leaders/"
+      "label": "Events",
+      "url": "/relay/",
+      "children": [
+        {
+          "label": "A-Cross America Relay",
+          "url": "/relay/",
+          "note": "relay"
+        },
+        {
+          "label": "Relay history",
+          "url": "/relay/history/"
+        },
+        {
+          "label": "Races",
+          "url": "/races/"
+        },
+        {
+          "label": "Banquet",
+          "url": "/banquet/",
+          "note": "banquet"
+        }
+      ]
     },
     {
-     "label": "Lives saved",
-     "url": "/lives-saved/"
+      "label": "Faith",
+      "url": "/creed/",
+      "children": [
+        {
+          "label": "LIFE Runners Creed",
+          "url": "/creed/"
+        },
+        {
+          "label": "Patron St. Padre Pio",
+          "url": "/stpio/"
+        },
+        {
+          "label": "Devotions",
+          "url": "/devotions/"
+        },
+        {
+          "label": "Prayer Wall",
+          "url": "/prayers/"
+        }
+      ]
     },
     {
-     "label": "Pro-Life Heroes",
-     "url": "/heroes/"
+      "label": "Media",
+      "url": "/media/",
+      "children": [
+        {
+          "label": "All media",
+          "url": "/media/"
+        },
+        {
+          "label": "Team updates",
+          "url": "/updates/"
+        },
+        {
+          "label": "Watch Dr. Pat speak",
+          "url": "/dr-pat/#watch"
+        },
+        {
+          "label": "Invite Dr. Pat to speak",
+          "url": "/dr-pat/"
+        }
+      ]
+    },
+    {
+      "label": "Gear",
+      "url": "/gear/"
+    },
+    {
+      "label": "Help",
+      "url": "/help/"
     }
-   ]
-  },
-  {
-   "label": "Chapters",
-   "url": "/chapters/",
-   "children": [
+  ],
+  "team": [
     {
-     "label": "Find a chapter",
-     "url": "/chapters/#find"
+      "label": "Join the Team",
+      "url": "/join/"
     },
     {
-     "label": "Start a chapter",
-     "url": "/chapters/#start"
+      "label": "Gear store",
+      "url": "/gear/"
     },
     {
-     "label": "City and school chapters",
-     "url": "/chapters/#city"
+      "label": "Give",
+      "url": "/give/"
     },
     {
-     "label": "Elite chapter",
-     "url": "/chapters/elite/"
+      "label": "Contact",
+      "url": "/contact/"
     },
     {
-     "label": "Training",
-     "url": "/training/"
-    },
-    {
-     "label": "Facts of Life",
-     "url": "/facts/"
+      "label": "Search",
+      "url": "/search/"
     }
-   ]
-  },
-  {
-   "label": "Events",
-   "url": "/relay/",
-   "children": [
-    {
-     "label": "A-Cross America Relay",
-     "url": "/relay/",
-     "note": "relay"
-    },
-    {
-     "label": "Relay history",
-     "url": "/relay/history/"
-    },
-    {
-     "label": "Races",
-     "url": "/races/"
-    },
-    {
-     "label": "Banquet",
-     "url": "/banquet/",
-     "note": "banquet"
-    }
-   ]
-  },
-  {
-   "label": "Faith",
-   "url": "/creed/",
-   "children": [
-    {
-     "label": "LIFE Runners Creed",
-     "url": "/creed/"
-    },
-    {
-     "label": "Patron St. Padre Pio",
-     "url": "/stpio/"
-    },
-    {
-     "label": "Devotions",
-     "url": "/devotions/"
-    },
-    {
-     "label": "Prayer Wall",
-     "url": "/prayers/"
-    }
-   ]
-  },
-  {
-   "label": "Media",
-   "url": "/media/",
-   "children": [
-    {
-     "label": "All media",
-     "url": "/media/"
-    },
-    {
-     "label": "Team updates",
-     "url": "/updates/"
-    },
-    {
-     "label": "Watch Dr. Pat speak",
-     "url": "/dr-pat/#watch"
-    },
-    {
-     "label": "Invite Dr. Pat to speak",
-     "url": "/dr-pat/"
-    }
-   ]
-  },
-  {
-   "label": "Help",
-   "url": "/help/"
-  }
- ],
- "team": [
-  {
-   "label": "Join the Team",
-   "url": "/join/"
-  },
-  {
-   "label": "Gear store",
-   "url": "/gear/"
-  },
-  {
-   "label": "Give",
-   "url": "/give/"
-  },
-  {
-   "label": "Contact",
-   "url": "/contact/"
-  },
-  {
-   "label": "Search",
-   "url": "/search/"
-  }
- ]
+  ]
 }

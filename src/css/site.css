@@ -1673,3 +1673,9 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
 .masthead.is-stuck .brand img{width:96px}
 @media (max-width:600px){.masthead.is-stuck .brand img{width:84px}}
 .joinsteps a{white-space:nowrap}
+
+.tel__t{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem}
+.tel__t small{font:600 .78rem/1.1 var(--text);letter-spacing:0;text-transform:none;opacity:.85}
+.said__more{margin:1.4rem 0 0;text-align:center}
+.tf__search{min-width:0}
+@media (max-width:360px){.tf__search input{padding:.55rem .6rem;font-size:1rem}.tf__search .btn{padding:.5rem .9rem}}
