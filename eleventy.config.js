@@ -185,6 +185,32 @@ export default function (eleventyConfig) {
     const label = (h) => h.replace(/<p><strong>([A-Z0-9][A-Z0-9 ,&;'’\/().-]{2,60}):?\s*((?:<br>\s*)*)<\/strong>:?\s*((?:<br>\s*)*)/g, (all, t, a, b) => (a || b ? `<h3>${calm(t)}</h3>\n<p>` : all));
     return label(label(String(html || "").replace(/<(h[2-4])>\s*(?:<strong>)+([^<]+)(?:<\/strong>)+\s*<\/\1>/g, (_, h, t) => `<${h}>${calm(t)}</${h}>`))).replace(/<p>\s*<\/p>/g, "");
   });
+  // Lives Saved: Pat's page is one long run of stories, each opened by a label in capitals. Turn each story into a card
+  // with its title, a short summary, and the whole story a tap away. If the page has no labels, it is shown as it is.
+  eleventyConfig.addFilter("storycards", (html) => {
+    const src = String(html || "");
+    const calm = (t) => { const x = t.replace(/&amp;/g, "&").replace(/:\s*$/, "").trim(); const s = /[a-z]/.test(x) ? x : x.toLowerCase().replace(/^./, (m) => m.toUpperCase()); return s.replace(/life runners?/gi, (m) => m.replace(/life/i, "LIFE").replace(/runner/i, "Runner")).replace(/pro-life/gi, "Pro-Life").replace(/\bgod\b/g, "God"); };
+    const re = /<strong>\s*(?:<br>\s*)*([A-Z0-9][A-Z0-9 ,&;'’\/().-]{2,60}):?\s*(?:<br>\s*)*<\/strong>:?/g;
+    const marks = [...src.matchAll(re)];
+    if (marks.length < 3) return src;
+    const cards = [];
+    let intro = "";
+    marks.forEach((m, i) => {
+      const start = m.index + m[0].length, end = i + 1 < marks.length ? marks[i + 1].index : src.length;
+      let body = src.slice(start, end).replace(/^(\s*(<br>|<\/p>|<p>|<strong>|<\/strong>)\s*)+/g, "").replace(/(\s*(<br>|<p>|<strong>|<\/strong>)\s*)+$/g, "").trim();
+      body = body.replace(/(<br>\s*){2,}/g, "<br>");
+      if (!body.startsWith("<p>")) body = "<p>" + body;
+      if (!/<\/p>\s*$/.test(body)) body += "</p>";
+      body = body.replace(/<p>\s*<\/p>/g, "");
+      const text = body.replace(/<[^>]+>/g, " ").replace(/&#8220;|&#8221;/g, "\u201c").replace(/&#8217;/g, "\u2019").replace(/&#8211;/g, "\u2013").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+      if (!text) { if (i === 0) intro = calm(m[1]); return; }
+      const words = text.split(" ");
+      const first = (text.match(/^.{40,220}?(?<!\b(?:St|Dr|Mr|Mrs|Ms|Jr|Sr|Fr|Mt|vs))[.!?](?:[\u201d"])?(?=\s|$)/) || [])[0] || words.slice(0, 28).join(" ") + "\u2026";
+      cards.push({ title: calm(m[1]), summary: first, body, short: first.length >= text.length - 2 });
+    });
+    const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    return (intro ? `<h2 class="stories__intro">${intro}</h2>` : "") + `<ul class="stories">` + cards.map((c) => `<li class="story"><h3>${c.title}</h3>` + (c.short ? `<div class="story__body">${c.body}</div>` : `<p class="story__sum">${esc(c.summary)}</p><details><summary>Read the story</summary><div class="story__body">${c.body}</div></details>`) + `</li>`).join("") + `</ul>`;
+  });
   eleventyConfig.addFilter("held", (items) => (items || []).filter((i) => !i.cancelled));
   // Never break "Pro-Life", "life-saving" or "A-Cross" across two lines. Text only; tags, scripts and attributes are left alone.
   eleventyConfig.addTransform("keepTogether", function (content) {

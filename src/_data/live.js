@@ -109,6 +109,15 @@ async function build() {
     const lead = paras.find((p) => !/^\d{1,2}\.\s/.test(p));
     if (items.length >= 5 && lead) { impact = { lead: strip(lead), items }; from.impact = true; }
   }
+  // Keep "now" counts in the impact list in step with the race bibs, so the page never shows two different totals
+  {
+    const [mates, nations, cities] = [stats[0]?.number, stats[1]?.number, stats[2]?.number];
+    const fix = (t) => !/\bnow\b/i.test(t) ? t : t
+      .replace(/\d{1,3}(?:,\d{3})+\+?(?=\s+(?:LIFE Runners|teammates))/i, mates || "$&")
+      .replace(/\d{1,3}(?:,\d{3})+\+?(?=\s+cities)/i, cities || "$&")
+      .replace(/\b\d{1,3}\+?(?=\s+nations)/i, nations || "$&");
+    impact = { ...impact, items: impact.items.map(fix) };
+  }
 
   // Banquet: date, place, and details from Pat's list. Everything under the list is shown as he wrote it.
   const b = banquetBase;

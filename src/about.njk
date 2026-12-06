@@ -1,16 +1,19 @@
 ---
+headPic: huddle-prayer.webp
+headAlt: "LIFE Runners teammates in jerseys praying together in a huddle"
 layout: base.njk
 title: About
 description: "World's largest Pro-Life team, founded with prayers, devotions, and teamwork."
 permalink: /about/
 ---
 {% from "ui.njk" import source %}
-<header class="pagehead">
+<header class="pagehead pagehead--photo">
   <div class="wrap">
-    <h1>About LIFE Runners</h1>
+    <h1>About LIFE&nbsp;Runners</h1>
     <p class="deck">World’s largest Pro-Life team</p>
     <p class="lede">Founded with prayers, devotions, and teamwork. Join Team. Pray Creed. Wear Jersey. Running optional.</p>
   </div>
+  {% include "headpic.njk" %}
 </header>
 
 <section class="wrap creedline">

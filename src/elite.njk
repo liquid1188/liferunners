@@ -1,11 +1,13 @@
 ---
+headPic: elite-tulsa.webp
+headAlt: "An Elite Chapter runner racing the Tulsa half marathon in the LIFE Runners singlet"
 layout: base.njk
 title: Elite Chapter
 description: "For competitive runners who race in the LIFE Runners jersey: why join, pace guidelines, gear, and how to apply."
 permalink: /chapters/elite/
 ---
 {# Rebuilt from Pat's Elite Chapter page (WordPress, 2020). The pace table was a picture on his page; it is typed out here. #}
-<header class="pagehead pagehead--tight elitehead">
+<header class="pagehead pagehead--tight pagehead--photo elitehead">
   <div class="wrap">
     <p class="eyebrow">Chapters</p>
     <h1>Elite Chapter</h1>
@@ -13,6 +15,7 @@ permalink: /chapters/elite/
     <p class="lede">You know God’s gift of Life is sacred, and you want to use your running for a greater purpose: equality for all from conception to natural death, and choosing Life as a winning concept (1 Cor 9:24).</p>
     <div class="hero__cta"><a class="btn btn--blue" href="mailto:{{ site.email }}?subject=Elite%20Chapter">Ask to join<span class="chip" aria-hidden="true"></span></a><a class="btn btn--ghost" href="#guidelines">Pace guidelines</a></div>
   </div>
+  {% include "headpic.njk" %}
 </header>
 
 <section class="wrap twocol twocol--top elitejoin">
@@ -70,7 +73,6 @@ permalink: /chapters/elite/
 
 <section class="wrap elitefoot">
   <div class="elitefoot__pics">
-    <figure><img src="/images/elite-tulsa.webp" alt="An Elite Chapter runner racing the Tulsa half marathon in the LIFE Runners singlet" width="460" height="705" loading="lazy"></figure>
     <figure><img src="/images/elite-matt-julia.webp" alt="Elite Chapter runners Matt and Julia in LIFE Runners jerseys" width="384" height="640" loading="lazy"></figure>
   </div>
   <div>

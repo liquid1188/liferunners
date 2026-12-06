@@ -1,15 +1,18 @@
 ---
+headPic: start-line-prayer.webp
+headAlt: "LIFE Runners teammates praying together at a race start line"
 layout: base.njk
 title: Races
 description: "LIFE Runners national race weekends since 2012."
 permalink: /races/
 ---
-<header class="pagehead pagehead--tight">
+<header class="pagehead pagehead--tight pagehead--photo">
   <div class="wrap">
     <p class="eyebrow">Events</p>
     <h1>Races</h1>
     <p class="lede">National race weekends with the team, newest first.</p>
   </div>
+  {% include "headpic.njk" %}
 </header>
 <section class="wrap racegrid">
   {% for r in races.items %}{% if r.image %}
