@@ -1,12 +1,14 @@
 {# A WordPress (Gravity Forms) form, drawn in this site's style.
-   Needs: gf (the form from forms.js), submitLabel, doneUrl, liveUrl (the same form on WordPress). #}
+   Needs: gf (the form from forms.js), submitLabel, doneUrl, liveUrl (the same form on WordPress).
+   Optional: gfGroups (a heading to show above a field, by field id) and gfHalf (field ids that sit two to a row). #}
 <form class="form gf" data-gf="{{ gf.id }}" data-endpoint="{{ site.wpBase }}/wp-json/gf/v2/forms/{{ gf.id }}/submissions" data-live="{% if site.formsLive %}1{% endif %}" data-done="{{ doneUrl }}" data-give="{{ '/give/' | htmlBaseUrl }}" novalidate>
   {% for f in gf.fields %}
   {% if f.type == "honeypot" %}
   <input type="text" name="{{ f.inputs[0].name }}" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
   {% else %}
   {% set many = f.choices or (f.inputs | length) > 1 %}
-  <{{ "fieldset" if many else "div" }} class="gf__field gf__field--{{ f.type }}" data-field="{{ f.id }}"{% if f.required %} data-required{% endif %}{% if f.showIf %} data-show-field="{{ f.showIf.field }}" data-show-value="{{ f.showIf.value }}" hidden{% endif %}>
+  {% if gfGroups and gfGroups[f.id] %}<h3 class="gf__group">{{ gfGroups[f.id] }}</h3>{% endif %}
+  <{{ "fieldset" if many else "div" }} class="gf__field gf__field--{{ f.type }}{% if gfHalf and f.id in gfHalf %} gf__field--half{% endif %}" data-field="{{ f.id }}"{% if f.required %} data-required{% endif %}{% if f.showIf %} data-show-field="{{ f.showIf.field }}" data-show-value="{{ f.showIf.value }}" hidden{% endif %}>
     {% if many %}<legend class="gf__label">{{ f.label }}{% if not f.required %} <small>optional</small>{% endif %}</legend>{% else %}<label class="gf__label" for="gf-{{ gf.id }}-{{ f.id }}">{{ f.label }}{% if not f.required %} <small>optional</small>{% endif %}</label>{% endif %}
     {% if f.choices and f.type == "radio" and (f.choices | length) == 1 %}
     {# A one-answer question (Pat's "Partner with our life-saving ministry") works better as a switch #}

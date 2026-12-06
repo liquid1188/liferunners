@@ -56,7 +56,7 @@ bodyClass: home
     <figure><img src="{{ h.popeImage }}" alt="{{ h.popeImageAlt }}" width="1445" height="1280" loading="lazy"></figure>
     <blockquote>
       <p>“{{ h.popeQuote }}”</p>
-      <footer>{{ h.popeCredit }}</footer>
+      <footer>{% set ci = h.popeCredit.indexOf(",") %}{% if ci > 0 %}<b>{{ h.popeCredit.slice(0, ci) }}</b>{{ h.popeCredit.slice(ci) }}{% else %}{{ h.popeCredit }}{% endif %}</footer>
       <a class="arrow" href="/leaders/#bishops">{{ live.bishops.count }} bishops have the jacket</a>
     </blockquote>
   </div>
@@ -123,10 +123,10 @@ bodyClass: home
       </div>
       <div class="relaygrid__body">
         <p class="scene__when"><b>{{ relay.title }}</b>{{ relay.dates }}</p>
-        <p class="pickhint">Select a city on the map or below to see its leg.</p>
-        <ol class="kick kick--pick" data-kick>
-          {% for k in relay.kickoffs %}<li style="--i:{{ loop.index0 }}"><button type="button" data-pick="{{ k.leg | lower }}" aria-controls="leg-{{ k.leg | lower }}"><b>{{ k.leg }}</b><span>{{ k.where }}</span><span>{{ k.when }}</span></button></li>{% endfor %}
-        </ol>
+        <p class="pickhint">Select a city on the map, or pick a leg.</p>
+        <div class="legtabs" role="group" aria-label="Relay legs">
+          {% for k in relay.kickoffs %}<button type="button" data-pick="{{ k.leg | lower }}" aria-controls="leg-{{ k.leg | lower }}">{{ k.leg }}</button>{% endfor %}
+        </div>
         <div class="legpanels" aria-live="polite">
           {% for k in relay.kickoffs %}
           <article class="legpanel legpanel--{{ k.leg | lower }}" id="leg-{{ k.leg | lower }}" data-leg="{{ k.leg | lower }}">

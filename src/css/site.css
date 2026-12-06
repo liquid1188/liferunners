@@ -7,10 +7,11 @@
    paper        #F2F5FC  quiet bands
    route red    #C8322A  the Relay course line, lane numbers, the Help link
    medal gold   #FFC83D  marks on navy and blue only                                   */
+@font-face{font-family:"Barlow Condensed Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Arial"),local("Roboto Bold"),local("Roboto"),local("Liberation Sans Bold"),local("Liberation Sans");font-weight:600 800;size-adjust:70%}
 :root{
   --blue:#0C44DE;--blue-deep:#0A34B0;--navy:#0A1640;--ink:#131A2E;--slate:#4A5266;
   --sky:#E8EEFF;--sky-2:#C9D6FF;--paper:#F2F5FC;--line:#DCE2F0;--route:#C8322A;--gold:#FFC83D;--white:#fff;
-  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --display:"Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif;
   --text:"Barlow",system-ui,sans-serif;
   --pray:"Literata",Georgia,serif;
   --wrap:1200px;--wide:1320px;--gut:clamp(1.1rem,4vw,2.5rem);--edge:clamp(.5rem,1.4vw,1.1rem);
@@ -82,13 +83,12 @@ p{margin:0 0 1em;text-wrap:pretty}
 a:hover .chip::before,button:hover .chip::before{transform:translateX(3px)}
 a:hover .chip--out::before{transform:translate(2px,-2px)}
 /* Text link that leads somewhere: sentence case with a small arrow chip */
-.arrow{display:inline-flex;align-items:center;gap:.55rem;font:700 1.22rem/1.1 var(--display);letter-spacing:.01em;color:var(--blue);text-decoration:none}
-.arrow::after{content:"";flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background-color:var(--blue);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5'/%3E%3C/svg%3E");background-size:54%;background-position:center;background-repeat:no-repeat;transition:transform .3s var(--ease)}
-.arrow[target=_blank]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8.5 7H17v8.5'/%3E%3C/svg%3E")}
+.arrow{display:inline-flex;align-items:center;gap:.4rem;font:700 1.22rem/1.1 var(--display);letter-spacing:.01em;color:var(--blue);text-decoration:none}
+.arrow::after{content:"";flex:none;width:1.05em;height:1.05em;background-color:currentColor;-webkit-mask:var(--i-arrow) center/100% no-repeat;mask:var(--i-arrow) center/100% no-repeat;transition:transform .3s var(--ease)}
+.arrow[target=_blank]::after{-webkit-mask-image:var(--i-out);mask-image:var(--i-out)}
 .arrow:hover::after{transform:translateX(3px)}
 .arrow--light{color:#fff}
-.arrow--light::after{background-color:var(--gold);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A1640' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5'/%3E%3C/svg%3E")}
-.arrow--light[target=_blank]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A1640' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8.5 7H17v8.5'/%3E%3C/svg%3E")}
+.arrow--light::after{background-color:var(--gold)}
 .arrow--light:hover{color:#fff}
 /* A note, not a control: round pills are kept for things you can press. */
 .pill{display:inline-flex;align-items:center;gap:.55rem;color:#fff;font:700 1.5rem/1.1 var(--display)}
@@ -153,11 +153,11 @@ a.out::after,.out__end::after{content:"\00a0\2197";display:inline-block;font-siz
 /* Header */
 .masthead{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .25s}
 .masthead.is-stuck{box-shadow:0 10px 30px -18px rgba(10,22,64,.35)}
-.masthead__in{max-width:var(--wide);margin:0 auto;padding:.5rem var(--gut);display:flex;align-items:center;gap:1.25rem}
+.masthead__in{max-width:var(--wide);margin:0 auto;padding:.25rem var(--gut);display:flex;align-items:center;gap:1.25rem}
 .masthead__bar{position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--route);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
 .brand{flex:none}
-.brand img{width:118px}
-@media (max-width:600px){.brand img{width:98px}}
+.brand img{width:134px}
+@media (max-width:600px){.brand img{width:108px}}
 .masthead__join{display:none}
 .nav{display:flex;align-items:center;gap:1rem;margin-left:auto}
 .nav>ul{display:flex;gap:.1rem;list-style:none;margin:0;padding:0}
@@ -473,7 +473,7 @@ a.out::after,.out__end::after{content:"\00a0\2197";display:inline-block;font-siz
 .xmap.is-drawn .xmap__label{opacity:1;transition:opacity .4s calc(var(--i) * .7s + .15s)}
 .xmap.is-drawn .xmap__finish{opacity:1;transform:none;transition:opacity .25s 3.3s,transform .6s var(--ease) 3.3s}
 .xmap.is-drawn .xmap__label--finish{transition-delay:3.4s}
-.kick.is-live li{opacity:.4}
+.kick.is-live li{opacity:.65}
 .kick.is-drawn li{opacity:1;transition:opacity .45s calc(var(--i) * .7s + .15s)}
 .kick.is-drawn li:last-child{transition-delay:3.4s}
 @media (max-width:900px){.relaygrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "map" "body"}.relaygrid__map{margin-top:1.75rem}}
@@ -530,7 +530,7 @@ a.out::after,.out__end::after{content:"\00a0\2197";display:inline-block;font-siz
 /* ---------- Inner pages ---------- */
 /* Page title block: a rounded sheet. Paper by default, jersey blue or navy for the big asks. */
 .pagehead{margin:var(--edge) var(--edge) clamp(2.5rem,5vw,4rem);border-radius:var(--r-l);background:var(--paper);padding:clamp(2.5rem,6vw,5.25rem) 0 clamp(2.25rem,5vw,4.25rem)}
-.pagehead h1{font-size:clamp(3rem,7.6vw,6.4rem);font-weight:800;line-height:.92;max-width:62rem;margin:0}
+.pagehead h1{font-size:clamp(2.8rem,6.6vw,5.5rem);font-weight:800;line-height:.92;max-width:62rem;margin:0}
 /* The motto under a page title. The title itself always matches the link that led here. */
 .pagehead .deck{font:700 clamp(1.7rem,3.5vw,3rem)/1.02 var(--display);color:var(--blue);margin:.55rem 0 0;max-width:46rem;text-wrap:balance}
 .pagehead--blue .deck,.pagehead--navy .deck{color:var(--gold)}
@@ -703,7 +703,6 @@ article.wrap.prose>*{max-width:46rem}
 .chaptertypes__start .btn{--bg:var(--gold);--fg:var(--navy);font-size:1.1rem;max-width:100%;overflow-wrap:anywhere;text-align:center}
 .chaptertypes__start .btn:hover{--bg:#fff}
 .chaptertypes__start .arrow{color:#fff;font-size:1.1rem}
-.chaptertypes__start .arrow::after{background-color:rgba(255,255,255,.18)}
 @media (max-width:960px){.chaptertypes{grid-template-columns:1fr}}
 .criteria{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem}
 .criteria li{font-size:1.08rem;line-height:1.45;color:#fff;background:rgba(255,255,255,.12);border-radius:var(--r);padding:1.1rem 1.2rem}
@@ -1170,7 +1169,7 @@ article.wrap.prose>*{max-width:46rem}
 .shop__grid a{display:flex;flex-direction:column;height:100%;text-decoration:none;color:var(--ink);border-radius:var(--r);padding:.6rem .6rem .9rem;transition:background .2s,transform .3s var(--ease),box-shadow .3s}
 .shop__img{display:block;background:var(--paper);border-radius:var(--r-s);overflow:hidden;margin-bottom:.8rem}
 .shop__img img{width:100%;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s var(--ease)}
-.shop__grid b{font:700 1.3rem/1.12 var(--display);color:var(--navy);padding:0 .35rem;text-wrap:balance}
+.shop__grid b{font:700 1.3rem/1.12 var(--display);color:var(--navy);padding:0 .35rem;text-wrap:balance;overflow-wrap:anywhere}
 .shop__row{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:auto;padding:.6rem .35rem 0}
 .shop__price{font:800 1.5rem/1 var(--display);color:var(--blue)}
 .shop__price s{font-weight:600;font-size:1.05rem;color:var(--slate);margin-right:.3rem}
@@ -1558,8 +1557,8 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
 .trust--light .trust__t b{color:#fff}.trust--light .trust__t small{color:#E3E9FF}.trust--light .trust__mark svg{color:#fff}
 @media (max-width:560px){.trust--light{grid-template-columns:1fr}}
 /* Give: Venmo */
-.venmo-btn{display:inline-flex;align-items:center;gap:.5rem;background:#008CFF;color:#fff;border-radius:var(--pill);padding:.7rem 1.2rem;font-weight:700;text-decoration:none;transition:background .15s}
-.venmo-btn:hover{background:#0074D4;color:#fff}
+.venmo-btn{display:inline-flex;align-items:center;gap:.5rem;background:#0074DE;color:#fff;border-radius:var(--pill);padding:.7rem 1.2rem;font-weight:700;text-decoration:none;transition:background .15s}
+.venmo-btn:hover{background:#0062BD;color:#fff}
 .venmo-mark{width:68px;height:14px;flex:none;margin-top:2px}
 .giveform__hold{border:0;background:none;padding:0}
 .impactline{line-height:1.6}
@@ -1659,19 +1658,13 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
 
 /* Home page relay map: same pick-a-city behavior as the Relay page, on the navy band */
 .scene--relay:not(.scene--course) .pickhint{color:#C9D3F2}
-.scene--relay:not(.scene--course) .kick--pick button:hover{background:rgba(255,255,255,.1)}
-.scene--relay:not(.scene--course) .kick--pick button.is-on{background:rgba(255,255,255,.14)}
 .scene--relay:not(.scene--course) .legpanel{color:var(--ink,#13203d)}
-.scene--relay:not(.scene--course) .kick--pick button{color:#fff}
-.scene--relay:not(.scene--course) .kick--pick button b{color:var(--gold)}
-.scene--relay:not(.scene--course) .kick--pick button span:last-child{color:#E3E9FF}
-.scene--relay:not(.scene--course) .kick--pick button.is-on{box-shadow:inset 4px 0 0 var(--gold)}
 
 /* Header gets shorter once the page scrolls */
 .masthead__in,.brand img{transition:padding .25s,width .25s}
 .masthead.is-stuck .masthead__in{padding-top:.2rem;padding-bottom:.2rem}
-.masthead.is-stuck .brand img{width:96px}
-@media (max-width:600px){.masthead.is-stuck .brand img{width:84px}}
+.masthead.is-stuck .brand img{width:106px}
+@media (max-width:600px){.masthead.is-stuck .brand img{width:92px}}
 .joinsteps a{white-space:nowrap}
 
 .tel__t{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem}
@@ -1679,3 +1672,34 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
 .said__more{margin:1.4rem 0 0;text-align:center}
 .tf__search{min-width:0}
 @media (max-width:360px){.tf__search input{padding:.55rem .6rem;font-size:1rem}.tf__search .btn{padding:.5rem .9rem}}
+
+/* Home page relay: one tab per leg, the chosen leg's details below */
+.legtabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.65rem 0 0}
+.legtabs button{all:unset;box-sizing:border-box;flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:.5rem .6rem;border:1.5px solid rgba(255,255,255,.5);border-radius:var(--pill);font:700 1.15rem/1 var(--display);letter-spacing:.01em;color:#fff;cursor:pointer;transition:background .2s,border-color .2s}
+.legtabs button:hover{border-color:#fff;background:rgba(255,255,255,.12)}
+.legtabs button.is-on{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.legtabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (min-width:901px){.legtabs button{flex:0 1 auto;padding:.5rem 1.05rem}}
+.scene--relay:not(.scene--course) .legpanel .legs__tag{display:none}
+.scene--relay:not(.scene--course) .legpanel h3{margin-top:0}
+
+/* Phones: a shorter opening so the Join button sits on the first screen */
+@media (max-width:760px){
+  .hero__film{aspect-ratio:3/2}
+  .hero__in{gap:.9rem;padding-top:.8rem;padding-bottom:2.25rem}
+  .lockup{font-size:min(20.5vw,10.5rem)}
+  .hero__tag{margin-bottom:.55rem}
+  .hero__text{font-size:1.1rem;margin-bottom:.8rem}
+  .hero__rule{margin-bottom:1.1rem}
+}
+@media (max-width:760px) and (max-height:740px){.hero__film{aspect-ratio:2/1}}
+/* The smallest phones: keep the help line on one row */
+@media (max-width:360px){.helpbar{font-size:.8rem}.helpbar__label{font-size:.95rem}.helpbar p{gap:0 .6rem}.helpbar__in{padding-left:.5rem;padding-right:.5rem}}
+
+/* Sign-up form: section labels, and short fields side by side */
+.gf__group{font:700 1.5rem/1.1 var(--display);color:var(--navy);margin:2rem 0 .2rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.gf__group:first-of-type{margin-top:.6rem;padding-top:0;border-top:0}
+@media (min-width:620px){.gf{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem}.gf>*{grid-column:1/-1}.gf>.gf__field--half{grid-column:auto}}
+.recog blockquote footer b{color:var(--navy);font-weight:700}
+.foot .foot__addr a{text-decoration:underline;text-underline-offset:.18em}
+.is-pickable .xmap__label:hover span,.is-pickable .xmap__label.is-on span{color:#fff}

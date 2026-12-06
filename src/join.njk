@@ -20,7 +20,7 @@ headAlt: "LIFE Runners in blue REMEMBER The Unborn shirts marching together at t
   <div class="joinwrap__form">
     <h2 class="h2" id="signup">Sign up</h2>
     <p class="lede">Register for monthly team updates and text updates. The form asks whether you have ordered your jersey, so <a href="https://stores.inksoft.com/liferunners/shop/home" target="_blank" rel="noopener">order it in the team store</a> first, then come back and finish here.</p>
-    {% set gf = forms.join %}{% set submitLabel = "Join the Team" %}{% set doneUrl = "/join/welcome/" | htmlBaseUrl %}{% set liveUrl = site.joinUrl %}
+    {% set gf = forms.join %}{% set gfGroups = {"1": "About you", "33": "Your jersey", "9": "Your team"} %}{% set gfHalf = ["1", "2"] %}{% set submitLabel = "Join the Team" %}{% set doneUrl = "/join/welcome/" | htmlBaseUrl %}{% set liveUrl = site.joinUrl %}
     {% include "gform.njk" %}
   </div>
   <aside class="joinwrap__side">
