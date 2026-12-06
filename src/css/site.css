@@ -1480,7 +1480,7 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
 /* Page headers with a team photo: words on the left, the photo fills the right side of the band. On phones the photo sits on top. */
 .pagehead--photo{position:relative;overflow:hidden}
 .pagehead--photo .pagehead__pic{position:absolute;top:0;right:0;bottom:0;width:42%;margin:0}
-.pagehead--photo .pagehead__pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pagehead--photo .pagehead__pic img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
 @media (min-width:861px){
   .pagehead--photo>.wrap{padding-right:calc(42% + 1rem)}
   .pagehead--photo .pagehead__in{display:block}
@@ -1604,7 +1604,7 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
 /* Training: a wide band of runners under the words */
 .pagehead--band{padding-bottom:0;overflow:hidden}
 .pagehead--band .pagehead__pic{margin:clamp(1.75rem,4vw,2.75rem) 0 0}
-.pagehead--band .pagehead__pic img{display:block;width:100%;height:clamp(11rem,22vw,17rem);object-fit:cover;object-position:center 40%}
+.pagehead--band .pagehead__pic img{display:block;width:100%;height:clamp(13rem,34vw,27rem);object-fit:cover;object-position:center 30%}
 /* Photos: a strip of team photos */
 .filmstrip{list-style:none;margin:clamp(1.75rem,4vw,2.5rem) 0 0;padding:0 var(--gut);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.75rem;max-width:calc(var(--wrap) + 6rem);margin-left:auto;margin-right:auto}
 .filmstrip li{border-radius:var(--r-s);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5}
@@ -1755,3 +1755,9 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
 .dod__more::after{content:"";width:1em;height:1em;background:currentColor;-webkit-mask:var(--i-arrow) center/100% no-repeat;mask:var(--i-arrow) center/100% no-repeat}
 .notfound__search{max-width:32rem;margin:1.2rem 0 .8rem}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* Photo rows inside WordPress pages: one even row, every photo the same shape; two across on phones */
+.wpc__gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.8rem}
+.wpc__gallery img{aspect-ratio:4/3;object-fit:cover}
+.wpc__gallery figcaption{font-size:.82rem;margin-top:.35rem;color:var(--slate)}
+@media (max-width:600px){.wpc__gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wpc__gallery img{object-position:center 22%}
