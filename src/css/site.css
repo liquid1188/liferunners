@@ -1829,3 +1829,8 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
   .recog blockquote footer{font-size:1.15rem;max-width:none}
   .recog blockquote .arrow{font-size:1.15rem}
 }
+
+/* Prayer Wall: the form is the last card on the wall, so it fills the open space in the shorter column */
+.wall__item--form{background:none;border:0;padding:0}
+.wall__item--form .wall__form{max-width:none}
+.wall__list{margin-bottom:0}
