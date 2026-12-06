@@ -304,7 +304,7 @@
         el.textContent = fmt(0); requestAnimationFrame(step);
       });
     }, { threshold: 0.6 });
-    all('.bib__num, .message__num, .fact__n').forEach(function (el) { if (/\d/.test(el.textContent)) count.observe(el); });
+    all('.bib__num, .message__num').forEach(function (el) { if (/\d/.test(el.textContent)) count.observe(el); });
     all('.grow__plot, svg .grow__line').slice(0, 1).forEach(function () {
       var line = d.querySelector('.grow__line'), area = d.querySelector('.grow__area');
       if (!line || !line.getTotalLength) return;

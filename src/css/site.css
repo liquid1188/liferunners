@@ -277,9 +277,9 @@ a.out::after,.out__end::after{content:"\00a0\2197";display:inline-block;font-siz
 /* Hero: the relay film plays behind the words, under a deep blue tint that is strongest where the words sit.
    The words are the back of the jersey set in type. On phones the film sits on top and the words follow below it,
    so nothing covers the picture. */
-.hero{--tint:9,24,84;position:relative;isolation:isolate;overflow:hidden;color:#fff;background:rgb(var(--tint));display:grid;min-height:clamp(31rem,calc(100svh - 10.5rem),52rem)}
+.hero{--tint:9,24,84;position:relative;isolation:isolate;overflow:hidden;color:#fff;background:rgb(var(--tint));display:grid;min-height:clamp(34rem,calc(100svh - 8rem),57rem)}
 .hero__film{position:absolute;inset:0;z-index:-2}
-.hero__still,.hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 26%;filter:saturate(1.08) contrast(1.05)}
+.hero__still,.hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:saturate(1.08) contrast(1.05)}
 .hero__video{opacity:0;transition:opacity .7s}
 .hero.is-playing .hero__video{opacity:1}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(var(--tint),.3) 0%,rgba(var(--tint),.05) 16%,rgba(var(--tint),.1) 34%,rgba(var(--tint),.62) 52%,rgba(var(--tint),.84) 67%,rgba(var(--tint),.95) 100%)}
@@ -1821,3 +1821,11 @@ mark.fill{background:#FFF1C2;color:var(--navy);padding:0 .25em;border-radius:3px
 /* Heroes: stories of very different lengths, so the cards stack in columns with no gaps */
 .herocards{display:block;columns:3 20rem;column-gap:1.1rem}
 .herocard{break-inside:avoid;margin:0 0 1.1rem;display:block}
+/* Pope Leo: larger photo, quote centered in the space beside it, slightly larger text */
+@media (min-width:821px){
+  .recog__in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem)}
+  .recog blockquote{justify-self:center;max-width:31rem}
+  .recog blockquote p{font-size:clamp(3rem,6vw,5.2rem)}
+  .recog blockquote footer{font-size:1.15rem;max-width:none}
+  .recog blockquote .arrow{font-size:1.15rem}
+}
