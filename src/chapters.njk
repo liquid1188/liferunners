@@ -118,7 +118,14 @@ permalink: /chapters/
           <ol class="numbered">{% for s in help.outreach.steps %}<li>{{ s }}</li>{% endfor %}</ol>
         </div>
       </div>
-      {% if live.outreachPic %}<figure class="outreach__pic"><a href="{{ live.outreachPic.full }}" target="_blank" rel="noopener"><img src="{{ live.outreachPic.src }}" alt="Most effective ways to reach mothers considering abortion, in six steps: pray, greet, active listening, everything is OK, healthy environment, resources and follow up" loading="lazy"></a><figcaption class="muted">Most effective ways to reach mothers considering abortion. Select the picture to open it full size.</figcaption></figure>{% endif %}
+      <div class="ways">
+        <h3 class="ways__h">{{ outreachWays.title }}</h3>
+        <div class="ways__grid">
+          <img class="ways__photo" src="/images/milestones/outreach-kneel.webp" alt="{{ outreachWays.photoAlt }}" width="540" height="680" loading="lazy">
+          {% for w in outreachWays.steps %}<div class="ways__step ways__step--{{ w.n }}"><b>{{ w.n }}</b><h4>{{ w.h }}</h4><p>{{ w.t }}</p></div>{% endfor %}
+        </div>
+        {% if live.outreachPic %}<p class="dl">Original graphic for flyers and posts: <a href="{{ live.outreachPic.full }}" target="_blank" rel="noopener" download>download</a></p>{% endif %}
+      </div>
       <p><a class="arrow" href="/help/">Help and Healing resources to share</a></p>
     </div>
 

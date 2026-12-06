@@ -38,7 +38,7 @@ permalink: /about/
 <section id="jersey" class="band band--paper">
   <div class="wrap">
     <header class="scene__head">
-      <h2 class="h2">The Trinity on the front, the message on the back.</h2>
+      <h2 class="h2">The Trinity represented on the front, the message on the back.</h2>
       <div class="scene__cta scene__cta--tight"><a class="btn btn--blue" href="/gear/">Order the jersey<span class="chip" aria-hidden="true"></span></a></div>
     </header>
     {% include "jersey.njk" %}
@@ -52,13 +52,13 @@ permalink: /about/
   <ol class="timeline">
     {% for y in live.history %}<li><span class="timeline__year">{{ y.year }}</span><p>{{ y.html | safe }}</p></li>{% endfor %}
   </ol>
-  {% if live.historyPics | length %}
-  <div class="histpics">
-    <h3>The story in pictures</h3>
-    <ul>{% for p in live.historyPics %}<li><a href="{{ p.full }}" target="_blank" rel="noopener"><img src="{{ p.src }}" alt="LIFE Runners history in pictures, part {{ loop.index }} of {{ live.historyPics | length }}" loading="lazy"></a></li>{% endfor %}</ul>
-    <p class="muted">Milestones from 2006 to today. Select a picture to open it full size.</p>
+  <div class="milestones">
+    <h3>Milestones</h3>
+    <ol>
+      {% for m in milestones.items %}<li><span class="milestones__year">{{ m.year }}</span><p>{{ m.html | safe }}</p><img src="{{ m.img }}" alt="{{ m.alt }}" width="120" height="120" loading="lazy"></li>{% endfor %}
+    </ol>
+    {% if live.historyPics | length %}<p class="dl">Original graphics for flyers and posts: {% for p in live.historyPics %}<a href="{{ p.full }}" target="_blank" rel="noopener" download>part {{ loop.index }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
   </div>
-  {% endif %}
 </section>
 
 <section id="impact" class="band band--paper">
