@@ -11,7 +11,7 @@ permalink: /dr-pat/
       <p class="eyebrow">Founder and president</p>
       <h1>Invite Dr.&nbsp;Pat to speak</h1>
       <p class="lede">{{ speaking.intro }}</p>
-      <div class="hero__cta"><a class="btn btn--blue" href="mailto:{{ site.email }}?subject=Speaking%20invitation%20for%20Dr.%20Pat">Email to book Dr. Pat</a><a class="btn btn--ghost" href="#watch">Watch Dr. Pat speak</a></div>
+      <div class="hero__cta"><a class="btn btn--blue" href="#invite">Request Dr. Pat<span class="chip" aria-hidden="true"></span></a><a class="btn btn--ghost" href="#watch">Watch Dr. Pat speak</a></div>
     </div>
     <img src="/images/dr-pat-castle.webp" alt="Dr. Pat Castle" width="690" height="862">
   </div>
@@ -54,7 +54,35 @@ permalink: /dr-pat/
   </div>
 </section>
 
-<section id="talks" class="band band--paper">
+<section id="invite" class="band band--paper">
+  <div class="wrap twocol twocol--top">
+    <div class="prose">
+      <h2 class="h2">Invite Dr. Pat to your event</h2>
+      <p>Tell us about your banquet, conference, school, or church event. We will reply by email.</p>
+      <p>Prefer email? Write to <a href="mailto:{{ site.email }}?subject=Speaking%20invitation%20for%20Dr.%20Pat">{{ site.email }}</a>.</p>
+    </div>
+    <form class="form" id="invite-form" action="https://api.web3forms.com/submit" method="POST" data-mailto="{{ site.email }}"{% if not site.web3formsKey %} data-nokey{% endif %}>
+      <input type="hidden" name="access_key" value="{{ site.web3formsKey }}">
+      <input type="hidden" name="subject" value="Speaking invitation for Dr. Pat">
+      <input type="hidden" name="to" value="{{ site.email }}">
+      <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off">
+      <div class="form__row"><label>First name<input name="first_name" required autocomplete="given-name"></label><label>Last name<input name="last_name" required autocomplete="family-name"></label></div>
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <div class="form__row"><label>Organization<input name="organization" autocomplete="organization"></label><label>Event type<select name="event_type"><option>Banquet</option><option>Conference</option><option>School</option><option>Church</option><option>Other</option></select></label></div>
+      <div class="form__row"><label>Event date<input name="event_date" placeholder="Date or month"></label><label>City and state<input name="location"></label></div>
+      <label>About your event<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn btn--blue" type="submit">Send invitation<span class="chip" aria-hidden="true"></span></button>
+    </form>
+  </div>
+</section>
+<script>
+(function(){var f=document.getElementById('invite-form');if(!f||!f.hasAttribute('data-nokey'))return;
+f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),g=function(k){return d.get(k)||''};
+var body='Name: '+g('first_name')+' '+g('last_name')+'\nEmail: '+g('email')+'\nOrganization: '+g('organization')+'\nEvent type: '+g('event_type')+'\nDate: '+g('event_date')+'\nLocation: '+g('location')+'\n\n'+g('message');
+location.href='mailto:'+f.getAttribute('data-mailto')+'?subject='+encodeURIComponent('Speaking invitation for Dr. Pat')+'&body='+encodeURIComponent(body);});})();
+</script>
+
+<section id="talks" class="band">
   <div class="wrap">
     <h2 class="h2">{{ wp.talks | held | length }} talks and events since 2011</h2>
     <p class="muted">Banquets, conferences, school assemblies, marches, and retreats, newest first. A row with a button opens a video, audio, or article in a new tab. A row without one has no recording online. Use Video, Audio, or Articles to see only those. Radio, TV, and press are on the <a href="/media/">Media page</a>.</p>
