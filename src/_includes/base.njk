@@ -55,7 +55,7 @@
           {{ link(item, item.url or site[item.site]) }}
           {% if item.children %}
           <ul class="sub">
-            {% for c in item.children %}{% if not (c.url == "/banquet/" and not banquet.show) %}
+            {% for c in item.children %}{% if not (c.url == "/banquet/" and not banquet.show) and not c.footerOnly %}
             <li><a href="{{ c.url or site[c.site] }}"{% if not c.url %} target="_blank" rel="noopener"{% endif %}>{{ c.label }}{% if not c.url %} <span class="ext" aria-hidden="true">↗</span>{% endif %}{% if c.note == "relay" %}<small>{{ relay.dates }}</small>{% elif c.note == "banquet" %}<small>{{ banquet.date }}</small>{% endif %}</a></li>
             {% endif %}{% endfor %}
           </ul>

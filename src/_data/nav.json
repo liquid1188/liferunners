@@ -17,10 +17,6 @@
           "url": "/leaders/"
         },
         {
-          "label": "Lives saved",
-          "url": "/lives-saved/"
-        },
-        {
           "label": "Facts of Life",
           "url": "/facts/"
         },
@@ -99,6 +95,11 @@
         {
           "label": "Prayer Wall",
           "url": "/prayers/"
+        },
+        {
+          "label": "Represent",
+          "url": "/chapters/#represent",
+          "footerOnly": true
         }
       ]
     },
@@ -113,6 +114,10 @@
         {
           "label": "Team updates",
           "url": "/updates/"
+        },
+        {
+          "label": "Lives saved",
+          "url": "/lives-saved/"
         },
         {
           "label": "Invite Dr. Pat to speak",
