@@ -32,6 +32,7 @@ bodyClass: home
       <p class="hero__text">{{ h.heroText }}</p>
       <p class="hero__rule">{% for s in h.heroRule | sentences %}<span>{{ s }}</span> {% endfor %}</p>
       <div class="hero__cta"><a class="btn btn--white" href="/join/">Join the Team<span class="chip" aria-hidden="true"></span></a><a class="hero__more" href="/about/">About LIFE Runners</a></div>
+      <p class="hero__join">Joining signs you up for the monthly team update.</p>
     </div>
   </div>
 </section>
@@ -65,13 +66,23 @@ bodyClass: home
 <nav class="lanes" id="start" aria-labelledby="lanes-h">
   <div class="wrap">
     <h2 class="h2" id="lanes-h">Find your place on the team</h2>
-    <a class="lanes__lead" href="/join/"><b>Join the Team</b><span>Wear your witness!</span><i class="chip" aria-hidden="true"></i></a>
+    <a class="lanes__lead" href="/join/"><b>Join the Team</b><span>Sign up for the monthly team update, then wear your witness.</span><i class="chip" aria-hidden="true"></i></a>
     <ul class="lanes__list">
       <li><a href="/gear/"><b>Get the jersey</b><span>Shirts, jackets, signs, and gear.</span><i class="chip" aria-hidden="true"></i></a></li>
       <li><a href="/chapters/"><b>Find or start a chapter</b><span>Huddle with teammates.</span><i class="chip" aria-hidden="true"></i></a></li>
       <li><a href="/relay/"><b>Relay with us</b><span>{{ relay.dates }}</span><i class="chip" aria-hidden="true"></i></a></li>
       <li><a href="/give/"><b>Give</b><span>Support our life-saving team.</span><i class="chip" aria-hidden="true"></i></a></li>
     </ul>
+    <div class="lanes__support" style="counter-reset:lane">
+      <h3 class="lanes__sub" id="support-h">Spiritual and practical support</h3>
+      <ul class="lanes__list" aria-labelledby="support-h">
+        <li><a href="/creed/"><b>LIFE Runners Creed</b><span>Pray it on your own and with teammates.</span><i class="chip" aria-hidden="true"></i></a></li>
+        <li><a href="/devotions/"><b>Devotions</b><span>Read online, or get the daily devotions book.</span><i class="chip" aria-hidden="true"></i></a></li>
+        <li><a href="/stpio/"><b>St. Padre Pio</b><span>Our patron saint.</span><i class="chip" aria-hidden="true"></i></a></li>
+        <li><a href="/chapters/#represent"><b>Represent</b><span>Tips and code for chapters.</span><i class="chip" aria-hidden="true"></i></a></li>
+        <li><a href="/help/"><b>Help</b><span>Support if you or someone you know needs it.</span><i class="chip" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
   </div>
 </nav>
 
@@ -201,5 +212,11 @@ bodyClass: home
     </ul>
     <div class="news__dev"><p><b>Devotions.</b> Read LIFE Runners devotions online, or get the LIFE Runners Daily Devotions book.</p><a class="arrow" href="/devotions/">Read devotions</a></div>
     {% include "igcard.njk" %}
+  </div>
+</section>
+
+<section class="speak" aria-label="Invite Dr. Pat to speak">
+  <div class="wrap">
+    <div class="news__dev"><p><b>Book Dr. Pat to speak.</b> Invite the LIFE Runners founder to your banquet, conference, school, or church.</p><a class="arrow" href="/dr-pat/">Invite Dr. Pat</a></div>
   </div>
 </section>
